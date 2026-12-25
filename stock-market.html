@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Stock Market Quiz</title>
+<style>
+  *{box-sizing:border-box}
+  :root{
+    --navy:#081426; --navy2:#0d1f3c; --panel:#10264a; --panel2:#16305c;
+    --gold:#f2b93b; --gold2:#ffd873; --ink:#f4f7ff; --muted:#b9c6e2;
+    --line:rgba(242,185,59,.28); --good:#2fbf71; --bad:#ef5350; --radius:18px;
+  }
+  html{scroll-behavior:smooth}
+  body{margin:0;background:radial-gradient(900px 500px at 85% -10%,#1d3d73 0,transparent 60%),radial-gradient(700px 420px at -10% 30%,#14305e 0,transparent 55%),var(--navy);
+    color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;
+    padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  button,input{font:inherit}
+  button{min-height:44px;cursor:pointer}
+  .wrap{max-width:980px;margin:0 auto;padding:20px 16px 8px}
+  /* Hero */
+  .hero{border:1px solid var(--line);background:linear-gradient(150deg,var(--panel2),var(--navy2) 65%);
+    border-radius:24px;padding:26px 22px;position:relative;overflow:hidden}
+  .hero:after{content:"";position:absolute;right:-40px;top:-40px;width:190px;height:190px;border-radius:50%;
+    border:26px solid rgba(242,185,59,.14)}
+  .kicker{color:var(--gold2);font-weight:700;letter-spacing:.04em;font-size:.85rem;text-transform:uppercase}
+  h1{margin:6px 0 8px;font-size:clamp(2rem,6vw,3.2rem);line-height:1.05}
+  h1 .gold{color:var(--gold)}
+  .sub{color:var(--muted);margin:0;max-width:60ch;line-height:1.55}
+  .bank{margin-top:14px;display:inline-block;background:rgba(242,185,59,.12);border:1px solid var(--line);
+    color:var(--gold2);border-radius:999px;padding:7px 14px;font-size:.9rem;font-weight:600}
+  .disclaimer{margin-top:12px;color:var(--muted);font-size:.85rem}
+  .disclaimer b{color:var(--gold2)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px;position:relative;z-index:1}
+  .stat{background:rgba(8,20,38,.55);border:1px solid rgba(185,198,226,.18);border-radius:14px;padding:12px;text-align:center}
+  .stat .v{font-size:1.35rem;font-weight:800;color:var(--gold2)}
+  .stat .l{font-size:.78rem;color:var(--muted);margin-top:2px}
+  section{margin-top:26px}
+  h2{font-size:1.3rem;margin:0 0 4px}
+  .hintline{color:var(--muted);margin:0 0 14px;font-size:.94rem;line-height:1.5}
+  /* Levels */
+  .levels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .level{text-align:left;background:var(--panel);border:2px solid rgba(185,198,226,.16);color:var(--ink);
+    border-radius:var(--radius);padding:16px;transition:border-color .15s,transform .15s}
+  .level:hover{transform:translateY(-2px)}
+  .level.selected{border-color:var(--gold);background:var(--panel2)}
+  .level.locked{opacity:.55;cursor:not-allowed}
+  .level .lv{font-weight:800;font-size:1.05rem;color:var(--gold2)}
+  .level .meta{color:var(--muted);font-size:.88rem;margin-top:6px;line-height:1.55}
+  .level .lock{margin-top:8px;font-size:.82rem;color:var(--gold);font-weight:700}
+  /* Daily */
+  .daily{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .daily-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .btn{border:0;border-radius:14px;padding:14px 18px;font-weight:800;font-size:1rem;width:100%}
+  .btn-gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#241a02}
+  .btn-ghost{background:transparent;color:var(--gold2);border:2px solid var(--gold)}
+  .btn:active{transform:scale(.98)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .chip{background:rgba(8,20,38,.6);border:1px solid rgba(185,198,226,.3);color:var(--ink);
+    border-radius:999px;padding:9px 14px;font-size:.88rem;font-weight:600;min-height:40px}
+  .chip.selected{border-color:var(--gold);color:var(--gold2);background:rgba(242,185,59,.14)}
+  .picker{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+  .picker label{color:var(--muted);font-size:.92rem;font-weight:600}
+  .picker input[type=date]{background:var(--navy2);color:var(--ink);border:1px solid rgba(185,198,226,.35);
+    border-radius:10px;padding:10px 12px;min-height:44px;color-scheme:dark}
+  .daily-best{margin-top:12px;color:var(--muted);font-size:.92rem}
+  .daily-best b{color:var(--gold2)}
+  .msg{margin-top:10px;color:var(--gold2);font-size:.92rem;min-height:1.2em}
+  /* Goal + badges */
+  .goal{background:var(--panel);border:1px solid rgba(185,198,226,.16);border-radius:var(--radius);padding:16px 18px}
+  .bar{height:12px;background:rgba(8,20,38,.7);border-radius:999px;overflow:hidden;margin-top:10px}
+  .bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:999px;transition:width .4s}
+  .badges{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .badge{background:var(--panel);border:1px solid rgba(185,198,226,.16);border-radius:14px;padding:14px 10px;text-align:center;opacity:.5}
+  .badge.on{opacity:1;border-color:var(--gold)}
+  .badge .medal{width:40px;height:40px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;
+    background:rgba(185,198,226,.15);color:var(--muted);font-weight:900}
+  .badge.on .medal{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#241a02}
+  .badge .bt{font-weight:700;font-size:.88rem}
+  .badge .bd{color:var(--muted);font-size:.76rem;margin-top:3px;line-height:1.4}
+  /* Quiz */
+  .quiz{display:none;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px;margin-top:26px}
+  .quiz.open{display:block}
+  .qtop{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;color:var(--muted);font-size:.92rem;font-weight:600}
+  .qtop b{color:var(--gold2)}
+  .timerwrap{height:10px;background:rgba(8,20,38,.7);border-radius:999px;overflow:hidden;margin:12px 0 4px}
+  .timerwrap>i{display:block;height:100%;background:var(--gold);border-radius:999px}
+  .timerwrap.low>i{background:var(--bad)}
+  .qtext{font-size:clamp(1.15rem,3.4vw,1.5rem);font-weight:750;line-height:1.4;margin:14px 0 18px}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .opt{text-align:left;background:var(--navy2);border:2px solid rgba(185,198,226,.22);color:var(--ink);
+    border-radius:14px;padding:15px;font-size:1rem;line-height:1.4}
+  .opt:hover:not(:disabled){border-color:var(--gold)}
+  .opt.correct{border-color:var(--good);background:rgba(47,191,113,.16)}
+  .opt.wrong{border-color:var(--bad);background:rgba(239,83,80,.16)}
+  .opt:disabled{cursor:default;opacity:.92}
+  .opt.eliminated{opacity:.32;text-decoration:line-through}
+  .feedback{display:none;margin-top:16px;border-radius:14px;padding:14px 16px;line-height:1.55;background:rgba(8,20,38,.55);border:1px solid rgba(185,198,226,.2)}
+  .feedback.show{display:block}
+  .feedback .verdict{font-weight:850;font-size:1.05rem}
+  .feedback .verdict.ok{color:var(--good)} .feedback .verdict.no{color:var(--bad)}
+  .qactions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+  .qactions .btn{width:auto;flex:1;min-width:150px}
+  /* Result */
+  .result{display:none;text-align:center;background:linear-gradient(160deg,var(--panel2),var(--navy2));
+    border:1px solid var(--line);border-radius:22px;padding:28px 20px;margin-top:26px;position:relative;overflow:hidden}
+  .result.open{display:block}
+  .result .big{font-size:clamp(2.2rem,7vw,3.4rem);font-weight:900;color:var(--gold2);margin:6px 0}
+  .result p{color:var(--muted);line-height:1.6;margin:6px auto;max-width:55ch}
+  .result .near{color:var(--gold2);font-weight:750}
+  .result .qactions{justify-content:center;max-width:520px;margin:18px auto 0}
+  .confetti{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:fall 2.6s ease-in forwards;pointer-events:none}
+  @keyframes fall{to{transform:translateY(420px) rotate(560deg);opacity:0}}
+  @media (prefers-reduced-motion:reduce){.confetti{display:none}html{scroll-behavior:auto}}
+  /* Fixed bottom bar */
+  .bottombar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(8,20,38,.94);
+    border-top:1px solid var(--line);backdrop-filter:blur(8px);
+    padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .bottombar .inner{max-width:980px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .bottombar .btn{padding:15px 10px}
+  footer{color:var(--muted);font-size:.85rem;text-align:center;margin:28px 0 6px;line-height:1.6}
+  @media (max-width:640px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .levels{grid-template-columns:1fr}
+    .daily-grid{grid-template-columns:1fr}
+    .badges{grid-template-columns:repeat(2,1fr)}
+    .opts{grid-template-columns:1fr}
+    .hero{padding:22px 16px}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <div class="kicker">Professional Education · Game 7</div>
+    <h1>Stock Market <span class="gold">Quiz</span></h1>
+    <p class="sub">Share, NSE-BSE, Sensex-Nifty, Demat, IPO, mutual fund aur SEBI — stock market ke basics Hinglish me seekho, har jawab ke saath ek-line samajh.</p>
+    <span class="bank" id="bankLine">Sawal Bank: 40 sawal · Last update: 25 Dec 2026</span>
+    <p class="disclaimer"><b>Disclaimer:</b> Sirf shiksha ke liye, nivesh salah nahi. Ye game koi buy/sell tip, target ya return ka vaada nahi deta.</p>
+    <div class="stats">
+      <div class="stat"><div class="v" id="stXp">0</div><div class="l">XP</div></div>
+      <div class="stat"><div class="v" id="stRank">Beginner</div><div class="l">Rank</div></div>
+      <div class="stat"><div class="v" id="stStreak">0 din</div><div class="l">Daily Streak</div></div>
+      <div class="stat"><div class="v" id="stBest">—</div><div class="l">Best Score (10 me se)</div></div>
+    </div>
+  </header>
+
+  <section aria-labelledby="lvlH">
+    <h2 id="lvlH">Level Chuno</h2>
+    <p class="hintline" id="levelHint">Pehli baar khel rahe ho? Neeche <b>Starter Round</b> se shuru karo — Level 1 me har sawal ke liye 20 second milenge.</p>
+    <div class="levels" id="levels"></div>
+  </section>
+
+  <section aria-labelledby="dailyH">
+    <h2 id="dailyH">Daily Challenge</h2>
+    <p class="hintline">Har din ke 10 sawal date ke hisaab se fixed hain — purani date ka set dobara khelo to wahi sawal milenge. Streak sirf aaj khelne par badhegi.</p>
+    <div class="daily">
+      <div class="daily-grid">
+        <button class="btn btn-gold" id="playTodayBtn" type="button">★ Aaj Khelo (Play Today)</button>
+        <button class="btn btn-ghost" id="playDateBtn" type="button">Date Select Karo — Chuni Date Khelo</button>
+      </div>
+      <div class="chips" id="dateChips" aria-label="Pichhle 7 din"></div>
+      <div class="picker">
+        <label for="dateInput">Calendar se date chuno:</label>
+        <input type="date" id="dateInput">
+      </div>
+      <p class="daily-best" id="dailyBest"></p>
+      <p class="msg" id="dailyMsg" role="status"></p>
+    </div>
+  </section>
+
+  <section class="quiz" id="quiz" aria-live="polite">
+    <div class="qtop">
+      <span id="qMode">Starter Round</span>
+      <span>Sawal <b id="qNum">1/10</b></span>
+      <span>Score <b id="qScore">0</b></span>
+      <span>Combo <b id="qCombo">x0</b></span>
+      <span>Time <b id="qTime">20s</b></span>
+    </div>
+    <div class="timerwrap" id="timerWrap"><i id="timerBar" style="width:100%"></i></div>
+    <p class="qtext" id="qText"></p>
+    <div class="opts" id="opts"></div>
+    <div class="feedback" id="feedback"></div>
+    <div class="qactions">
+      <button class="btn btn-ghost" id="hintBtn" type="button">Hint Lo (2 galat option hatao)</button>
+      <button class="btn btn-gold" id="nextBtn" type="button" style="display:none">Agla Sawal →</button>
+    </div>
+  </section>
+
+  <section class="result" id="result" aria-live="polite"></section>
+
+  <section aria-labelledby="goalH">
+    <h2 id="goalH">Aaj Ka Goal</h2>
+    <div class="goal">
+      <div id="goalText">Aaj 10 sawalon ke jawab do.</div>
+      <div class="bar"><i id="goalBar"></i></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="badgeH">
+    <h2 id="badgeH">Badges</h2>
+    <p class="hintline">8 badges jeeto — har badge ek chhoti jeet hai.</p>
+    <div class="badges" id="badges"></div>
+  </section>
+
+  <footer>Stock Market Quiz · Professional Education<br>Sirf shiksha ke liye, nivesh salah nahi.</footer>
+</main>
+
+<nav class="bottombar" aria-label="Game shuru karo">
+  <div class="inner">
+    <button class="btn btn-gold" id="starterBtn" type="button">▶ Starter Round</button>
+    <button class="btn btn-ghost" id="dailyBtn" type="button">★ Aaj Ka Daily</button>
+  </div>
+</nav>
+
+<script>
+"use strict";
+/* ---------- Dated question packs (purane sawal kabhi delete nahi hote) ---------- */
+var QUESTION_PACKS = [
+{ date:"2026-12-25", questions:[
+ {q:"Share ka matlab kya hota hai?",o:["Company me hissedari (ownership) ka ek hissa","Bank se liya gaya loan","Sarkar ko diya gaya tax","Fixed deposit ki raseed"],a:0,e:"Share matlab company ke ownership ka chhota hissa — jitne share, utni hissedari."},
+ {q:"Equity shareholder company ke sambandh me kya hota hai?",o:["Sirf graahak","Hissedari ke anupaat me malik (owner)","Company ka karzdaar","SEBI ka adhikari"],a:1,e:"Equity shareholder company ka hissedar-malik hota hai, isliye munafa aur risk dono me hissa milta hai."},
+ {q:"NSE ka full form kya hai?",o:["National Stock Exchange","New Share Exchange","National Savings Entity","North Stock Exchange"],a:0,e:"NSE matlab National Stock Exchange — Bharat ka pramukh stock exchange, Mumbai me sthit."},
+ {q:"BSE ke baare me sahi baat kaun si hai?",o:["Ye 2000 me bana tha","Bombay Stock Exchange, 1875 me sthapit, Asia ke sabse purane exchanges me se ek","Ye sirf mutual fund bechta hai","Ye ek bank hai"],a:1,e:"BSE (Bombay Stock Exchange) 1875 me bana tha aur Asia ka sabse purana stock exchange mana jata hai."},
+ {q:"Sensex kya hai aur isme kitni companies hoti hain?",o:["NSE ka index, 50 companies","BSE ka index, 30 badi companies","RBI ka index, 100 companies","SEBI ka index, 10 companies"],a:1,e:"Sensex BSE ki 30 badi, chuni hui companies ke share bhavon par aadharit index hai."},
+ {q:"Nifty 50 kya hai?",o:["BSE ki 50 companies ka index","NSE ki 50 badi companies ka index","50 rupee ka note","Ek mutual fund ka naam"],a:1,e:"Nifty 50 NSE par listed 50 badi companies ka benchmark index hai."},
+ {q:"Demat account ka kaam kya hai?",o:["Share kagaz (physical) me rakhna","Share aur securities ko electronic form me rakhna","Loan lena","Tax bharna"],a:1,e:"Demat account me shares kagaz ki jagah electronic (digital) form me surakshit rehte hain."},
+ {q:"DP (Depository Participant) kaun hota hai?",o:["Share kharidne wala graahak","Broker/bank jo depository aur niveshak ke beech madhyasth bankar Demat account kholta hai","Company ka malik","Stock exchange ka judge"],a:1,e:"DP wo broker ya bank hai jiske through aapka Demat account khulta aur operate hota hai."},
+ {q:"Bharat me do depositories kaun si hain?",o:["NSE aur BSE","NSDL aur CDSL","RBI aur SEBI","SBI aur HDFC"],a:1,e:"NSDL aur CDSL Bharat ki do depositories hain jahan shares electronic form me rakhe jate hain."},
+ {q:"IPO ka matlab kya hai?",o:["Internal Profit Order","Initial Public Offering — company pehli baar public ko share bechti hai","Indian Price Index","Investment Protection Office"],a:1,e:"IPO me koi company pehli baar aam public ko apne shares bechkar stock market me list hoti hai."},
+ {q:"Dividend kya hota hai?",o:["Share bechne par laga tax","Company ke munafe ka hissa jo shareholders ko diya jata hai","Broker ki fees","Loan par byaj"],a:1,e:"Dividend company ke munafe ka wo hissa hai jo shareholders ko unke shares ke hisaab se milta hai."},
+ {q:"Mutual fund kya hai?",o:["Ek bank account","Bahut se niveshakon ka paisa ikattha karke professional manager dwara share/bond me lagaya gaya fund","Sarkari yojana","Share ka doosra naam"],a:1,e:"Mutual fund me kai niveshakon ka paisa pool hokar expert fund manager ke dwara invest hota hai."},
+ {q:"SIP ka full form aur matlab kya hai?",o:["Systematic Investment Plan — niyamit antaral par nishchit rakam invest karna","Share Insurance Policy","Stock Index Price","Single Investment Plan"],a:0,e:"SIP matlab Systematic Investment Plan — har mahine jaise niyamit antaral par thodi-thodi rakam invest karna."},
+ {q:"NAV kya hota hai?",o:["Mutual fund ki ek unit ki keemat (Net Asset Value)","Share ka face value","Broker ka commission","Exchange ki fees"],a:0,e:"NAV (Net Asset Value) mutual fund ki ek unit ki keemat hoti hai, jo roz calculate hoti hai."},
+ {q:"P/E ratio kya batata hai?",o:["Price to Earnings — share ki keemat company ki per-share kamai ke mukable kitni hai","Profit aur Expense ka antar","Price aur Equity ka yog","Pehla aur aakhri bhav"],a:0,e:"P/E ratio = share price ÷ earnings per share; ye batata hai ki kamai ke mukable keemat kitni zyada hai."},
+ {q:"Market capitalisation (market cap) kaise nikala jata hai?",o:["Share price × kul shares ki sankhya","Company ka kul munafa","Share price ÷ kul shares","Kul karz − kul sampatti"],a:0,e:"Market cap = ek share ki keemat × company ke kul shares; isse company ka bazaar aakar pata chalta hai."},
+ {q:"Bull market kise kehte hain?",o:["Jab bhav lagatar gir rahe hon","Jab bhav badh rahe hon aur niveshakon me aasha (optimism) ho","Jab market band ho","Jab sirf bank share badhen"],a:1,e:"Bull market me share bhav aam taur par badhte hain aur mahaul aashawadi hota hai."},
+ {q:"Bear market kise kehte hain?",o:["Jab bhav badh rahe hon","Jab bhav lagatar gir rahe hon aur niveshak savdhaan/nirash hon","Jab market me chhutti ho","Jab IPO aata hai"],a:1,e:"Bear market me bhavon me lagatar girawat aati hai aur niveshakon ka bharosa kam hota hai."},
+ {q:"SEBI ka full form kya hai?",o:["Securities and Exchange Board of India","Stock Exchange Bank of India","Share Equity Board of India","Securities Evaluation Bureau of India"],a:0,e:"SEBI matlab Securities and Exchange Board of India — Bharat ke securities market ka niyamak (regulator)."},
+ {q:"SEBI ka mukhya kaam kya hai?",o:["Share kharidna-bechna","Niveshakon ki suraksha aur securities market ka niyaman (regulation)","Bankon ko loan dena","Tax vasoolna"],a:1,e:"SEBI niveshakon ke hiton ki raksha karta hai aur stock market ke niyam banakar unka palan karata hai."},
+ {q:"Market order ka matlab kya hai?",o:["Sirf apni tay keemat par hi kharidna","Maujooda bazaar bhav par turant kharidna/bechna","Kal ke liye order lagana","Order cancel karna"],a:1,e:"Market order maujooda bhav par turant execute hota hai — keemat par niyantran nahi rehta."},
+ {q:"Limit order ka matlab kya hai?",o:["Bina keemat dekhe kharidna","Sirf apni tay (ya usse behtar) keemat par hi kharidna/bechna","Sirf ek share kharidna","Order ki samay-seema"],a:1,e:"Limit order me aap keemat tay karte hain; order usi ya behtar keemat par hi execute hota hai."},
+ {q:"Stop-loss order ka uddeshya kya hai?",o:["Munafa pakka karna","Bhav ek tay star se neeche jaye to bechkar nuksan seemit karna","Share muft me pana","Tax bachana"],a:1,e:"Stop-loss ek suraksha upaay hai — bhav trigger star par aate hi bechne ka order lag jata hai taaki nuksan seemit rahe."},
+ {q:"Stock market index kya hota hai?",o:["Ek company ka share bhav","Chuni hui companies ke bhavon se bana sanketak (indicator) jo market ki disha dikhata hai","Brokeron ki suchi","IPO ki suchi"],a:1,e:"Index chuni hui companies ke bhavon ka sanketak hai — Sensex aur Nifty iske udaharan hain."},
+ {q:"Blue-chip company kise kehte hain?",o:["Nayi chhoti company","Badi, sthapit aur aarthik roop se majboot pratishthit company","Neelay rang ka logo wali company","Sirf IT company"],a:1,e:"Blue-chip badi, purani aur sthir company ko kehte hain jiski bazaar me achhi saakh hoti hai."},
+ {q:"Share ka face value kya hota hai?",o:["Bazaar me chal raha bhav","Share par ankit mool (nominal) keemat","Bechne par mila munafa","Dividend ki rakam"],a:1,e:"Face value share ki ankit mool keemat hai; bazaar bhav isse kam ya zyada ho sakta hai."},
+ {q:"Bonus shares kya hote hain?",o:["Muft me mile naye share jo company maujooda shareholders ko unke shares ke anupaat me deti hai","Broker dwara diye gaye share","Karz ke badle mile share","IPO me mile share"],a:0,e:"Bonus shares company apne reserves se maujooda shareholders ko bina extra paisa liye anupaat me deti hai."},
+ {q:"Stock split ka matlab kya hai?",o:["Company do hisso me toot jana","Ek share ko chhote-chhote hisso me baantna — per-share keemat ghatti hai, kul mulya wahi rehta hai","Share bech dena","Do companies ka vilay"],a:1,e:"Stock split me shares ki sankhya badhti hai aur per-share keemat usi anupaat me ghatti hai; kul mulya nahi badalta."},
+ {q:"Rights issue kya hota hai?",o:["Maujooda shareholders ko naye share kharidne ka pehla adhikar (offer) dena","Share bechne ka adhikar chheenna","Sarkari anumati","Dividend ka adhikar"],a:0,e:"Rights issue me company naye shares pehle apne maujooda shareholders ko unke anupaat me offer karti hai."},
+ {q:"Portfolio kise kehte hain?",o:["Ek share ka bhav","Niveshak ke saare niveshon (share, fund, bond aadi) ka sangrah","Demat account ka password","Broker ka daftar"],a:1,e:"Portfolio aapke sabhi niveshon ka sangrah hai — shares, mutual funds, bonds sab milakar."},
+ {q:"Diversification ka matlab kya hai?",o:["Saara paisa ek hi share me lagana","Paisa alag-alag niveshon me baantkar risk kam karna","Roz share bechna","Loan lekar invest karna"],a:1,e:"Diversification matlab risk baantna — paisa alag-alag jagah lagane se ek ke girne ka asar seemit rehta hai."},
+ {q:"Liquidity ka matlab kya hai?",o:["Share ki keemat badhna","Share ko aasani se, bina bhav bigade, kharida-becha ja sakna","Company ke paas nakad hona","Dividend milna"],a:1,e:"Liquidity batati hai ki koi share kitni aasani se bazaar me kharida-becha ja sakta hai."},
+ {q:"Volatility kya batati hai?",o:["Share bhav me utaar-chadhaav ki teevrata","Company ka munafa","Share ki sankhya","Dividend ki dar"],a:0,e:"Volatility bhav ke utaar-chadhaav ki maap hai — zyada volatility matlab bhav tezi se upar-neeche hota hai."},
+ {q:"Circuit breaker/limit ka uddeshya kya hai?",o:["Trading tez karna","Atyadhik bhav-badlav par trading kuch der rokna/seemit karna taaki ghabrahat na faile","Share ki keemat tay karna","Broker badalna"],a:1,e:"Circuit limit bhav ke atyadhik utaar-chadhaav ko rokta hai taaki bazaar me afra-tafri na mache."},
+ {q:"Bharat me NSE/BSE par equity trading ka aam samay kya hai?",o:["Subah 9:15 se dopahar 3:30 (IST), kaamkaji dinon me","24 ghante","Subah 6 se raat 10","Sirf dopahar 12 se 4"],a:0,e:"Equity bazaar aam taur par kaamkaji dinon me subah 9:15 se dopahar 3:30 IST tak khula rehta hai."},
+ {q:"T+1 settlement ka matlab kya hai?",o:["Share ek saal baad milta hai","Sauda hone ke agle kaamkaji din share/paisa ka settlement ho jata hai","Tax ek din baad lagta hai","Order ek ghante me cancel hota hai"],a:1,e:"T+1 me kharide gaye share agle kaamkaji din (T+1) tak Demat account me aa jate hain."},
+ {q:"Broker ka kaam kya hota hai?",o:["Company chalana","Niveshak ke buy/sell order exchange tak pahunchakar execute karna","Share ki keemat tay karna","SEBI ke niyam banana"],a:1,e:"Broker niveshak aur stock exchange ke beech ka madhyasth hai jo buy/sell orders execute karta hai."},
+ {q:"Trading account aur Demat account me antar kya hai?",o:["Dono ek hi hain","Trading account se buy/sell order lagta hai, Demat account me share rakhe jate hain","Demat se order lagta hai, trading me share rehte hain","Trading account bank me hota hai"],a:1,e:"Order trading account se lagta hai aur kharide gaye share Demat account me surakshit rehte hain."},
+ {q:"EPS (Earnings Per Share) kaise nikala jata hai?",o:["Kul munafa ÷ kul shares ki sankhya","Share price ÷ munafa","Dividend ÷ share price","Kul sampatti ÷ karz"],a:0,e:"EPS = company ka kul shuddh munafa ÷ kul shares; ye prati-share kamai batata hai."},
+ {q:"Dividend yield ka formula kya hai?",o:["(Prati-share saalana dividend ÷ share price) × 100","Share price ÷ dividend","Munafa ÷ karz","NAV ÷ face value"],a:0,e:"Dividend yield batata hai ki share ki keemat ke mukable dividend ke roop me kitne pratishat aay mil rahi hai."}
+]}];
+
+var BANK = [];
+QUESTION_PACKS.forEach(function(p){ p.questions.forEach(function(q){ BANK.push(q); }); });
+
+var LEVELS = [
+ {id:1,name:"Level 1 · Beginner",time:20,points:100,unlock:0},
+ {id:2,name:"Level 2 · Intermediate",time:15,points:150,unlock:5},
+ {id:3,name:"Level 3 · Expert",time:10,points:200,unlock:8}
+];
+var RANKS = [[0,"Beginner"],[200,"Learner"],[500,"Investor Mind"],[1000,"Market Scholar"],[2000,"Sensex Star"]];
+var BADGES = [
+ {id:"first",t:"Pehla Kadam",d:"Pehla round poora karo"},
+ {id:"daily",t:"Daily Player",d:"Aaj Ka Daily khelo"},
+ {id:"five",t:"5 Sahi",d:"Ek round me 5+ sahi jawab"},
+ {id:"perfect",t:"Perfect 10",d:"10 me se 10 sahi"},
+ {id:"combo",t:"Combo King",d:"Lagatar 3 sahi (combo x3)"},
+ {id:"lvl2",t:"Level 2 Unlock",d:"Level 2 kholo"},
+ {id:"lvl3",t:"Level 3 Unlock",d:"Level 3 kholo"},
+ {id:"streak3",t:"3 Din Streak",d:"3 din lagatar Daily khelo"}
+];
+
+/* ---------- State (in-memory + Playables SDK save/load, koi localStorage nahi) ---------- */
+var state = { xp:0, best:-1, streak:0, lastDaily:"", dailyBest:{}, badges:{},
+              answeredToday:0, answeredDate:"", hasPlayed:false };
+var selectedLevel = 1, selectedDate = todayStr();
+
+function $(id){ return document.getElementById(id); }
+function todayStr(d){ d = d || new Date();
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function addDays(str,n){ var p=str.split("-"), d=new Date(+p[0],+p[1]-1,+p[2]); d.setDate(d.getDate()+n); return todayStr(d); }
+function prettyDate(str){ var p=str.split("-"), d=new Date(+p[0],+p[1]-1,+p[2]);
+  return d.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}); }
+function rankOf(xp){ var r=RANKS[0][1]; RANKS.forEach(function(x){ if(xp>=x[0]) r=x[1]; }); return r; }
+function unlockedLevel(){ if(state.best>=8) return 3; if(state.best>=5) return 2; return 1; }
+
+/* ---------- Playables SDK (guarded — SDK na ho to game aaram se chalta hai) ---------- */
+function sdk(){ try{ return (typeof ytgame!=="undefined") ? ytgame : null; }catch(e){ return null; } }
+function sdkSave(){ var s=sdk(); if(s&&s.game&&s.game.saveData){ try{ s.game.saveData(JSON.stringify(state)); }catch(e){} } }
+function sdkLoad(){ var s=sdk();
+  if(s&&s.game&&s.game.loadData){ try{
+    var p=s.game.loadData();
+    if(p&&p.then) p.then(function(data){ if(data){ try{ var d=JSON.parse(data);
+      if(d&&typeof d==="object"){ for(var k in state) if(k in d) state[k]=d[k]; renderAll(); } }catch(e){} } }).catch(function(){});
+  }catch(e){} } }
+function sdkInterstitial(){ var s=sdk(); if(s&&s.ads&&s.ads.requestInterstitialAd){ try{ s.ads.requestInterstitialAd(); }catch(e){} } }
+function sdkRewarded(cb){ var s=sdk();
+  if(s&&s.ads&&s.ads.requestRewardedAd){ try{
+    var p=s.ads.requestRewardedAd("hint");
+    if(p&&p.then){ p.then(function(ok){ cb(ok!==false); }).catch(function(){ cb(true); }); return; }
+  }catch(e){} }
+  cb(true); /* SDK/ads na ho to hint seedha milta hai */ }
+function sdkScore(score){ var s=sdk(); if(s&&s.engagement&&s.engagement.sendScore){ try{ s.engagement.sendScore(score); }catch(e){} } }
+
+/* ---------- Audio (halki beep, user tap ke baad hi) ---------- */
+var audioCtx=null;
+function beep(freq,dur){ try{
+  if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==="suspended") audioCtx.resume();
+  var o=audioCtx.createOscillator(), g=audioCtx.createGain();
+  o.frequency.value=freq; o.type="sine"; g.gain.value=0.08;
+  o.connect(g); g.connect(audioCtx.destination); o.start();
+  g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime+dur); o.stop(audioCtx.currentTime+dur);
+}catch(e){} }
+
+/* ---------- Deterministic daily set ---------- */
+function hashSeed(str){ var h=2166136261; for(var i=0;i<str.length;i++){ h^=str.charCodeAt(i); h=Math.imul(h,16777619); } return h>>>0; }
+function rng(seed){ return function(){ seed|=0; seed=seed+0x6D2B79F5|0;
+  var t=Math.imul(seed^seed>>>15,1|seed); t=t+Math.imul(t^t>>>7,61|t)^t;
+  return ((t^t>>>14)>>>0)/4294967296; }; }
+function dailyQuestions(dateStr){
+  var idx=BANK.map(function(_,i){return i;}), r=rng(hashSeed("stock-"+dateStr));
+  for(var i=idx.length-1;i>0;i--){ var j=Math.floor(r()*(i+1)); var t=idx[i]; idx[i]=idx[j]; idx[j]=t; }
+  return idx.slice(0,10).map(function(i){ return BANK[i]; });
+}
+function shuffledQuestions(){
+  var idx=BANK.map(function(_,i){return i;});
+  for(var i=idx.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=idx[i]; idx[i]=idx[j]; idx[j]=t; }
+  return idx.slice(0,10).map(function(i){ return BANK[i]; });
+}
+
+/* ---------- Render: stats, levels, dates, goal, badges ---------- */
+function renderStats(){
+  $("stXp").textContent=state.xp;
+  $("stRank").textContent=rankOf(state.xp);
+  $("stStreak").textContent=state.streak+" din";
+  $("stBest").textContent=state.best<0?"—":state.best+"/10";
+  if(state.hasPlayed){
+    $("levelHint").innerHTML="Wapas swagat hai! Best <b>"+state.best+"/10</b> · XP <b>"+state.xp+"</b> · Streak <b>"+state.streak+" din</b> · Level <b>"+unlockedLevel()+"</b> tak unlock hai.";
+  }
+}
+function renderLevels(){
+  var un=unlockedLevel(), box=$("levels"); box.innerHTML="";
+  LEVELS.forEach(function(lv){
+    var locked=lv.id>un;
+    var b=document.createElement("button"); b.type="button";
+    b.className="level"+(selectedLevel===lv.id?" selected":"")+(locked?" locked":"");
+    b.innerHTML='<div class="lv">'+lv.name+'</div><div class="meta">Har sawal: '+lv.time+' second<br>Sahi jawab: '+lv.points+' points</div>'+
+      (locked?'<div class="lock">Unlock: ek round me '+lv.unlock+'+/10 sahi jawab</div>':'<div class="lock">Unlock hai ✓</div>');
+    b.setAttribute("aria-pressed", selectedLevel===lv.id?"true":"false");
+    b.onclick=function(){
+      if(locked){ $("dailyMsg").textContent=lv.name+" band hai — pehle ek round me "+lv.unlock+" ya zyada sahi jawab do."; return; }
+      selectedLevel=lv.id; renderLevels();
+    };
+    box.appendChild(b);
+  });
+}
+function renderDates(){
+  var chips=$("dateChips"); chips.innerHTML="";
+  for(var i=0;i<7;i++){
+    (function(i){
+      var ds=addDays(todayStr(),-i);
+      var label=i===0?"Aaj":(i===1?"Kal":prettyDate(ds).replace(/ \d{4}$/,""));
+      var c=document.createElement("button"); c.type="button";
+      c.className="chip"+(selectedDate===ds?" selected":""); c.textContent=label;
+      c.onclick=function(){ selectDate(ds); };
+      chips.appendChild(c);
+    })(i);
+  }
+  var input=$("dateInput"); input.max=todayStr(); input.value=selectedDate;
+  var best=state.dailyBest[selectedDate];
+  $("dailyBest").innerHTML="Chuni date: <b>"+prettyDate(selectedDate)+"</b>"+
+    (selectedDate===todayStr()?" (Aaj)":"")+
+    " · Is date ka best: <b>"+(best===undefined?"abhi nahi khela":best+"/10")+"</b>";
+}
+function selectDate(ds){
+  if(ds>todayStr()){ $("dailyMsg").textContent="Aane wali date band hai — future ka set pehle nahi khulta."; return; }
+  selectedDate=ds; $("dailyMsg").textContent=""; renderDates();
+}
+function renderGoal(){
+  var n=(state.answeredDate===todayStr())?state.answeredToday:0;
+  $("goalText").textContent=n>=10?"Aaj ka goal poora! 10 sawalon ke jawab de diye. Kal phir aana.":"Aaj 10 sawalon ke jawab do — ab tak "+n+"/10.";
+  $("goalBar").style.width=Math.min(100,n*10)+"%";
+}
+function renderBadges(){
+  var box=$("badges"); box.innerHTML="";
+  BADGES.forEach(function(bd,i){
+    var on=!!state.badges[bd.id];
+    var d=document.createElement("div"); d.className="badge"+(on?" on":"");
+    d.innerHTML='<div class="medal">'+(on?"★":(i+1))+'</div><div class="bt">'+bd.t+'</div><div class="bd">'+bd.d+'</div>';
+    box.appendChild(d);
+  });
+}
+function renderAll(){ renderStats(); renderLevels(); renderDates(); renderGoal(); renderBadges(); }
+function award(id){ if(!state.badges[id]){ state.badges[id]=true; return true; } return false; }
+
+/* ---------- Quiz engine ---------- */
+var game=null;
+function startRound(mode,dateStr){
+  var lv=LEVELS[selectedLevel-1];
+  game={ mode:mode, date:dateStr||"", level:lv,
+    questions: mode==="daily" ? dailyQuestions(dateStr) : shuffledQuestions(),
+    idx:0, score:0, correct:0, combo:0, maxCombo:0, hintUsed:false,
+    answered:false, timer:null, deadline:0, remaining:lv.time*1000, paused:false };
+  $("result").className="result"; $("result").innerHTML="";
+  $("quiz").className="quiz open";
+  $("qMode").textContent = mode==="daily"
+    ? ("Daily Challenge · "+prettyDate(dateStr)+(dateStr===todayStr()?" (Aaj)":""))
+    : ("Starter Round · "+lv.name);
+  showQuestion();
+  $("quiz").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function showQuestion(){
+  var q=game.questions[game.idx];
+  game.answered=false; game.remaining=game.level.time*1000;
+  $("qNum").textContent=(game.idx+1)+"/10";
+  $("qScore").textContent=game.score;
+  $("qCombo").textContent="x"+game.combo;
+  $("qText").textContent=q.q;
+  $("feedback").className="feedback"; $("feedback").innerHTML="";
+  $("nextBtn").style.display="none";
+  $("nextBtn").textContent=game.idx===9?"Result Dekho →":"Agla Sawal →";
+  var hb=$("hintBtn"); hb.disabled=game.hintUsed;
+  hb.textContent=game.hintUsed?"Hint use ho gaya":"Hint Lo (2 galat option hatao)";
+  var box=$("opts"); box.innerHTML="";
+  q.o.forEach(function(text,i){
+    var b=document.createElement("button"); b.type="button"; b.className="opt";
+    b.textContent="ABCD"[i]+". "+text;
+    b.onclick=function(){ answer(i,false); };
+    box.appendChild(b);
+  });
+  startTimer();
+}
+function startTimer(){
+  stopTimer();
+  game.deadline=Date.now()+game.remaining; game.paused=false;
+  tick();
+  game.timer=setInterval(tick,100);
+}
+function tick(){
+  if(!game||game.answered||game.paused) return;
+  var left=Math.max(0,game.deadline-Date.now());
+  $("qTime").textContent=Math.ceil(left/1000)+"s";
+  $("timerBar").style.width=(left/(game.level.time*1000)*100)+"%";
+  $("timerWrap").className="timerwrap"+(left<=5000?" low":"");
+  if(left<=0) answer(-1,true);
+}
+function stopTimer(){ if(game&&game.timer){ clearInterval(game.timer); game.timer=null; } }
+function pauseGame(){ if(game&&!game.answered&&!game.paused){ game.paused=true; game.remaining=Math.max(0,game.deadline-Date.now()); } }
+function resumeGame(){ if(game&&game.paused&&!game.answered){ game.paused=false; game.deadline=Date.now()+game.remaining; } }
+
+function answer(choice,timeout){
+  if(!game||game.answered) return;
+  game.answered=true; stopTimer();
+  var q=game.questions[game.idx], ok=(choice===q.a);
+  var opts=$("opts").children;
+  for(var i=0;i<opts.length;i++){
+    opts[i].disabled=true;
+    if(i===q.a) opts[i].classList.add("correct");
+    else if(i===choice) opts[i].classList.add("wrong");
+  }
+  if(ok){
+    game.combo++; game.maxCombo=Math.max(game.maxCombo,game.combo);
+    var timeLeft=Math.max(0,game.deadline-Date.now());
+    var pts=game.level.points + Math.round(timeLeft/1000)*2 + (game.combo>=3?30:0);
+    game.score+=pts; game.correct++;
+    beep(880,0.18);
+  } else { game.combo=0; beep(220,0.25); }
+  /* daily goal count */
+  if(state.answeredDate!==todayStr()){ state.answeredDate=todayStr(); state.answeredToday=0; }
+  state.answeredToday++; renderGoal();
+  $("qScore").textContent=game.score;
+  $("qCombo").textContent="x"+game.combo;
+  $("qTime").textContent="0s"; $("timerBar").style.width="0%";
+  var fb=$("feedback");
+  fb.innerHTML='<span class="verdict '+(ok?"ok":"no")+'">'+
+    (timeout?"Time khatm! Sahi jawab: ":"")+(ok?"Sahi jawab!":"Galat jawab.")+'</span><br>'+q.e;
+  fb.className="feedback show";
+  $("hintBtn").disabled=true;
+  var nb=$("nextBtn"); nb.style.display="";
+  nb.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function nextQuestion(){
+  if(game.idx<9){ game.idx++; showQuestion(); $("quiz").scrollIntoView({behavior:"smooth",block:"start"}); }
+  else finishRound();
+}
+function finishRound(){
+  stopTimer();
+  var correct=game.correct, xpGain=Math.round(game.score/10);
+  var prevBest=state.best, prevUnlock=unlockedLevel();
+  state.xp+=xpGain; state.hasPlayed=true;
+  if(correct>state.best) state.best=correct;
+  var newBadges=[];
+  if(award("first")) newBadges.push("Pehla Kadam");
+  if(correct>=5&&award("five")) newBadges.push("5 Sahi");
+  if(correct===10&&award("perfect")) newBadges.push("Perfect 10");
+  if(game.maxCombo>=3&&award("combo")) newBadges.push("Combo King");
+  if(unlockedLevel()>=2&&award("lvl2")) newBadges.push("Level 2 Unlock");
+  if(unlockedLevel()>=3&&award("lvl3")) newBadges.push("Level 3 Unlock");
+  var streakNote="";
+  if(game.mode==="daily"){
+    var prev=state.dailyBest[game.date];
+    if(prev===undefined||correct>prev) state.dailyBest[game.date]=correct;
+    if(game.date===todayStr()){
+      if(award("daily")) newBadges.push("Daily Player");
+      if(state.lastDaily!==todayStr()){
+        state.streak=(state.lastDaily===addDays(todayStr(),-1))?state.streak+1:1;
+        state.lastDaily=todayStr();
+        streakNote="Streak ab "+state.streak+" din ki hai.";
+        if(state.streak>=3&&award("streak3")) newBadges.push("3 Din Streak");
+      } else streakNote="Aaj ka Daily pehle hi streak me gin liya gaya hai — streak "+state.streak+" din.";
+    } else streakNote="Purani date ka set khela — streak sirf aaj khelne par badhti hai.";
+  }
+  sdkSave(); sdkScore(game.score); sdkInterstitial();
+  $("quiz").className="quiz";
+  /* near-miss sandesh */
+  var near="";
+  if(correct===9) near="Bas 1 sawal se Perfect 10 reh gaya — agli baar pakka!";
+  else if(correct===4&&prevUnlock<2) near="Bas 1 sahi jawab aur — Level 2 unlock ho jata!";
+  else if(correct===7&&prevUnlock<3) near="Bas 1 sahi jawab aur — Level 3 unlock ho jata!";
+  else if(correct>=8) near="Shandaar! Stock market basics par pakad majboot ho rahi hai.";
+  else if(correct>=5) near="Badhiaya koshish — har jawab ki samajh padhkar agla round aur behtar hoga.";
+  else near="Koi baat nahi — basics seekhne ke liye hi ye game hai. Ek aur round khelo!";
+  var r=$("result");
+  r.innerHTML="<h2>"+(game.mode==="daily"?"Daily Challenge Poora!":"Starter Round Poora!")+"</h2>"+
+    '<div class="big">'+correct+'/10 sahi</div>'+
+    "<p>Score: <b>"+game.score+"</b> · XP mila: <b>+"+xpGain+"</b> (kul "+state.xp+" XP · "+rankOf(state.xp)+")"+
+    (game.maxCombo>=2?" · Best combo: <b>x"+game.maxCombo+"</b>":"")+"</p>"+
+    '<p class="near">'+near+"</p>"+
+    (streakNote?"<p>"+streakNote+"</p>":"")+
+    (newBadges.length?"<p>Naye badges: <b>"+newBadges.join(", ")+"</b> ★</p>":"")+
+    (unlockedLevel()>prevUnlock?"<p><b>Level "+unlockedLevel()+" unlock ho gaya!</b> Upar level chuno aur chunauti badhao.</p>":"")+
+    '<div class="qactions"><button class="btn btn-gold" id="againBtn" type="button">Phir Khelo</button>'+
+    '<button class="btn btn-ghost" id="homeBtn" type="button">Upar Jao</button></div>'+
+    '<p style="font-size:.85rem">Sirf shiksha ke liye, nivesh salah nahi.</p>';
+  r.className="result open";
+  if(correct>=7){ /* celebration confetti */
+    var colors=["#f2b93b","#ffd873","#2fbf71","#7fb2ff"];
+    for(var i=0;i<36;i++){
+      var c=document.createElement("span"); c.className="confetti";
+      c.style.left=(Math.random()*100)+"%";
+      c.style.background=colors[i%colors.length];
+      c.style.animationDelay=(Math.random()*0.7)+"s";
+      r.appendChild(c);
+    }
+    beep(1046,0.3);
+  }
+  $("againBtn").onclick=function(){ startRound(game.mode,game.date); };
+  $("homeBtn").onclick=function(){ window.scrollTo({top:0,behavior:"smooth"}); };
+  renderAll();
+  r.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+/* ---------- Controls ---------- */
+$("starterBtn").onclick=function(){ beep(660,0.08); startRound("starter"); };
+$("dailyBtn").onclick=function(){ beep(660,0.08); selectDate(todayStr()); startRound("daily",todayStr()); };
+$("playTodayBtn").onclick=function(){ selectDate(todayStr()); startRound("daily",todayStr()); };
+$("playDateBtn").onclick=function(){
+  var ds=$("dateInput").value||selectedDate;
+  if(ds>todayStr()){ $("dailyMsg").textContent="Aane wali date band hai — future ka set pehle nahi khulta."; return; }
+  selectDate(ds); startRound("daily",ds);
+};
+$("dateInput").addEventListener("change",function(){
+  if(this.value) selectDate(this.value);
+});
+$("nextBtn").onclick=nextQuestion;
+$("hintBtn").onclick=function(){
+  if(!game||game.answered||game.hintUsed) return;
+  sdkRewarded(function(granted){
+    if(!granted||!game||game.answered) return;
+    game.hintUsed=true;
+    var q=game.questions[game.idx], opts=$("opts").children, removed=0;
+    for(var i=0;i<opts.length&&removed<2;i++){
+      if(i!==q.a){ opts[i].disabled=true; opts[i].classList.add("eliminated"); removed++; }
+    }
+    $("hintBtn").disabled=true; $("hintBtn").textContent="Hint use ho gaya";
+  });
+};
+
+/* SDK pause/resume + tab chhupne par timer ruke */
+(function(){ var s=sdk();
+  if(s&&s.system){
+    if(s.system.onPause) try{ s.system.onPause(pauseGame); }catch(e){}
+    if(s.system.onResume) try{ s.system.onResume(resumeGame); }catch(e){}
+  }
+  if(s&&s.game){
+    if(s.game.firstFrameReady) try{ s.game.firstFrameReady(); }catch(e){}
+    if(s.game.gameReady) try{ s.game.gameReady(); }catch(e){}
+  }
+})();
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden) pauseGame(); else resumeGame();
+});
+
+$("bankLine").textContent="Sawal Bank: "+BANK.length+" sawal · Last update: 25 Dec 2026";
+renderAll();
+sdkLoad();
+</script>
+</body>
+</html>
