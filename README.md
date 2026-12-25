@@ -12,3 +12,4 @@ New question packs are added regularly; old questions always remain.
 - **English Vocab Challenge** — synonyms, antonyms, idioms, grammar. Play: https://praveen071194.github.io/sarkari-exam-quiz-challenge/english.html
 - **Science Quiz Challenge** — physics, chemistry, biology, space. Play: https://praveen071194.github.io/sarkari-exam-quiz-challenge/science.html
 - **Stock Market Quiz** — market basics, educational only. Play: https://praveen071194.github.io/sarkari-exam-quiz-challenge/stock-market.html
+- **Accounting Quiz Challenge** — journal, depreciation, ratio, GST basics. Play: https://praveen071194.github.io/sarkari-exam-quiz-challenge/accounting.html
