@@ -102,6 +102,7 @@ $("playBtn").onclick=start;$("againBtn").onclick=start;$("restartBtn").onclick=s
 $("nextBtn").onclick=function(){idx++;if(idx>=scenes.length){endGame();}else{showScene();window.scrollTo(0,0);}};
 updateMeter();sdkReady();
 </script>
+<style>/*playfix-css*/body{padding-bottom:130px!important}.bar{pointer-events:none}.bar button,.bar a{pointer-events:auto}</style>
 <script>/*playfix-v1: Play dabne par game screen par dikhe*/
 (function(){
 function showGame(){
@@ -109,7 +110,7 @@ function showGame(){
     var covers=document.querySelectorAll('img.cover,img.hero,img.coverphoto,.coverphoto');
     for(var i=0;i<covers.length;i++){var c=covers[i];if(c.getBoundingClientRect().height>180){c.style.display='none';}}
     var target=null;
-    var cands=document.querySelectorAll('canvas,#game,[id*="game"],[id*="Game"],main,section');
+    var cands=document.querySelectorAll('canvas,#game,#stage,#gates,#hud,[id*="game"],[id*="Game"],main,section');
     for(var j=0;j<cands.length;j++){var el=cands[j];var r=el.getBoundingClientRect();var st=getComputedStyle(el);
       if(st.display!=='none'&&st.visibility!=='hidden'&&r.height>120&&r.width>120){target=el;break;}}
     if(target){var y=target.getBoundingClientRect().top+window.scrollY-8;window.scrollTo(0,Math.max(0,y));}
@@ -120,7 +121,7 @@ document.addEventListener('click',function(e){
   if(!b)return;
   var t=(b.textContent||'')+' '+(b.id||'');
   if(!/play|start|shuru|khelo|restart|again|phir|level|round/i.test(t))return;
-  setTimeout(showGame,150);setTimeout(showGame,600);
+  setTimeout(showGame,150);setTimeout(showGame,600);setTimeout(showGame,1200);setTimeout(showGame,2000);
 },true);
 })();
 </script>
