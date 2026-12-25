@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Current Affairs Quiz</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  :root{
+    --navy:#071633;--navy2:#0b2150;--navy3:#122c66;--gold:#f5b921;--gold2:#ffd75e;
+    --ink:#f4f7ff;--muted:#a9bce0;--card:#0e2560;--card2:#102a6e;--line:rgba(245,185,33,.35);
+    --green:#22c55e;--red:#ef4444;--radius:18px;
+  }
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;
+    background:
+      radial-gradient(900px 500px at 85% -5%,rgba(245,185,33,.20),transparent 60%),
+      radial-gradient(800px 600px at -10% 30%,rgba(38,84,199,.45),transparent 60%),
+      linear-gradient(180deg,var(--navy),#050f28 70%);
+    color:var(--ink);min-height:100vh;
+    padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));}
+  button{font:inherit;cursor:pointer;min-height:44px}
+  button:focus-visible,input:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+  .wrap{max-width:980px;margin:0 auto;padding:18px 16px 8px}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:24px;
+    padding:26px 22px 22px;background:linear-gradient(135deg,var(--navy3),var(--navy2) 60%,#081a42)}
+  .hero::after{content:"NEWS";position:absolute;right:-8px;bottom:-38px;font-size:118px;font-weight:900;
+    letter-spacing:-6px;color:rgba(245,185,33,.09);pointer-events:none;line-height:1}
+  .exam-tag{display:inline-flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .exam-tag span{font-size:12px;font-weight:800;letter-spacing:.08em;padding:5px 10px;border-radius:999px;
+    border:1px solid var(--line);color:var(--gold2);background:rgba(245,185,33,.08)}
+  h1{margin:0;font-size:clamp(34px,7vw,56px);line-height:1.02;font-weight:900;letter-spacing:-.5px}
+  h1 .gold{color:var(--gold)}
+  .hero p{margin:12px 0 0;color:var(--muted);font-size:16px;line-height:1.55;max-width:620px;position:relative;z-index:1}
+  .hero p b{color:var(--ink)}
+  .mix{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;position:relative;z-index:1}
+  .mix span{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);
+    padding:7px 12px;border-radius:999px;font-size:13px;font-weight:700}
+  .bank{margin-top:16px;font-size:13px;color:var(--gold2);font-weight:700;position:relative;z-index:1}
+
+  /* ---------- Stats ---------- */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+  .stat{background:var(--card);border:1px solid rgba(255,255,255,.10);border-radius:var(--radius);padding:14px 10px;text-align:center}
+  .stat .v{font-size:24px;font-weight:900;color:var(--gold2);line-height:1.1}
+  .stat .l{font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+  .goal{margin-top:10px;background:var(--card);border:1px solid rgba(255,255,255,.10);border-radius:var(--radius);padding:14px 16px}
+  .goal-head{display:flex;justify-content:space-between;gap:10px;font-weight:800;font-size:14px}
+  .goal-head span:last-child{color:var(--gold2)}
+  .bar{height:12px;border-radius:999px;background:rgba(255,255,255,.10);overflow:hidden;margin-top:10px}
+  .bar>i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .5s ease}
+  .goal small{color:var(--muted);display:block;margin-top:7px}
+
+  h2{font-size:22px;margin:28px 0 4px;font-weight:900}
+  .sub{color:var(--muted);margin:0 0 14px;font-size:14px;line-height:1.5}
+
+  /* ---------- Levels ---------- */
+  .levels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .level{text-align:left;border-radius:20px;padding:18px 16px;color:var(--ink);position:relative;
+    background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid rgba(255,255,255,.12);
+    transition:transform .15s ease,border-color .15s ease;width:100%}
+  .level:not(:disabled):hover{transform:translateY(-3px);border-color:var(--gold)}
+  .level:disabled{opacity:.55;cursor:not-allowed}
+  .level .lv{font-size:12px;font-weight:900;letter-spacing:.1em;color:var(--gold2)}
+  .level .name{font-size:20px;font-weight:900;margin:5px 0 8px}
+  .level .meta{color:var(--muted);font-size:13.5px;line-height:1.6}
+  .level .lock{margin-top:12px;font-size:13px;font-weight:800;color:var(--gold2)}
+  .level .best{margin-top:12px;font-size:13px;font-weight:800;color:#7ee2a3}
+
+  /* ---------- Daily ---------- */
+  .daily{background:linear-gradient(150deg,#17347c,var(--card));border:1px solid var(--line);
+    border-radius:22px;padding:20px}
+  .daily h3{margin:0;font-size:20px;font-weight:900}
+  .daily p{color:var(--muted);margin:7px 0 16px;line-height:1.55;font-size:14.5px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;
+    padding:14px 20px;font-weight:900;font-size:16px;text-decoration:none}
+  .btn-gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#231a00;box-shadow:0 8px 24px rgba(245,185,33,.28)}
+  .btn-gold:active{transform:scale(.98)}
+  .btn-ghost{background:rgba(255,255,255,.08);color:var(--ink);border:1px solid rgba(255,255,255,.18)}
+  .btn-block{width:100%}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 12px}
+  .chip{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:var(--ink);
+    border-radius:999px;padding:9px 14px;font-weight:800;font-size:13.5px;min-height:40px}
+  .chip[aria-pressed="true"]{background:var(--gold);color:#231a00;border-color:var(--gold)}
+  .date-row{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
+  .date-row input[type="date"]{flex:1 1 180px;background:#081a42;color:var(--ink);border:1px solid rgba(255,255,255,.25);
+    border-radius:14px;padding:12px 14px;font:inherit;font-weight:700;min-height:50px;color-scheme:dark}
+  .date-info{margin-top:12px;font-size:14px;color:var(--muted);line-height:1.55}
+  .date-info b{color:var(--gold2)}
+
+  /* ---------- Badges ---------- */
+  .badges{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .badge{background:var(--card);border:1px solid rgba(255,255,255,.10);border-radius:var(--radius);
+    padding:16px 10px;text-align:center;opacity:.45;filter:grayscale(.7)}
+  .badge.earned{opacity:1;filter:none;border-color:var(--line)}
+  .badge .ic{font-size:30px;line-height:1}
+  .badge .bn{font-weight:900;font-size:13.5px;margin-top:8px}
+  .badge .bd{color:var(--muted);font-size:12px;margin-top:3px;line-height:1.4}
+
+  /* ---------- Quiz ---------- */
+  .hidden{display:none!important}
+  .quiz-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .pill{background:var(--card);border:1px solid rgba(255,255,255,.14);border-radius:999px;
+    padding:8px 14px;font-weight:900;font-size:14px}
+  .pill.gold{color:var(--gold2);border-color:var(--line)}
+  .timer-wrap{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .timer-bar{flex:1;height:14px;background:rgba(255,255,255,.10);border-radius:999px;overflow:hidden}
+  .timer-bar>i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:999px}
+  .timer-bar>i.low{background:linear-gradient(90deg,#f97316,var(--red))}
+  .timer-num{font-size:22px;font-weight:900;min-width:52px;text-align:right;font-variant-numeric:tabular-nums}
+  .qcard{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid rgba(255,255,255,.12);
+    border-radius:22px;padding:22px 20px}
+  .qcat{display:inline-block;font-size:12px;font-weight:900;letter-spacing:.08em;color:#231a00;
+    background:var(--gold);border-radius:999px;padding:5px 11px;text-transform:uppercase}
+  .qtext{font-size:clamp(19px,4.6vw,25px);font-weight:800;line-height:1.45;margin:14px 0 20px}
+  .options{display:grid;gap:11px}
+  .opt{display:flex;gap:13px;align-items:center;text-align:left;width:100%;padding:15px 16px;
+    background:rgba(255,255,255,.05);border:2px solid rgba(255,255,255,.14);border-radius:16px;
+    color:var(--ink);font-size:16.5px;font-weight:700;line-height:1.4;transition:border-color .12s,background .12s}
+  .opt:not(:disabled):hover{border-color:var(--gold)}
+  .opt .key{flex:0 0 34px;height:34px;border-radius:50%;display:grid;place-items:center;
+    background:rgba(245,185,33,.16);color:var(--gold2);font-weight:900}
+  .opt.correct{background:rgba(34,197,94,.18);border-color:var(--green)}
+  .opt.correct .key{background:var(--green);color:#fff}
+  .opt.wrong{background:rgba(239,68,68,.16);border-color:var(--red)}
+  .opt.wrong .key{background:var(--red);color:#fff}
+  .opt:disabled{cursor:default;opacity:.92}
+  .feedback{margin-top:16px;border-radius:16px;padding:16px;font-size:15.5px;line-height:1.6}
+  .feedback.good{background:rgba(34,197,94,.13);border:1px solid rgba(34,197,94,.5)}
+  .feedback.bad{background:rgba(239,68,68,.11);border:1px solid rgba(239,68,68,.5)}
+  .feedback b{display:block;font-size:17px;margin-bottom:4px}
+  .next-row{margin-top:16px}
+
+  /* ---------- Result ---------- */
+  .result{text-align:center;background:linear-gradient(160deg,var(--card2),var(--card));
+    border:1px solid var(--line);border-radius:24px;padding:30px 20px;position:relative;overflow:hidden}
+  .result .big{font-size:clamp(44px,11vw,68px);font-weight:900;line-height:1;color:var(--gold2)}
+  .result h2{margin:10px 0 6px}
+  .result p{color:var(--muted);line-height:1.6;margin:6px auto;max-width:520px}
+  .result .near{color:var(--gold2);font-weight:800}
+  .rstats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+  .new-badges{margin:14px auto;max-width:540px}
+  .new-badges .nb{display:inline-block;margin:4px;padding:9px 14px;border-radius:999px;font-weight:900;font-size:14px;
+    background:rgba(245,185,33,.15);border:1px solid var(--line);color:var(--gold2)}
+  .result-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+  .confetti{position:absolute;top:-12px;width:9px;height:15px;border-radius:2px;pointer-events:none;
+    animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(560px) rotate(720deg);opacity:0}}
+  @media (prefers-reduced-motion:reduce){.confetti{display:none}*{transition:none!important}}
+
+  /* ---------- Bottom bar ---------- */
+  .bottom-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;
+    background:rgba(5,15,40,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);
+    padding:12px 14px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .bottom-bar .inner{max-width:980px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .bottom-bar .btn{padding:15px 10px;font-size:15.5px}
+
+  @media (max-width:640px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .levels{grid-template-columns:1fr}
+    .badges{grid-template-columns:repeat(2,1fr)}
+    .hero{padding:22px 18px}
+    .date-row .btn{flex:1 1 100%}
+  }
+  @media (min-width:641px) and (max-width:860px){.badges{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <!-- ================= HOME ================= -->
+  <section id="home">
+    <div class="hero">
+      <div class="exam-tag"><span>SSC</span><span>RAILWAY</span><span>BANKING</span><span>UPSC / STATE PCS</span></div>
+      <h1 id="heroTitle">Current Affairs <span class="gold">Quiz</span></h1>
+      <p id="heroText">Sirf <b>Current Affairs</b> ke sawal — Khel, Puraskar, Space, Yojana aur Duniya ki badi khabrein, har sawal ke saath mahina-saal wala context. Har round me <b>10 sawal</b>, har jawab asaan Hinglish me samjhaya gaya hai.</p>
+      <div class="mix"><span>🏆 Khel</span><span>🏅 Puraskar &amp; Kitab</span><span>🚀 Space &amp; Vigyan</span><span>🌍 Yojana &amp; Duniya</span></div>
+      <div class="bank">Sawal Bank: 40 sawal · Last update: 25 Dec 2026</div>
+    </div>
+
+    <div class="stats" aria-label="Aapki progress">
+      <div class="stat"><div class="v" id="stXp">0</div><div class="l">XP</div></div>
+      <div class="stat"><div class="v" id="stRank" style="font-size:19px;padding-top:3px">Beginner</div><div class="l">Rank</div></div>
+      <div class="stat"><div class="v" id="stStreak">0 🔥</div><div class="l">Daily Streak</div></div>
+      <div class="stat"><div class="v" id="stBest">—</div><div class="l">Best Score</div></div>
+    </div>
+
+    <div class="goal">
+      <div class="goal-head"><span>🎯 Aaj ka goal — 20 sawal</span><span id="goalText">0 / 20</span></div>
+      <div class="bar"><i id="goalBar"></i></div>
+      <small id="goalHint">Do round khel lo, aaj ka goal pura. Roz thoda practice hi selection ki chaabi hai.</small>
+    </div>
+
+    <h2>Level chuno, shuru karo</h2>
+    <p class="sub">Level 1 me 5 ya zyada sahi jawab do to Level 2 khulega, phir Level 2 se Level 3. Tez jawab par combo bonus bhi milta hai.</p>
+    <div class="levels" id="levels"></div>
+
+    <h2>Daily Challenge</h2>
+    <p class="sub">Har din ka ek fixed set — aaj ka khelo, ya pichhli koi date chuno aur us din ka set phir se try karo. Aane wali date band rahegi.</p>
+    <div class="daily">
+      <h3>★ Aaj Khelo (Play Today)</h3>
+      <p id="todayLine">Aaj ka set taiyaar hai — 10 sawal, har sawal 15 second, sahi jawab par 150 points. Streak sirf aaj khelne par badhegi.</p>
+      <button class="btn btn-gold btn-block" id="playTodayBtn" type="button">★ Aaj Ka Daily Khelo</button>
+
+      <h3 style="margin-top:24px">📅 Date Select Karo</h3>
+      <p>Pichhle din ka set khelo — wahi date, wahi sawal, har baar. Har date ka best score alag save hota hai.</p>
+      <div class="chips" id="dateChips" role="group" aria-label="Pichhle 7 din"></div>
+      <div class="date-row">
+        <input type="date" id="datePicker" aria-label="Date chuno">
+        <button class="btn btn-ghost" id="playDateBtn" type="button">Is Date Ka Set Khelo</button>
+      </div>
+      <div class="date-info" id="dateInfo" aria-live="polite"></div>
+    </div>
+
+    <h2>Badges</h2>
+    <p class="sub">8 badges jeetne hain. Khelte jao, badges khulte jayenge.</p>
+    <div class="badges" id="badges"></div>
+  </section>
+
+  <!-- ================= QUIZ ================= -->
+  <section id="quiz" class="hidden" aria-label="Quiz">
+    <div class="quiz-top">
+      <span class="pill gold" id="qMode">Starter Round</span>
+      <span class="pill" id="qProgress">Sawal 1 / 10</span>
+      <span class="pill" id="qScore">Score: 0</span>
+      <span class="pill" id="qCombo">Combo ×0</span>
+    </div>
+    <div class="timer-wrap">
+      <div class="timer-bar"><i id="timerFill"></i></div>
+      <div class="timer-num" id="timerNum">20s</div>
+    </div>
+    <div class="qcard">
+      <span class="qcat" id="qCat">Khel</span>
+      <div class="qtext" id="qText"></div>
+      <div class="options" id="qOptions"></div>
+      <div class="feedback hidden" id="qFeedback" aria-live="polite"></div>
+      <div class="next-row hidden" id="nextRow">
+        <button class="btn btn-gold btn-block" id="nextBtn" type="button">Agla Sawal →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RESULT ================= -->
+  <section id="result" class="hidden" aria-label="Result">
+    <div class="result" id="resultCard">
+      <div class="big" id="rBig">0/10</div>
+      <h2 id="rTitle">Round pura!</h2>
+      <p id="rMsg"></p>
+      <p class="near" id="rNear"></p>
+      <div class="rstats">
+        <span class="pill gold" id="rScore">Score: 0</span>
+        <span class="pill" id="rXp">+0 XP</span>
+        <span class="pill" id="rCombo">Best Combo ×0</span>
+      </div>
+      <div class="new-badges" id="rBadges"></div>
+      <div class="result-btns">
+        <button class="btn btn-gold" id="againBtn" type="button">Phir Se Khelo</button>
+        <button class="btn btn-ghost" id="homeBtn" type="button">Home Par Jao</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom-bar" aria-label="Quick play">
+  <div class="inner">
+    <button class="btn btn-ghost" id="starterBtn" type="button">▶ Starter Round</button>
+    <button class="btn btn-gold" id="dailyBtn" type="button">★ Aaj Ka Daily</button>
+  </div>
+</nav>
+
+<script>
+"use strict";
+/* ============================================================
+   Current Affairs Quiz — sirf Current Affairs (2024–2025 ke sthir, verified tathya)
+   QUESTION_PACKS dated hain: roz naya pack yahan judta hai,
+   purane sawal kabhi delete nahi hote.
+   ============================================================ */
+var QUESTION_PACKS = [
+  { date:"2026-12-25", label:"Shuruaati pack · 25 Dec 2026", questions:[
+      {c:"Khel",d:1,q:"ICC Men's T20 World Cup 2024 ka final kisne jeeta tha?",o:["South Africa", "India", "Australia", "England"],a:1,e:"June 2024 me Barbados me India ne South Africa ko 7 run se harakar dusra T20 World Cup jeeta tha."},
+      {c:"Khel",d:1,q:"ICC Champions Trophy 2025 ke final me India ne kise haraya tha?",o:["Australia", "Pakistan", "New Zealand", "England"],a:2,e:"March 2025 me Dubai me India ne New Zealand ko 4 wicket se harakar Champions Trophy jeeti thi."},
+      {c:"Khel",d:1,q:"ICC Women's Cricket World Cup 2025 kisne jeeta tha?",o:["Australia", "India", "England", "New Zealand"],a:1,e:"November 2025 me Navi Mumbai me India ne South Africa ko 52 run se harakar pehla Women's World Cup jeeta tha."},
+      {c:"Khel",d:2,q:"Women's World Cup 2025 me Player of the Tournament kaun bani thi?",o:["Smriti Mandhana", "Harmanpreet Kaur", "Shafali Verma", "Deepti Sharma"],a:3,e:"November 2025 ke tournament me Deepti Sharma Player of the Tournament bani thi; final me unhone 58 run aur 5 wicket liye the."},
+      {c:"Khel",d:1,q:"IPL 2025 ka title pehli baar kis team ne jeeta tha?",o:["Punjab Kings", "Royal Challengers Bengaluru", "Chennai Super Kings", "Mumbai Indians"],a:1,e:"June 2025 me Ahmedabad me RCB ne Punjab Kings ko 6 run se harakar apna pehla IPL title jeeta tha."},
+      {c:"Khel",d:2,q:"Paris Olympics 2024 me India ne kul kitne medal jeete the?",o:["5", "7", "6", "9"],a:2,e:"August 2024 me Paris Olympics me India ne kul 6 medal jeete the — 1 silver aur 5 bronze."},
+      {c:"Khel",d:2,q:"Paris Olympics 2024 me Manu Bhaker ne mixed team bronze kis ke saath jeeta tha?",o:["Sarabjot Singh", "Swapnil Kusale", "Arjun Babuta", "Aman Sehrawat"],a:0,e:"July 2024 me Manu Bhaker aur Sarabjot Singh ne 10m air pistol mixed team me bronze jeeta tha; Manu ke us Olympics me 2 bronze the."},
+      {c:"Khel",d:3,q:"May 2025 me Neeraj Chopra ne pehli baar 90m paar karke kitna throw kiya tha?",o:["89.94m", "90.23m", "91.06m", "88.67m"],a:1,e:"May 2025 me Doha Diamond League me Neeraj ne 90.23m throw karke pehli baar 90m ka aankda paar kiya tha."},
+      {c:"Khel",d:2,q:"December 2024 me sabse kam umr ke World Chess Champion kaun bane the?",o:["R Praggnanandhaa", "Arjun Erigaisi", "D Gukesh", "Viswanathan Anand"],a:2,e:"December 2024 me Singapore me 18 saal ke D Gukesh ne Ding Liren ko harakar sabse kam umr me World Chess Champion banne ka record banaya tha."},
+      {c:"Khel",d:3,q:"FIDE Women's World Cup 2025 kisne jeeta tha?",o:["Koneru Humpy", "Divya Deshmukh", "Harika Dronavalli", "Vaishali Rameshbabu"],a:1,e:"July 2025 me Batumi, Georgia me Divya Deshmukh ne final me Koneru Humpy ko harakar Women's World Cup jeeta aur Grandmaster bhi bani thi."},
+      {c:"Puraskar & Kitab",d:2,q:"Nobel Peace Prize 2024 kis sangathan ko mila tha?",o:["Nihon Hidankyo", "Red Cross", "UNICEF", "WHO"],a:0,e:"October 2024 me Japan ke sangathan Nihon Hidankyo ko parmanu hathiyar-mukt duniya ke prayason ke liye Nobel Peace Prize 2024 mila tha."},
+      {c:"Puraskar & Kitab",d:2,q:"Nobel Prize in Literature 2024 kis lekhika ko mila tha?",o:["Arundhati Roy", "Han Kang", "Annie Ernaux", "Samantha Harvey"],a:1,e:"October 2024 me South Korea ki lekhika Han Kang ko Nobel Prize in Literature 2024 mila tha."},
+      {c:"Puraskar & Kitab",d:3,q:"Booker Prize 2024 jeetne wala upanyas 'Orbital' kisne likha tha?",o:["Han Kang", "Percival Everett", "Samantha Harvey", "Charlotte Wood"],a:2,e:"November 2024 me Samantha Harvey ke upanyas 'Orbital' ko Booker Prize 2024 mila tha; kahani International Space Station par set hai."},
+      {c:"Puraskar & Kitab",d:3,q:"Sahitya Akademi Award 2024 (Hindi) kis kavi ko mila tha?",o:["Gagan Gill", "Vinod Kumar Shukla", "Kedar Nath Singh", "Manglesh Dabral"],a:0,e:"December 2024 me ghoshit Sahitya Akademi Award 2024 me Hindi ke liye Gagan Gill ko unki kavita-kitaab 'Main Jab Tak Aai Bahar' par puraskar mila tha."},
+      {c:"Puraskar & Kitab",d:3,q:"Sahitya Akademi Award 2024 (English) Easterine Kire ko kis upanyas par mila tha?",o:["Spirit Nights", "Orbital", "The Vegetarian", "12th Fail"],a:0,e:"December 2024 me Easterine Kire ko unke upanyas 'Spirit Nights' ke liye English category me Sahitya Akademi Award 2024 mila tha."},
+      {c:"Puraskar & Kitab",d:2,q:"59th Jnanpith Award (2024) kis Hindi lekhak ko mila tha?",o:["Gagan Gill", "Vinod Kumar Shukla", "Nirmal Verma", "Krishna Sobti"],a:1,e:"March 2025 me ghoshit 59th Jnanpith Award 2024 Hindi lekhak Vinod Kumar Shukla ko mila tha; ve Chhattisgarh ke pehle Jnanpith vijeta bane."},
+      {c:"Puraskar & Kitab",d:2,q:"Saal 2024 me Bharat Ratna kul kitne logo ko diya gaya tha?",o:["3", "4", "5", "2"],a:2,e:"2024 me kul 5 logo ko Bharat Ratna diya gaya tha — Karpoori Thakur, L K Advani, Chaudhary Charan Singh, P V Narasimha Rao aur M S Swaminathan."},
+      {c:"Puraskar & Kitab",d:1,q:"October 2024 me Dadasaheb Phalke Award kis abhineta ko pradan kiya gaya tha?",o:["Amitabh Bachchan", "Mithun Chakraborty", "Rajinikanth", "Waheeda Rehman"],a:1,e:"October 2024 me 70th National Film Awards samaroh me Mithun Chakraborty ko Dadasaheb Phalke Award pradan kiya gaya tha."},
+      {c:"Puraskar & Kitab",d:2,q:"71st National Film Awards me Best Feature Film ka puraskar kis film ko mila tha?",o:["Jawan", "Sam Bahadur", "12th Fail", "Kathal"],a:2,e:"August 2025 me ghoshit 71st National Film Awards (2023 ki filmo ke liye) me '12th Fail' ko Best Feature Film ka puraskar mila tha."},
+      {c:"Puraskar & Kitab",d:3,q:"Major Dhyan Chand Khel Ratna Award 2024 kul kitne khiladiyon ko mila tha?",o:["2", "3", "5", "4"],a:3,e:"January 2025 me pradan Khel Ratna 2024 kul 4 khiladiyon ko mila tha — Manu Bhaker, D Gukesh, Harmanpreet Singh aur Praveen Kumar."},
+      {c:"Space & Vigyan",d:1,q:"Chandrayaan-3 ka Vikram lander Chaand par kab utra tha?",o:["14 July 2023", "23 August 2023", "2 September 2023", "6 January 2024"],a:1,e:"23 August 2023 ko Vikram lander Chaand ke dakshini hisse me safalta se utra tha; isiliye 23 August ko National Space Day manaya jata hai."},
+      {c:"Space & Vigyan",d:2,q:"Chandrayaan-3 ke landing sthan ko kya naam diya gaya tha?",o:["Tiranga Point", "Shiv Shakti Point", "Vikram Point", "Pragyan Point"],a:1,e:"August 2023 me Chandrayaan-3 ke landing sthan ko 'Shiv Shakti Point' naam diya gaya tha."},
+      {c:"Space & Vigyan",d:1,q:"Chandrayaan-3 ke rover ka naam kya tha?",o:["Vikram", "Pragyan", "Aditya", "Dhruv"],a:1,e:"August 2023 ke mission me lander ka naam Vikram aur rover ka naam Pragyan tha."},
+      {c:"Space & Vigyan",d:2,q:"Aditya-L1 apni halo orbit me kab pahuncha tha?",o:["2 September 2023", "23 August 2023", "6 January 2024", "16 January 2025"],a:2,e:"6 January 2024 ko Aditya-L1 Sun-Earth L1 point ke aas-paas apni halo orbit me pahuncha tha; ye Bharat ka pehla Surya mission hai."},
+      {c:"Space & Vigyan",d:3,q:"Aditya-L1 Prithvi se lagbhag kitni door sthit hai?",o:["1.5 lakh km", "15 lakh km (1.5 million km)", "38 lakh km", "1 crore km"],a:1,e:"January 2024 se Aditya-L1 Prithvi se lagbhag 15 lakh km (1.5 million km) door L1 point ke paas se Surya ka adhyayan kar raha hai."},
+      {c:"Space & Vigyan",d:2,q:"January 2025 me SpaDeX docking ke baad Bharat space docking karne wala kaun sa desh bana?",o:["Dusra", "Teesra", "Chautha", "Paanchva"],a:2,e:"16 January 2025 ko SpaDeX ke do satellite safalta se jude the aur Bharat USA, Russia aur China ke baad space docking karne wala chautha desh bana tha."},
+      {c:"Space & Vigyan",d:1,q:"International Space Station (ISS) jaane wale pehle Bharatiya kaun bane?",o:["Rakesh Sharma", "Shubhanshu Shukla", "Prasanth Nair", "Angad Pratap"],a:1,e:"June–July 2025 me Axiom-4 mission me Shubhanshu Shukla ISS jaane wale pehle Bharatiya bane the."},
+      {c:"Space & Vigyan",d:3,q:"July 2025 me launch NISAR satellite kin do agencyon ka sanyukt mission hai?",o:["ISRO aur ESA", "NASA aur ISRO", "NASA aur JAXA", "ISRO aur Roscosmos"],a:1,e:"30 July 2025 ko GSLV-F16 se launch NISAR (NASA-ISRO Synthetic Aperture Radar) NASA aur ISRO ka sanyukt Earth-observation mission hai."},
+      {c:"Space & Vigyan",d:3,q:"July 2025 me UNESCO World Heritage List me shamil 'Maratha Military Landscapes' me kul kitne kile hain?",o:["8", "10", "12", "15"],a:2,e:"July 2025 me Maratha Military Landscapes Bharat ka 44th UNESCO World Heritage sthal bana; isme Maharashtra ke 11 aur Tamil Nadu ka 1, kul 12 kile shamil hain."},
+      {c:"Space & Vigyan",d:3,q:"February 2025 me 4 naye Ramsar sthal judne ke baad Bharat me kul kitne Ramsar sthal ho gaye the?",o:["85", "89", "75", "92"],a:1,e:"February 2025 me World Wetlands Day se pehle 4 naye sthal judne se Bharat ke Ramsar sthalon ki sankhya us samay 89 ho gayi thi."},
+      {c:"Yojana & Duniya",d:1,q:"PM Surya Ghar: Muft Bijli Yojana ka lakshya kitne gharon me rooftop solar lagana hai?",o:["10 lakh", "50 lakh", "1 crore", "5 crore"],a:2,e:"February 2024 me shuru PM Surya Ghar yojana ka lakshya 1 crore gharon me rooftop solar lagana hai."},
+      {c:"Yojana & Duniya",d:2,q:"October 2024 me Ayushman Bharat ka labh kis umr ke sabhi varishth nagrikon tak badhaya gaya?",o:["60 saal aur usse upar", "65 saal aur usse upar", "70 saal aur usse upar", "75 saal aur usse upar"],a:2,e:"29 October 2024 se 70 saal aur usse upar ke sabhi varishth nagrikon ko Ayushman Bharat ke tahat saal me 5 lakh rupaye tak ka muft ilaaj labh diya gaya."},
+      {c:"Yojana & Duniya",d:3,q:"PM Internship Scheme ke tahat 5 saal me kitne yuvaon ko internship dene ka lakshya rakha gaya tha?",o:["10 lakh", "50 lakh", "1 crore", "2 crore"],a:2,e:"October 2024 me shuru pilot ke saath PM Internship Scheme ka lakshya 5 saal me top 500 companiyon me 1 crore yuvaon ko internship dena rakha gaya tha."},
+      {c:"Yojana & Duniya",d:2,q:"International Yoga Day 2025 ki theme kya thi?",o:["Yoga for Wellness", "Yoga for One Earth, One Health", "Yoga for Humanity", "Yoga at Home"],a:1,e:"21 June 2025 ko 11th International Yoga Day ki theme 'Yoga for One Earth, One Health' thi."},
+      {c:"Yojana & Duniya",d:2,q:"World Environment Day 2025 ki theme kis mudde par thi?",o:["Beat Plastic Pollution", "Save Water", "Plant Trees", "Clean Air"],a:0,e:"5 June 2025 ko Republic of Korea ke Jeju me hue World Environment Day 2025 ki theme plastic pradushan khatm karna, yani #BeatPlasticPollution thi."},
+      {c:"Yojana & Duniya",d:3,q:"World Water Day 2025 ki theme kya thi?",o:["Water for Peace", "Glacier Preservation", "Save Rivers", "Groundwater"],a:1,e:"22 March 2025 ko World Water Day ki theme 'Glacier Preservation' thi, kyunki 2025 ko glaciers ke sanrakshan ka antarrashtriya varsh ghoshit kiya gaya tha."},
+      {c:"Yojana & Duniya",d:2,q:"COP29 jalvayu sammelan November 2024 me kahan hua tha?",o:["Dubai", "Baku", "Belem", "Sharm el-Sheikh"],a:1,e:"November 2024 me COP29 Azerbaijan ki rajdhani Baku me hua tha."},
+      {c:"Yojana & Duniya",d:3,q:"COP29 me 2035 tak har saal kam se kam kitni climate finance ka lakshya tay hua tha?",o:["100 billion dollar", "200 billion dollar", "300 billion dollar", "1 trillion dollar"],a:2,e:"November 2024 me Baku COP29 me vikasit deshon ke netritva me 2035 tak har saal kam se kam 300 billion dollar climate finance ka lakshya tay hua tha."},
+      {c:"Yojana & Duniya",d:2,q:"G20 Summit 2024 November me kis shahar me hua tha?",o:["New Delhi", "Rio de Janeiro", "Johannesburg", "Bali"],a:1,e:"18–19 November 2024 ko 19th G20 Summit Brazil ke Rio de Janeiro me hua tha."},
+      {c:"Yojana & Duniya",d:2,q:"76th Republic Day (26 January 2025) ke mukhya atithi kaun the?",o:["Emmanuel Macron", "Prabowo Subianto", "Sheikh Mohamed bin Zayed", "Abdel Fattah el-Sisi"],a:1,e:"26 January 2025 ko 76th Republic Day ke mukhya atithi Indonesia ke Rashtrapati Prabowo Subianto the."}
+  ]}
+];
+
+var ALL_QUESTIONS = [];
+QUESTION_PACKS.forEach(function(p){ p.questions.forEach(function(q){ ALL_QUESTIONS.push(q); }); });
+
+var LEVELS = [
+  {id:1, name:"Level 1 · Foundation", time:20, points:100, desc:"Asaan sawal, zyada time. Roz ki khabron ki neev yahin se banti hai."},
+  {id:2, name:"Level 2 · Challenger", time:15, points:150, desc:"Thode kathin sawal, kam time. Asli paper wali feeling."},
+  {id:3, name:"Level 3 · Topper", time:10, points:200, desc:"Sabse tez, sabse kathin. Topper wali speed chahiye."}
+];
+var BADGES = [
+  {id:"first", ic:"📰", name:"Pehla Kadam", desc:"Pehla round pura karo"},
+  {id:"perfect", ic:"💯", name:"Perfect 10", desc:"Ek round me 10/10 sahi"},
+  {id:"combo", ic:"🔥", name:"Combo King", desc:"Lagatar 5 sahi jawab"},
+  {id:"speed", ic:"⚡", name:"Speed Star", desc:"Ek round me 5 tez jawab (5s ke andar)"},
+  {id:"daily", ic:"★", name:"Daily Hero", desc:"Aaj ka Daily Challenge khelo"},
+  {id:"lv2", ic:"🔓", name:"Level 2 Unlock", desc:"Level 2 kholo"},
+  {id:"lv3", ic:"👑", name:"Level 3 Unlock", desc:"Level 3 kholo"},
+  {id:"xp1000", ic:"🏆", name:"XP Champion", desc:"Kul 1000 XP kamao"}
+];
+var RANKS = [[0,"Beginner"],[200,"Aspirant"],[500,"Challenger"],[1000,"News Star"],[2000,"Current Affairs Champion"]];
+
+var state = {
+  xp:0, streak:0, best:null, rounds:0, played:false,
+  unlocked:{1:true,2:false,3:false}, levelBest:{},
+  dateBest:{}, badges:{}, goalCount:0, goalDate:todayISO(),
+  dailyDoneDate:null
+};
+var round = null, timerId = null, timeLeft = 0, answered = false;
+
+/* ---------- Playables SDK (guarded — bina SDK ke bhi game chalega) ---------- */
+function sdkReady(){
+  try{
+    if (window.ytgame && ytgame.game){
+      if (ytgame.game.firstFrameReady) ytgame.game.firstFrameReady();
+      if (ytgame.game.gameReady) ytgame.game.gameReady();
+      if (ytgame.game.loadData){
+        ytgame.game.loadData().then(function(data){
+          if (data){ try{ var s = JSON.parse(data); if (s && typeof s.xp === "number"){ state = Object.assign(state, s); renderHome(); } }catch(e){} }
+        }).catch(function(){});
+      }
+    }
+  }catch(e){}
+}
+function sdkSave(){
+  try{ if (window.ytgame && ytgame.game && ytgame.game.saveData) ytgame.game.saveData(JSON.stringify(state)); }catch(e){}
+}
+
+/* ---------- Helpers ---------- */
+function $(id){ return document.getElementById(id); }
+function todayISO(){ var d=new Date(); return isoOf(d); }
+function isoOf(d){
+  var m=("0"+(d.getMonth()+1)).slice(-2), day=("0"+d.getDate()).slice(-2);
+  return d.getFullYear()+"-"+m+"-"+day;
+}
+function fmtDate(iso){
+  var p=iso.split("-"), d=new Date(+p[0],+p[1]-1,+p[2]);
+  var months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  return d.getDate()+" "+months[d.getMonth()]+" "+d.getFullYear();
+}
+function hashSeed(str){ var h=2166136261; for(var i=0;i<str.length;i++){ h^=str.charCodeAt(i); h=Math.imul(h,16777619);} return h>>>0; }
+function rng(seed){ var t=seed; return function(){ t+=0x6D2B79F5; var r=Math.imul(t^t>>>15,1|t); r^=r+Math.imul(r^r>>>7,61|r); return ((r^r>>>14)>>>0)/4294967296; }; }
+function shuffled(arr, rand){
+  var a=arr.slice();
+  for(var i=a.length-1;i>0;i--){ var j=Math.floor(rand()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+function rankOf(xp){ var r=RANKS[0][1]; RANKS.forEach(function(x){ if(xp>=x[0]) r=x[1]; }); return r; }
+
+/* Daily set: date se deterministic — wahi date, wahi 10 sawal (3 Khel, 3 Puraskar & Kitab, 2 Space & Vigyan, 2 Yojana & Duniya) */
+function dailyQuestions(iso){
+  var rand = rng(hashSeed("current-affairs-daily-"+iso));
+  var plan = [["Khel",3],["Puraskar & Kitab",3],["Space & Vigyan",2],["Yojana & Duniya",2]];
+  var out = [];
+  plan.forEach(function(p){
+    var pool = shuffled(ALL_QUESTIONS.filter(function(q){ return q.c===p[0]; }), rand);
+    out = out.concat(pool.slice(0,p[1]));
+  });
+  return shuffled(out, rand);
+}
+/* Level/Starter set: category mix ke saath, difficulty ke hisaab se */
+function levelQuestions(levelId){
+  var rand = Math.random;
+  var cats = ["Khel","Puraskar & Kitab","Space & Vigyan","Yojana & Duniya"];
+  var pools = {};
+  cats.forEach(function(c){
+    var pool = ALL_QUESTIONS.filter(function(q){ return q.c===c; });
+    pool.sort(function(a,b){
+      var wa = levelId===1 ? a.d : levelId===3 ? -a.d : Math.abs(a.d-2);
+      var wb = levelId===1 ? b.d : levelId===3 ? -b.d : Math.abs(b.d-2);
+      return wa-wb;
+    });
+    /* top half me se shuffle karke variety rakho */
+    var top = shuffled(pool.slice(0, Math.max(4, Math.ceil(pool.length*0.7))), rand);
+    pools[c] = top.concat(pool.slice(top.length));
+  });
+  var order = shuffled([0,1,2,3,0,1,2,3,0,1].map(function(i){return cats[i];}), rand);
+  var used = {"Khel":0,"Puraskar & Kitab":0,"Space & Vigyan":0,"Yojana & Duniya":0};
+  return order.map(function(c){ return pools[c][used[c]++]; });
+}
+
+/* ---------- Home render ---------- */
+var selectedDate = todayISO();
+function renderHome(){
+  if (state.goalDate !== todayISO()){ state.goalDate = todayISO(); state.goalCount = 0; }
+  $("stXp").textContent = state.xp;
+  $("stRank").textContent = rankOf(state.xp);
+  $("stStreak").textContent = state.streak + " 🔥";
+  $("stBest").textContent = state.best === null ? "—" : state.best + "/10";
+  var g = Math.min(state.goalCount, 20);
+  $("goalText").textContent = g + " / 20";
+  $("goalBar").style.width = (g/20*100) + "%";
+  $("goalHint").textContent = g >= 20
+    ? "Aaj ka goal pura ho gaya. Bahut badhiya — kal phir milte hain!"
+    : "Do round khel lo, aaj ka goal pura. Roz thoda practice hi selection ki chaabi hai.";
+  if (state.played){
+    $("heroTitle").innerHTML = "Wapas swagat hai, <span class='gold'>Champion!</span>";
+    $("heroText").innerHTML = "Aapki progress taiyaar hai — <b>" + state.xp + " XP</b>, rank <b>" + rankOf(state.xp) +
+      "</b>" + (state.best !== null ? ", best score <b>" + state.best + "/10</b>" : "") +
+      ". Starter se warm-up karo ya seedha Daily Challenge me kudo.";
+  }
+  /* Levels */
+  $("levels").innerHTML = LEVELS.map(function(L){
+    var open = state.unlocked[L.id];
+    var best = state.levelBest[L.id];
+    var foot = !open
+      ? "<div class='lock'>🔒 Level " + (L.id-1) + " me 5+ sahi jawab do, ye khul jayega</div>"
+      : (best !== undefined ? "<div class='best'>✓ Best: " + best + "/10 — phir se khelo, record todo</div>"
+                            : "<div class='lock'>▶ Khelne ke liye tap karo</div>");
+    return "<button type='button' class='level' data-level='" + L.id + "'" + (open ? "" : " disabled") + ">" +
+      "<div class='lv'>LEVEL " + L.id + "</div><div class='name'>" + L.name.split("· ")[1] + "</div>" +
+      "<div class='meta'>⏱ Har sawal " + L.time + " second<br>⭐ Sahi jawab = " + L.points + " points<br>" + L.desc + "</div>" +
+      foot + "</button>";
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll(".level"), function(btn){
+    btn.addEventListener("click", function(){ startLevel(+btn.getAttribute("data-level")); });
+  });
+  /* Badges */
+  $("badges").innerHTML = BADGES.map(function(b){
+    var got = !!state.badges[b.id];
+    return "<div class='badge" + (got ? " earned" : "") + "'><div class='ic'>" + b.ic + "</div>" +
+      "<div class='bn'>" + b.name + "</div><div class='bd'>" + b.desc + (got ? " ✓" : "") + "</div></div>";
+  }).join("");
+  renderDateUI();
+}
+function renderDateUI(){
+  var today = todayISO();
+  var chips = "";
+  for (var i=0;i<7;i++){
+    var d = new Date(); d.setDate(d.getDate()-i);
+    var iso = isoOf(d);
+    var label = i===0 ? "Aaj" : i===1 ? "Kal" : fmtDate(iso).replace(/ \d{4}$/,"");
+    chips += "<button type='button' class='chip' data-date='" + iso + "' aria-pressed='" + (iso===selectedDate) + "'>" + label + "</button>";
+  }
+  $("dateChips").innerHTML = chips;
+  Array.prototype.forEach.call(document.querySelectorAll(".chip"), function(ch){
+    ch.addEventListener("click", function(){ selectDate(ch.getAttribute("data-date")); });
+  });
+  var picker = $("datePicker");
+  picker.max = today;
+  picker.value = selectedDate;
+  var best = state.dateBest[selectedDate];
+  $("dateInfo").innerHTML = "Chuni hui date: <b>" + fmtDate(selectedDate) + "</b>" +
+    (selectedDate === today ? " (aaj ka set)" : " (purana set — wahi sawal milenge)") +
+    (best !== undefined ? " · Is date ka best: <b>" + best + "/10</b>" : " · Is date ka set abhi khela nahi gaya") +
+    "<br>🔒 Aane wali date ka set band hai — wo usi din khulega.";
+}
+function selectDate(iso){
+  if (iso > todayISO()){
+    $("dateInfo").innerHTML = "🔒 <b>" + fmtDate(iso) + "</b> abhi aaya nahi hai. Future date ka set usi din khulega — tab tak aaj ka ya purana set khelo.";
+    $("datePicker").value = selectedDate;
+    return;
+  }
+  selectedDate = iso;
+  renderDateUI();
+}
+
+/* ---------- Round flow ---------- */
+function show(id){
+  ["home","quiz","result"].forEach(function(s){ $(s).classList.toggle("hidden", s!==id); });
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+function startRound(cfg){
+  round = { mode:cfg.mode, label:cfg.label, time:cfg.time, points:cfg.points,
+    questions:cfg.questions, idx:0, correct:0, score:0, combo:0, bestCombo:0, fast:0, date:cfg.date||null, level:cfg.level||null };
+  show("quiz");
+  nextQuestion();
+}
+function startStarter(){
+  startRound({mode:"starter", label:"▶ Starter Round", time:20, points:100, questions:levelQuestions(1)});
+}
+function startLevel(id){
+  var L = LEVELS[id-1];
+  startRound({mode:"level", label:L.name, time:L.time, points:L.points, questions:levelQuestions(id), level:id});
+}
+function startDaily(iso){
+  var isToday = iso === todayISO();
+  startRound({mode:"daily", label:(isToday ? "★ Aaj Ka Daily" : "📅 Daily · " + fmtDate(iso)),
+    time:15, points:150, questions:dailyQuestions(iso), date:iso});
+}
+function nextQuestion(){
+  answered = false;
+  var q = round.questions[round.idx];
+  $("qMode").textContent = round.label;
+  $("qProgress").textContent = "Sawal " + (round.idx+1) + " / 10";
+  $("qScore").textContent = "Score: " + round.score;
+  $("qCombo").textContent = "Combo ×" + round.combo + (round.combo>=3 ? " 🔥" : "");
+  $("qCat").textContent = q.c;
+  $("qText").textContent = q.q;
+  $("qFeedback").className = "feedback hidden";
+  $("nextRow").classList.add("hidden");
+  var keys = ["A","B","C","D"];
+  $("qOptions").innerHTML = q.o.map(function(opt,i){
+    return "<button type='button' class='opt' data-i='" + i + "'><span class='key'>" + keys[i] + "</span><span>" + opt + "</span></button>";
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll(".opt"), function(btn){
+    btn.addEventListener("click", function(){ answer(+btn.getAttribute("data-i")); });
+  });
+  startTimer();
+}
+function startTimer(){
+  clearInterval(timerId);
+  timeLeft = round.time;
+  updateTimer();
+  var started = Date.now();
+  timerId = setInterval(function(){
+    timeLeft = round.time - (Date.now()-started)/1000;
+    if (timeLeft <= 0){ timeLeft = 0; updateTimer(); clearInterval(timerId); answer(-1); return; }
+    updateTimer();
+  }, 100);
+}
+function updateTimer(){
+  $("timerNum").textContent = Math.ceil(timeLeft) + "s";
+  var fill = $("timerFill");
+  fill.style.width = (timeLeft/round.time*100) + "%";
+  fill.className = timeLeft <= 5 ? "low" : "";
+}
+function answer(pick){
+  if (answered) return;
+  answered = true;
+  clearInterval(timerId);
+  var q = round.questions[round.idx];
+  var taken = round.time - timeLeft;
+  var opts = document.querySelectorAll(".opt");
+  Array.prototype.forEach.call(opts, function(btn, i){
+    btn.disabled = true;
+    if (i === q.a) btn.classList.add("correct");
+    else if (i === pick) btn.classList.add("wrong");
+  });
+  var fb = $("qFeedback");
+  if (pick === q.a){
+    round.combo++;
+    round.bestCombo = Math.max(round.bestCombo, round.combo);
+    round.correct++;
+    if (taken <= 5) round.fast++;
+    var bonus = Math.min((round.combo-1)*10, 50);
+    var gained = round.points + bonus;
+    round.score += gained;
+    fb.className = "feedback good";
+    fb.innerHTML = "<b>✓ Sahi jawab! +" + gained + " points" + (bonus ? " (combo bonus +" + bonus + ")" : "") + "</b>" + q.e;
+  } else {
+    round.combo = 0;
+    fb.className = "feedback bad";
+    fb.innerHTML = "<b>" + (pick === -1 ? "⏰ Time khatm!" : "✗ Galat jawab.") +
+      " Sahi jawab: " + q.o[q.a] + "</b>" + q.e;
+  }
+  $("qScore").textContent = "Score: " + round.score;
+  $("qCombo").textContent = "Combo ×" + round.combo + (round.combo>=3 ? " 🔥" : "");
+  $("nextBtn").textContent = round.idx === 9 ? "Result Dekho 🏁" : "Agla Sawal →";
+  $("nextRow").classList.remove("hidden");
+  $("nextBtn").focus();
+}
+function finishRound(){
+  var xpGained = round.correct*10 + Math.floor(round.score/50);
+  var newBadges = [];
+  function award(id){ if (!state.badges[id]){ state.badges[id]=true; newBadges.push(id); } }
+
+  state.played = true;
+  state.rounds++;
+  state.xp += xpGained;
+  state.goalCount += 10;
+  if (state.best === null || round.correct > state.best) state.best = round.correct;
+  award("first");
+  if (round.correct === 10) award("perfect");
+  if (round.bestCombo >= 5) award("combo");
+  if (round.fast >= 5) award("speed");
+  if (state.xp >= 1000) award("xp1000");
+
+  var near = "";
+  if (round.mode === "level" || round.mode === "starter"){
+    var lv = round.mode === "starter" ? 1 : round.level;
+    if (state.levelBest[lv] === undefined || round.correct > state.levelBest[lv]) state.levelBest[lv] = round.correct;
+    if (lv < 3 && round.correct >= 5 && !state.unlocked[lv+1]){
+      state.unlocked[lv+1] = true;
+      award(lv+1 === 2 ? "lv2" : "lv3");
+      near = "🔓 Level " + (lv+1) + " khul gaya hai! Home par jaakar try karo.";
+    } else if (lv < 3 && !state.unlocked[lv+1] && round.correct === 4){
+      near = "Bas 1 sawal aur sahi hota to Level " + (lv+1) + " khul jata! Ek aur round?";
+    }
+  }
+  if (round.mode === "daily"){
+    var prev = state.dateBest[round.date];
+    if (prev === undefined || round.correct > prev) state.dateBest[round.date] = round.correct;
+    if (round.date === todayISO()){
+      award("daily");
+      if (state.dailyDoneDate !== round.date){ state.dailyDoneDate = round.date; state.streak++; }
+    }
+  }
+  if (!near && round.correct === 9) near = "9/10! Bas ek sawal door the Perfect 10 se. Agla round pakka!";
+  if (!near && round.correct >= 5 && round.correct < 9) near = "Achha khela! Thoda aur practice, 10/10 door nahi hai.";
+
+  var titles = round.correct===10 ? "Perfect! Topper wali performance! 👑"
+    : round.correct>=8 ? "Shandaar! Selection ke kareeb ho!"
+    : round.correct>=5 ? "Bahut badhiya koshish!"
+    : round.correct>=3 ? "Shuruaat ho gayi hai — rukna mat!"
+    : "Har topper yahin se shuru karta hai!";
+  $("rBig").textContent = round.correct + "/10";
+  $("rTitle").textContent = titles;
+  $("rMsg").textContent = round.label + " pura hua. " + round.correct + " sahi jawab, kul score " + round.score + " points.";
+  $("rNear").textContent = near;
+  $("rScore").textContent = "Score: " + round.score;
+  $("rXp").textContent = "+" + xpGained + " XP · Kul " + state.xp + " XP (" + rankOf(state.xp) + ")";
+  $("rCombo").textContent = "Best Combo ×" + round.bestCombo;
+  $("rBadges").innerHTML = newBadges.map(function(id){
+    var b = BADGES.filter(function(x){ return x.id===id; })[0];
+    return "<span class='nb'>" + b.ic + " Naya Badge: " + b.name + "</span>";
+  }).join("");
+  show("result");
+  if (round.correct >= 8 || newBadges.length) celebrate();
+  sdkSave();
+  renderHome();
+}
+function celebrate(){
+  var card = $("resultCard");
+  var colors = ["#f5b921","#ffd75e","#22c55e","#60a5fa","#f472b6"];
+  for (var i=0;i<50;i++){
+    var s = document.createElement("span");
+    s.className = "confetti";
+    s.style.left = Math.random()*100 + "%";
+    s.style.background = colors[i % colors.length];
+    s.style.animationDuration = (1.6 + Math.random()*1.6) + "s";
+    s.style.animationDelay = (Math.random()*0.5) + "s";
+    card.appendChild(s);
+    (function(el){ setTimeout(function(){ el.remove(); }, 4200); })(s);
+  }
+}
+
+/* ---------- Wire up ---------- */
+$("starterBtn").addEventListener("click", startStarter);
+$("dailyBtn").addEventListener("click", function(){ startDaily(todayISO()); });
+$("playTodayBtn").addEventListener("click", function(){ startDaily(todayISO()); });
+$("playDateBtn").addEventListener("click", function(){
+  var v = $("datePicker").value || selectedDate;
+  if (v > todayISO()){ selectDate(v); return; }
+  startDaily(v);
+});
+$("datePicker").addEventListener("change", function(){ if (this.value) selectDate(this.value); });
+$("nextBtn").addEventListener("click", function(){
+  if (round.idx === 9) finishRound();
+  else { round.idx++; nextQuestion(); }
+});
+$("againBtn").addEventListener("click", function(){
+  if (!round) return startStarter();
+  if (round.mode === "daily") startDaily(round.date);
+  else if (round.mode === "level") startLevel(round.level);
+  else startStarter();
+});
+$("homeBtn").addEventListener("click", function(){ renderHome(); show("home"); });
+
+renderHome();
+sdkReady();
+</script>
+</body>
+</html>

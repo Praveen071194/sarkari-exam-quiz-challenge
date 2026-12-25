@@ -14,3 +14,6 @@ New question packs are added regularly; old questions always remain.
 - **Stock Market Quiz** — market basics, educational only. Play: https://praveen071194.github.io/sarkari-exam-quiz-challenge/stock-market.html
 - **Accounting Quiz Challenge** — journal, depreciation, ratio, GST basics. Play: https://praveen071194.github.io/sarkari-exam-quiz-challenge/accounting.html
 - **Railway Special Quiz** — NTPC/Group D/ALP/RPF pattern. Play: https://praveen071194.github.io/sarkari-exam-quiz-challenge/railway.html
+- **SSC Special Quiz** — CGL/CHSL/GD/MTS pattern. Play: https://praveen071194.github.io/sarkari-exam-quiz-challenge/ssc.html
+- **Banking Special Quiz** — IBPS/SBI/RBI pattern. Play: https://praveen071194.github.io/sarkari-exam-quiz-challenge/banking.html
+- **Current Affairs Quiz** — awards, sports, schemes, space. Play: https://praveen071194.github.io/sarkari-exam-quiz-challenge/current-affairs.html
