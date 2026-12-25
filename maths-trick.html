@@ -14,13 +14,18 @@
     --gold:#f5c542;--gold2:#ffdf7e;--ink:#f4f6ff;--muted:#a9b4e6;
     --green:#22c55e;--red:#ef4444;--line:rgba(245,197,66,.35);
   }
-  html,body{margin:0;padding:0}
+  html,body{margin:0;padding:0;height:auto}
+  html{overflow-x:clip}
   body{
     font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;
     background:radial-gradient(120% 90% at 50% 0%,#1a2a72 0%,var(--navy2) 45%,var(--navy) 100%);
     color:var(--ink);min-height:100dvh;
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
-    overflow-x:hidden;position:relative;
+    /* Natural document scroll on mobile: no overflow trap on body.
+       overflow-x:clip (not hidden) avoids creating a scroll container
+       that can freeze touch scrolling on iOS Safari. */
+    overflow-x:clip;overflow-y:visible;position:relative;
+    -webkit-overflow-scrolling:touch;touch-action:pan-y;
   }
   /* Maths symbols motif, CSS only */
   body::before{
@@ -78,6 +83,18 @@
     border-radius:16px;padding:16px;font-size:18px;font-weight:900;cursor:pointer;min-height:60px;font-family:inherit}
   .dailybtn small{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-top:3px}
   .dailybtn:active{transform:scale(.985)}
+  /* Fixed bottom action bar (start screen): Play hamesha dikhega,
+     scroll kiye bina. Spacer neeche content ko dhakne se rokta hai. */
+  .actionbar{position:fixed;left:0;right:0;bottom:0;z-index:40;
+    padding:22px 16px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:linear-gradient(180deg,rgba(10,18,48,0) 0%,rgba(10,18,48,.94) 38%,rgba(10,18,48,.98) 100%);
+    pointer-events:none}
+  .actionbar-inner{max-width:720px;margin:0 auto;display:flex;gap:10px;align-items:stretch;pointer-events:auto}
+  .actionbar .starter{flex:1.55;width:auto;padding:14px 10px;font-size:18px;min-height:62px}
+  .actionbar .dailybtn{flex:1;width:auto;padding:10px 8px;font-size:15.5px;min-height:62px;
+    background:rgba(22,34,92,.92)}
+  .actionbar .dailybtn small{font-size:11.5px;line-height:1.35}
+  .actionbar-spacer{height:calc(158px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .badges{display:flex;flex-wrap:wrap;gap:8px}
   .bdg{font-size:13px;font-weight:700;border-radius:999px;padding:7px 12px;
     background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:var(--muted)}
@@ -123,7 +140,9 @@
   .feedback.bad{background:rgba(239,68,68,.13);border:1px solid rgba(239,68,68,.5)}
   .feedback .pts{font-weight:900;color:var(--gold);font-size:18px}
   .nextbtn{width:100%;margin-top:14px;background:linear-gradient(135deg,#f5c542,#e8930c);color:#231a00;
-    border:none;border-radius:15px;padding:16px;font-size:18px;font-weight:900;cursor:pointer;min-height:58px;font-family:inherit}
+    border:none;border-radius:15px;padding:16px;font-size:18px;font-weight:900;cursor:pointer;min-height:58px;font-family:inherit;
+    position:sticky;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    z-index:5;box-shadow:0 8px 22px rgba(0,0,0,.45)}
   .nextbtn:active{transform:scale(.985)}
 
   /* ---------- Result ---------- */
@@ -134,7 +153,8 @@
   .newbadge{background:rgba(245,197,66,.15);border:1px solid var(--line);border-radius:13px;
     padding:11px;font-weight:800;color:var(--gold2);margin:8px 0;font-size:15px}
   .note{color:var(--muted);font-size:15px;line-height:1.6}
-  .btnrow{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:16px}
+  .btnrow{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:16px;
+    position:sticky;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:5}
   .btn-gold{background:linear-gradient(135deg,#f5c542,#e8930c);color:#231a00;border:none;border-radius:15px;
     padding:16px 10px;font-size:16.5px;font-weight:900;cursor:pointer;min-height:58px;font-family:inherit}
   .btn-ghost{background:rgba(255,255,255,.06);border:2px solid var(--line);color:var(--gold2);border-radius:15px;
@@ -149,12 +169,37 @@
   .overlay h2{font-size:30px;margin:0 0 8px}
   .overlay p{color:var(--muted);line-height:1.6}
 
-  @media (max-width:480px){
-    .opts{grid-template-columns:1fr}
-    .stats{grid-template-columns:repeat(2,1fr)}
-    .levels{grid-template-columns:1fr}
-    .level{min-height:0;text-align:left;padding:14px 16px}
-    .btnrow{grid-template-columns:1fr}
+  @media (max-width:560px){
+    /* Compact start screen: Level + Play jaldi reachable */
+    .wrap{padding:12px 14px 26px}
+    h1{font-size:clamp(30px,8.2vw,42px);margin:9px 0 4px}
+    .tagline{font-size:14.5px;margin-bottom:10px;line-height:1.45}
+    .bankline{font-size:12.5px;padding:8px 11px;margin-bottom:10px}
+    .card{padding:13px 14px;margin-bottom:10px;border-radius:16px}
+    .card h2{font-size:16.5px;margin-bottom:7px}
+    .howto{font-size:14px;line-height:1.5;padding-left:18px}
+    .stats{gap:6px;margin-bottom:10px}
+    .stat{padding:8px 3px}
+    .stat .v{font-size:16px}
+    .stat .k{font-size:10.5px}
+    .levels{grid-template-columns:repeat(3,1fr);gap:8px}
+    .level{min-height:0;padding:10px 5px;border-radius:13px}
+    .level .ln{font-size:10.5px}
+    .level .lt{font-size:16px;margin:2px 0}
+    .level .ld{font-size:11px;line-height:1.4}
+    .level .lock{font-size:17px}
+    .actionbar{padding-left:12px;padding-right:12px}
+    .actionbar .starter{font-size:16.5px;padding:12px 6px}
+    .actionbar .starter small{font-size:11.5px}
+    .actionbar .dailybtn{font-size:14px}
+    /* Quiz screen compact, options full-width tap targets */
+    .opts{grid-template-columns:1fr;gap:9px}
+    .opt{padding:13px 12px;font-size:16.5px;min-height:54px}
+    .question{font-size:21px;margin:6px 0 13px}
+    .timernum{font-size:25px;min-width:44px}
+    .feedback{font-size:14.5px;padding:12px 13px}
+    .btnrow{grid-template-columns:1fr 1fr;gap:9px}
+    .btn-gold,.btn-ghost{padding:14px 6px;font-size:15px;min-height:54px}
   }
   @media (prefers-reduced-motion:reduce){
     *{animation:none!important;transition:none!important}
@@ -204,14 +249,18 @@
       <div class="levels" id="levelRow"></div>
     </div>
 
-    <button class="starter" id="playBtn">▶ Khel Shuru Karo<small id="playSub">Level 1 · Easy · 20 second / sawal</small></button>
-
-    <div style="height:12px"></div>
-    <button class="dailybtn" id="dailyBtn">📅 Aaj Ka Daily Challenge<small id="dailySub">Roz naye 10 sawal · 15 second / sawal</small></button>
-
-    <div class="card" style="margin-top:14px">
+    <div class="card">
       <h2>Badges</h2>
       <div class="badges" id="badgeRow"></div>
+    </div>
+    <div class="actionbar-spacer" aria-hidden="true"></div>
+
+    <!-- Play button hamesha screen ke neeche dikhega — scroll ki zaroorat nahi -->
+    <div class="actionbar">
+      <div class="actionbar-inner">
+        <button class="starter" id="playBtn">▶ Khel Shuru Karo<small id="playSub">Level 1 · Easy · 20 second / sawal</small></button>
+        <button class="dailybtn" id="dailyBtn">📅 Daily Challenge<small id="dailySub">Roz naye 10 sawal · 15 second / sawal</small></button>
+      </div>
     </div>
   </section>
 
@@ -513,11 +562,11 @@ function renderStart(){
   if(selectedLevel > save.unlockedLevel) selectedLevel = save.unlockedLevel;
   var SL = LEVELS[selectedLevel];
   $("playBtn").firstChild.textContent = save.hasPlayed ? "▶ Khel Shuru Karo" : "▶ Starter Round Shuru Karo";
-  $("playSub").textContent = SL.name+" · "+SL.title+" · "+SL.time+" second / sawal · "+SL.base+" base points";
+  $("playSub").textContent = SL.name+" · "+SL.title+" · "+SL.time+" sec/sawal · "+SL.base+" pts";
   var dailyDone = save.lastDailyDate === todayKey();
   $("dailySub").textContent = dailyDone
-    ? "Aaj ka challenge ho gaya ✓ · Best: "+save.dailyBest+" · Streak: "+save.dailyStreak+" din — phir bhi khel sakte ho!"
-    : "Roz naye 10 sawal · 15 second / sawal · Streak: "+save.dailyStreak+" din";
+    ? "Aaj ho gaya ✓ · Best "+save.dailyBest+" · Streak "+save.dailyStreak+" din"
+    : "10 sawal · 15 sec/sawal · Streak "+save.dailyStreak+" din";
   /* Badges */
   var br = $("badgeRow"); br.innerHTML = "";
   BADGES.forEach(function(bd){
@@ -580,23 +629,33 @@ function nextQuestion(){
   startTimer(game.timePerQ*1000);
 }
 
+function updateTimer(){
+  if(!game || game.paused || game.answered) return false;
+  game.remainingMs = game.deadline - Date.now();
+  if(game.remainingMs <= 0){
+    game.remainingMs = 0; drawTimer(); stopTimer();
+    answer(-1);
+    return false;
+  }
+  drawTimer();
+  return true;
+}
 function startTimer(ms){
   stopTimer();
   game.remainingMs = ms;
   game.deadline = Date.now() + ms;
   drawTimer();
-  game.timerId = setInterval(function(){
-    if(game.paused) return;
-    game.remainingMs = game.deadline - Date.now();
-    if(game.remainingMs <= 0){
-      game.remainingMs = 0; drawTimer(); stopTimer();
-      if(!game.answered) answer(-1);
-      return;
-    }
-    drawTimer();
-  }, 100);
+  /* Deadline-based countdown, interval + animation frame dono se —
+     kisi phone/browser me ek throttle ho to dusra timer chalata rahe. */
+  game.timerId = setInterval(updateTimer, 100);
+  var rafTick = function(){ if(updateTimer()) game.rafId = requestAnimationFrame(rafTick); };
+  game.rafId = requestAnimationFrame(rafTick);
 }
-function stopTimer(){ if(game && game.timerId){ clearInterval(game.timerId); game.timerId=null; } }
+function stopTimer(){
+  if(!game) return;
+  if(game.timerId){ clearInterval(game.timerId); game.timerId=null; }
+  if(game.rafId){ cancelAnimationFrame(game.rafId); game.rafId=null; }
+}
 function drawTimer(){
   var secs = Math.ceil(game.remainingMs/1000);
   var num = $("timerNum");
@@ -644,7 +703,9 @@ function answer(choice){
     '<div class="feedback '+(right?"good":"bad")+'">'+head+'<br>'+q.trick+'</div>'+
     '<button class="nextbtn" id="nextBtn">'+(game.idx>=9 ? "Result Dekho →" : "Agla Sawal →")+'</button>';
   $("nextBtn").onclick = advance;
-  $("nextBtn").focus();
+  /* Trick + Agla Sawal button mobile par fold ke neeche na rahe */
+  try{ $("nextBtn").scrollIntoView({behavior:"smooth", block:"nearest"}); }catch(e){}
+  $("nextBtn").focus({preventScroll:true});
 }
 
 function advance(){
