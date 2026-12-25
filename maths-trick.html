@@ -95,6 +95,34 @@
     background:rgba(22,34,92,.92)}
   .actionbar .dailybtn small{font-size:11.5px;line-height:1.35}
   .actionbar-spacer{height:calc(158px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  /* ---------- Daily: Aaj Khelo / Date Select ---------- */
+  .daily-note{color:var(--muted);font-size:14.5px;line-height:1.55;margin:0 0 12px}
+  .todaybtn{width:100%;background:linear-gradient(135deg,#f5c542,#e8930c);color:#231a00;border:none;
+    border-radius:15px;padding:15px;font-size:18px;font-weight:900;cursor:pointer;min-height:58px;font-family:inherit}
+  .todaybtn small{display:block;font-size:12.5px;font-weight:700;opacity:.82;margin-top:2px}
+  .todaybtn:active,.playdatebtn:active{transform:scale(.985)}
+  .ordiv{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px;font-weight:700;margin:15px 0 11px}
+  .ordiv::before,.ordiv::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.16)}
+  .datechips{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-bottom:11px}
+  .datechip{background:rgba(255,255,255,.05);border:2px solid rgba(255,255,255,.13);color:var(--ink);
+    border-radius:12px;padding:8px 2px;cursor:pointer;font-family:inherit;text-align:center;min-height:58px}
+  .datechip .dw{display:block;font-size:10.5px;color:var(--muted);font-weight:700;text-transform:uppercase}
+  .datechip .dn{display:block;font-size:17px;font-weight:900;line-height:1.25}
+  .datechip .dm{display:block;font-size:10px;color:var(--gold2);font-weight:700;min-height:13px}
+  .datechip.sel{border-color:var(--gold);background:rgba(245,197,66,.15)}
+  .datechip.today{box-shadow:inset 0 0 0 1px rgba(245,197,66,.55)}
+  .datelabel{display:block;font-size:13.5px;font-weight:800;color:var(--gold2);margin-bottom:7px}
+  .dateinput{width:100%;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.18);
+    color:var(--ink);border-radius:13px;padding:13px 14px;font-size:16.5px;font-weight:700;
+    font-family:inherit;min-height:52px;color-scheme:dark}
+  .dateinput:focus{outline:none;border-color:var(--gold)}
+  .datemsg{color:#fca5a5;font-size:13.5px;font-weight:700;margin-top:7px;min-height:0}
+  .selinfo{background:rgba(245,197,66,.08);border:1px dashed var(--line);border-radius:13px;
+    padding:11px 13px;margin:11px 0;font-size:14.5px;line-height:1.6;color:var(--muted)}
+  .selinfo b{color:var(--ink)}
+  .selinfo .best{color:var(--gold2);font-weight:900}
+  .playdatebtn{width:100%;border:2px solid var(--gold);background:rgba(245,197,66,.12);color:var(--gold2);
+    border-radius:15px;padding:15px;font-size:16.5px;font-weight:900;cursor:pointer;min-height:56px;font-family:inherit}
   .badges{display:flex;flex-wrap:wrap;gap:8px}
   .bdg{font-size:13px;font-weight:700;border-radius:999px;padding:7px 12px;
     background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:var(--muted)}
@@ -200,6 +228,9 @@
     .feedback{font-size:14.5px;padding:12px 13px}
     .btnrow{grid-template-columns:1fr 1fr;gap:9px}
     .btn-gold,.btn-ghost{padding:14px 6px;font-size:15px;min-height:54px}
+    .datechips{grid-template-columns:repeat(4,1fr)}
+    .todaybtn{font-size:16.5px;padding:13px}
+    .playdatebtn{font-size:15px;padding:13px}
   }
   @media (prefers-reduced-motion:reduce){
     *{animation:none!important;transition:none!important}
@@ -224,7 +255,7 @@
         <li>Sahi jawab par points + <b>time bonus</b> + <b>streak bonus</b> milega.</li>
         <li>Har jawab ke baad <b>trick</b> dikhegi — wahi asli seekh hai.</li>
         <li>Level 1 me <b>5+ sahi</b> = Level 2 unlock, Level 2 me 5+ sahi = Level 3 unlock.</li>
-        <li>Roz ka <b>Daily Challenge</b> alag hai — roz naye sawal, streak banao!</li>
+        <li>Roz ka <b>Daily Challenge</b> alag hai — <b>Aaj Khelo</b> streak ke liye, ya <b>koi purani date select</b> karke us din ka challenge khelo!</li>
       </ul>
     </div>
 
@@ -249,6 +280,19 @@
       <div class="levels" id="levelRow"></div>
     </div>
 
+    <div class="card" id="dailyCard">
+      <h2>📅 Daily Challenge</h2>
+      <p class="daily-note">Har date ka set <b style="color:var(--ink)">fixed</b> hai — usi date par sabko wahi 10 sawal milenge. Roz naye sawal-pack judte hain aur naye pack ko pehle jagah milti hai; purani dates hamesha khel sakte ho. <b style="color:var(--ink)">Streak sirf aaj khelne par badhti hai.</b></p>
+      <button class="todaybtn" id="todayDailyBtn">▶ Aaj Khelo (Play Today)<small id="todayDailySub"></small></button>
+      <div class="ordiv">ya date select karo</div>
+      <div class="datechips" id="dateChips"></div>
+      <label class="datelabel" for="dailyDateInput">Koi bhi purani date chuno (future date locked hai 🔒)</label>
+      <input class="dateinput" type="date" id="dailyDateInput">
+      <div class="datemsg" id="dailyDateMsg" role="alert"></div>
+      <div class="selinfo" id="selectedDateInfo"></div>
+      <button class="playdatebtn" id="playSelectedDateBtn">▶ Is Date Ka Challenge Khelo</button>
+    </div>
+
     <div class="card">
       <h2>Badges</h2>
       <div class="badges" id="badgeRow"></div>
@@ -259,7 +303,7 @@
     <div class="actionbar">
       <div class="actionbar-inner">
         <button class="starter" id="playBtn">▶ Khel Shuru Karo<small id="playSub">Level 1 · Easy · 20 second / sawal</small></button>
-        <button class="dailybtn" id="dailyBtn">📅 Daily Challenge<small id="dailySub">Roz naye 10 sawal · 15 second / sawal</small></button>
+        <button class="dailybtn" id="dailyBtn">📅 Aaj Ka Daily<small id="dailySub">Aaj ke 10 sawal · 15 second / sawal</small></button>
       </div>
     </div>
   </section>
@@ -455,7 +499,7 @@ function sdkCall(fn){ try{ return fn(); }catch(e){ return null; } }
 
 var save = {
   bestScore:0, xp:0, badges:[], unlockedLevel:1,
-  dailyBest:0, dailyStreak:0, lastDailyDate:"",
+  dailyBest:0, dailyStreak:0, lastDailyDate:"", dailyScores:{},
   hasPlayed:false, totalCorrect:0, roundsToday:0, roundsDate:""
 };
 function persist(){
@@ -497,6 +541,33 @@ function fmtDate(iso){
   var m=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   var p=iso.split("-"); return parseInt(p[2],10)+" "+m[parseInt(p[1],10)-1]+" "+p[0];
 }
+function parseKey(iso){ var p=iso.split("-");
+  return new Date(parseInt(p[0],10), parseInt(p[1],10)-1, parseInt(p[2],10), 12); }
+function addDaysKey(iso, n){ var d=parseKey(iso); d.setDate(d.getDate()+n); return todayKey(d); }
+var WEEKDAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+var WEEKDAYS_SHORT=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+function fmtDateFull(iso){ return WEEKDAYS[parseKey(iso).getDay()] + ", " + fmtDate(iso); }
+/* Daily set: date-seed se deterministic — usi date par sabko wahi 10 sawal,
+   chahe kab khelo. Sirf us date tak jud chuke packs use hote hain, isliye
+   naya pack judne par purani date ka set kabhi nahi badalta. Sabse naye
+   pack ko preference: 10 me se 6 sawal naye pack se, 4 purane bank se
+   (purana bank na ho to saare 10 naye pack se). */
+function dailyQuestionsFor(iso){
+  var eligible = QUESTION_PACKS.filter(function(p){ return p.added <= iso; });
+  if(!eligible.length) eligible = [QUESTION_PACKS[0]]; /* sabse purani date bhi playable */
+  var newest = eligible[eligible.length-1];
+  var older = [];
+  eligible.slice(0,-1).forEach(function(p){ older = older.concat(p.questions); });
+  var rng = seededRng("maths-trick-" + iso);
+  var fromNew = shuffle(newest.questions, rng);
+  if(!older.length) return fromNew.slice(0,10);
+  var takeNew = Math.min(6, fromNew.length);
+  var picked = fromNew.slice(0, takeNew);
+  var fromOld = shuffle(older, rng);
+  picked = picked.concat(fromOld.slice(0, 10 - picked.length));
+  if(picked.length < 10) picked = picked.concat(fromNew.slice(takeNew, takeNew + (10 - picked.length)));
+  return shuffle(picked, rng);
+}
 
 /* ---------- Sound (WebAudio, guarded) ---------- */
 var actx = null;
@@ -516,6 +587,7 @@ function beep(freq, dur){
 
 /* ---------- Game state ---------- */
 var selectedLevel = 1;
+var selectedDailyDate = todayKey();
 var game = null; /* {mode, level, questions, idx, score, correct, streak, bestStreak, timePerQ, base, deadline, timerId, answered, hintUsed, paused, remainingMs} */
 
 function renderStart(){
@@ -563,10 +635,15 @@ function renderStart(){
   var SL = LEVELS[selectedLevel];
   $("playBtn").firstChild.textContent = save.hasPlayed ? "▶ Khel Shuru Karo" : "▶ Starter Round Shuru Karo";
   $("playSub").textContent = SL.name+" · "+SL.title+" · "+SL.time+" sec/sawal · "+SL.base+" pts";
+  if(!save.dailyScores) save.dailyScores = {};
+  if(save.lastDailyDate && save.dailyScores[save.lastDailyDate] === undefined && save.dailyBest > 0)
+    save.dailyScores[save.lastDailyDate] = save.dailyBest; /* purana save migrate */
   var dailyDone = save.lastDailyDate === todayKey();
+  var todayBest = save.dailyScores[todayKey()];
   $("dailySub").textContent = dailyDone
-    ? "Aaj ho gaya ✓ · Best "+save.dailyBest+" · Streak "+save.dailyStreak+" din"
-    : "10 sawal · 15 sec/sawal · Streak "+save.dailyStreak+" din";
+    ? "Aaj ho gaya ✓ · Best "+(todayBest!==undefined?todayBest:save.dailyBest)+" · Streak "+save.dailyStreak+" din"
+    : fmtDate(todayKey())+" · 10 sawal · Streak "+save.dailyStreak+" din";
+  renderDaily();
   /* Badges */
   var br = $("badgeRow"); br.innerHTML = "";
   BADGES.forEach(function(bd){
@@ -577,6 +654,46 @@ function renderStart(){
   });
 }
 
+function renderDaily(){
+  var today = todayKey();
+  if(!selectedDailyDate || selectedDailyDate > today) selectedDailyDate = today;
+  if(!save.dailyScores) save.dailyScores = {};
+  var todayBest = save.dailyScores[today];
+  $("todayDailySub").textContent = fmtDateFull(today) + " · 10 sawal · 15 sec/sawal · Streak " +
+    save.dailyStreak + " din" + (todayBest !== undefined ? " · Aaj ka best: " + todayBest + " ✓" : "");
+  /* Pichhle 7 din ke quick chips (aaj sabse pehle) */
+  var chips = $("dateChips"); chips.innerHTML = "";
+  for(var i=0;i<7;i++){
+    (function(iso){
+      var d = parseKey(iso), best = save.dailyScores[iso];
+      var b = document.createElement("button");
+      b.className = "datechip" + (iso===selectedDailyDate ? " sel" : "") + (iso===today ? " today" : "");
+      b.setAttribute("aria-label", fmtDateFull(iso) + (best!==undefined ? ", best score "+best : ", abhi nahi khela"));
+      b.innerHTML = '<span class="dw">'+WEEKDAYS_SHORT[d.getDay()]+'</span>' +
+        '<span class="dn">'+d.getDate()+'</span>' +
+        '<span class="dm">'+(iso===today ? "Aaj" : (best!==undefined ? "✓ "+best : ""))+'</span>';
+      b.onclick = function(){ selectedDailyDate = iso; $("dailyDateMsg").textContent=""; beep(660,.06); renderDaily(); };
+      chips.appendChild(b);
+    })(addDaysKey(today, -i));
+  }
+  var input = $("dailyDateInput");
+  input.max = today; /* future date locked */
+  if(input.value !== selectedDailyDate) input.value = selectedDailyDate;
+  var selBest = save.dailyScores[selectedDailyDate];
+  var isToday = selectedDailyDate === today;
+  $("selectedDateInfo").innerHTML =
+    "Chuni hui date: <b>" + fmtDateFull(selectedDailyDate) + "</b><br>" +
+    (selBest !== undefined
+      ? 'Is date ka tumhara best score: <span class="best">' + selBest + '</span> ✓ — use todne ki koshish karo!'
+      : "Is date ka challenge abhi nahi khela hai.") + "<br>" +
+    (isToday
+      ? "Ye aaj ka challenge hai — khelne par <b>streak badhegi</b> 🔥"
+      : "Ye purani date hai — best score save hoga, lekin <b>streak sirf aaj khelne par</b> badhti hai.");
+  $("playSelectedDateBtn").textContent = isToday
+    ? "▶ Aaj Ka Challenge Khelo (" + fmtDate(selectedDailyDate) + ")"
+    : "▶ " + fmtDate(selectedDailyDate) + " Ka Challenge Khelo";
+}
+
 function show(screen){
   ["startScreen","gameScreen","resultScreen"].forEach(function(id){
     $(id).classList.toggle("hidden", id!==screen);
@@ -584,19 +701,23 @@ function show(screen){
   window.scrollTo(0,0);
 }
 
-function startRound(mode){
+function startRound(mode, dailyDate){
   var questions, timePerQ, base, modeLabel;
   if(mode === "daily"){
-    var rng = seededRng("maths-trick-" + todayKey());
-    questions = shuffle(ALL_QUESTIONS, rng).slice(0,10);
-    timePerQ = 15; base = 150; modeLabel = "📅 Daily Challenge";
+    var iso = dailyDate || todayKey();
+    if(iso > todayKey()) iso = todayKey(); /* future locked */
+    selectedDailyDate = iso;
+    questions = dailyQuestionsFor(iso);
+    timePerQ = 15; base = 150;
+    modeLabel = "📅 Daily · " + fmtDate(iso) + (iso === todayKey() ? " (Aaj)" : "");
+    var dailyIso = iso;
   }else{
     var pool = ALL_QUESTIONS.filter(function(q){ return q.level === selectedLevel; });
     questions = shuffle(pool).slice(0,10);
     timePerQ = LEVELS[selectedLevel].time; base = LEVELS[selectedLevel].base;
     modeLabel = LEVELS[selectedLevel].name + " · " + LEVELS[selectedLevel].title;
   }
-  game = { mode:mode, level:selectedLevel, questions:questions, idx:0, score:0,
+  game = { mode:mode, dailyDate:(mode==="daily" ? dailyIso : ""), level:selectedLevel, questions:questions, idx:0, score:0,
     correct:0, streak:0, bestStreak:0, timePerQ:timePerQ, base:base,
     modeLabel:modeLabel, answered:false, hintUsed:false, paused:false,
     timerId:null, deadline:0, remainingMs:0 };
@@ -780,15 +901,30 @@ function showResult(g){
 
   var note = "";
   if(g.mode === "daily"){
+    var iso = g.dailyDate || todayKey();
+    var isToday = iso === todayKey();
+    if(!save.dailyScores) save.dailyScores = {};
+    var prevBest = save.dailyScores[iso];
+    var newBest = prevBest === undefined || g.score > prevBest;
+    if(newBest) save.dailyScores[iso] = g.score;
     if(g.score > save.dailyBest) save.dailyBest = g.score;
-    if(save.lastDailyDate !== todayKey()){
-      save.dailyStreak = (save.lastDailyDate === yesterdayKey()) ? save.dailyStreak+1 : 1;
-      save.lastDailyDate = todayKey();
-    }
     earnBadge("daily", newBadges);
-    if(save.dailyStreak >= 3) earnBadge("streak3d", newBadges);
-    if(save.dailyStreak >= 7) earnBadge("streak7d", newBadges);
-    note = "Daily Challenge complete! Streak: "+save.dailyStreak+" din 🔥 Kal naye sawal milenge — streak todna mat!";
+    if(isToday){
+      /* Streak sirf aaj khelne par badhti hai */
+      if(save.lastDailyDate !== todayKey()){
+        save.dailyStreak = (save.lastDailyDate === yesterdayKey()) ? save.dailyStreak+1 : 1;
+        save.lastDailyDate = todayKey();
+      }
+      if(save.dailyStreak >= 3) earnBadge("streak3d", newBadges);
+      if(save.dailyStreak >= 7) earnBadge("streak7d", newBadges);
+      note = "Aaj ka Daily Challenge complete! Streak: "+save.dailyStreak+" din 🔥 " +
+        (newBest && prevBest !== undefined ? "Naya best score! " : "") +
+        "Kal naye sawal milenge — streak todna mat!";
+    }else{
+      note = "Ye " + fmtDateFull(iso) + " ka Daily Challenge tha. Is date ka tumhara best: " +
+        save.dailyScores[iso] + (newBest && prevBest !== undefined ? " (naya best! 🎉)" : "") +
+        ". Streak sirf aaj ka challenge khelne par badhti hai — aaj ka bhi khelo!";
+    }
   }else if(g.level < 3){
     if(g.correct >= 5 && save.unlockedLevel < g.level+1){
       save.unlockedLevel = g.level+1;
@@ -831,16 +967,46 @@ function showResult(g){
     d.textContent = "Naya Badge mila: " + (bd ? bd.label : id);
     rb.appendChild(d);
   });
-  $("againBtn").textContent = g.mode==="daily" ? "↻ Daily Phir Khelo" : "↻ Phir Khelo";
+  $("againBtn").textContent = g.mode==="daily" ? "↻ Isi Date Ka Phir Khelo" : "↻ Phir Khelo";
+  $("resDailyBtn").textContent = (g.mode==="daily" && (g.dailyDate||todayKey())===todayKey())
+    ? "📅 Dusri Date Chuno" : "📅 Aaj Ka Daily";
   show("resultScreen");
   game = g; /* again/daily buttons ke liye mode yaad rakho */
 }
 
 /* ---------- Buttons / keyboard ---------- */
 $("playBtn").onclick = function(){ beep(660,.08); startRound("level"); };
-$("dailyBtn").onclick = function(){ beep(660,.08); startRound("daily"); };
-$("againBtn").onclick = function(){ startRound(game && game.mode==="daily" ? "daily" : "level"); };
-$("resDailyBtn").onclick = function(){ startRound("daily"); };
+$("dailyBtn").onclick = function(){ beep(660,.08); startRound("daily", todayKey()); };
+$("todayDailyBtn").onclick = function(){ beep(660,.08); startRound("daily", todayKey()); };
+$("playSelectedDateBtn").onclick = function(){
+  if(selectedDailyDate > todayKey()){
+    $("dailyDateMsg").textContent = "🔒 Future date locked hai — aaj ya purani date chuno.";
+    selectedDailyDate = todayKey(); renderDaily(); return;
+  }
+  beep(660,.08); startRound("daily", selectedDailyDate);
+};
+$("dailyDateInput").addEventListener("change", function(){
+  var v = this.value;
+  if(!v){ $("dailyDateMsg").textContent = "Date chuno — aaj ya koi purani date."; renderDaily(); return; }
+  if(v > todayKey()){
+    $("dailyDateMsg").textContent = "🔒 Future date locked hai — "+fmtDate(v)+" ka challenge usi din khulega. Aaj ya purani date chuno.";
+    renderDaily(); return;
+  }
+  $("dailyDateMsg").textContent = "";
+  selectedDailyDate = v;
+  renderDaily();
+});
+$("againBtn").onclick = function(){
+  if(game && game.mode==="daily") startRound("daily", game.dailyDate || todayKey());
+  else startRound("level");
+};
+$("resDailyBtn").onclick = function(){
+  if(game && game.mode==="daily" && (game.dailyDate||todayKey())===todayKey()){
+    renderStart(); show("startScreen");
+    var dc = $("dailyCard");
+    if(dc) try{ dc.scrollIntoView({behavior:"smooth", block:"start"}); }catch(e){}
+  }else startRound("daily", todayKey());
+};
 $("homeBtn").onclick = function(){ renderStart(); show("startScreen"); };
 
 function setPaused(p){
@@ -861,6 +1027,7 @@ $("pauseBtn").onclick = function(){ setPaused(true); };
 $("resumeBtn").onclick = function(){ setPaused(false); };
 
 document.addEventListener("keydown", function(e){
+  if(e.target && (e.target.tagName==="INPUT" || e.target.tagName==="TEXTAREA")) return;
   if(!$("pauseOverlay").classList.contains("hidden")){
     if(e.key==="Enter" || e.key===" "){ e.preventDefault(); setPaused(false); }
     return;
@@ -878,7 +1045,8 @@ document.addEventListener("keydown", function(e){
   }else if(!$("startScreen").classList.contains("hidden") && e.key==="Enter"){
     startRound("level");
   }else if(!$("resultScreen").classList.contains("hidden") && e.key==="Enter"){
-    startRound(game && game.mode==="daily" ? "daily" : "level");
+    if(game && game.mode==="daily") startRound("daily", game.dailyDate || todayKey());
+    else startRound("level");
   }
 });
 
