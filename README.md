@@ -6,3 +6,4 @@ Hinglish quiz games for Indian government exam aspirants, by Professional Educat
 - **Maths Trick Challenge** — Maths-only quiz with a Hinglish trick after every answer. Play: https://praveen071194.github.io/sarkari-exam-quiz-challenge/maths-trick.html
 
 New question packs are added regularly; old questions always remain.
+- **GK India Quiz** — India general knowledge only: Constitution, history, geography, ISRO, awards, sports and culture. Play: https://praveen071194.github.io/sarkari-exam-quiz-challenge/gk-india.html
