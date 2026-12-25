@@ -92,6 +92,23 @@
   .daily span{display:block;color:var(--muted);font-size:13.5px;line-height:1.4;margin-top:2px}
   .daily:hover{background:rgba(255,194,51,.12)}
   .daily:active{transform:scale(.99)}
+  .datebox{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:18px;
+    padding:15px 16px;margin-top:11px}
+  .datebox label{display:block;font-size:clamp(18px,4.6vw,21px);font-weight:900;color:var(--gold2)}
+  .datebox .datesub{color:var(--muted);font-size:13.5px;line-height:1.45;margin:4px 0 12px}
+  .daterow{display:grid;grid-template-columns:1fr;gap:10px}
+  @media (min-width:560px){.daterow{grid-template-columns:1fr 1.2fr}}
+  #dailyDateInput{width:100%;min-height:58px;border-radius:14px;cursor:pointer;
+    background:rgba(255,255,255,.08);border:2px solid rgba(255,194,51,.65);color:#fff;
+    font-size:17px;font-weight:800;padding:10px 14px;font-family:inherit;color-scheme:dark}
+  #dailyDateInput:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  .dateplay{min-height:58px;border:0;border-radius:14px;cursor:pointer;
+    background:linear-gradient(180deg,var(--gold2),var(--gold));color:#231a00;
+    font-size:17.5px;font-weight:900;padding:10px 14px;line-height:1.25}
+  .dateplay:active:not(:disabled){transform:scale(.99)}
+  .dateplay:disabled{opacity:.45;cursor:default}
+  .dateplay:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  .dateinfo{color:#ffe9ad;font-size:14.5px;line-height:1.55;margin:11px 0 0}
   .play{width:100%;min-height:66px;border:0;border-radius:18px;cursor:pointer;
     background:linear-gradient(180deg,var(--gold2),var(--gold));color:#231a00;
     font-size:clamp(21px,5vw,26px);font-weight:900;letter-spacing:.01em;
@@ -248,7 +265,13 @@
   body.on-start .actionbar{display:block}
   .actionbar-inner{width:min(760px,100%);margin:0 auto}
   .actionhint{margin:0 0 7px;text-align:center;color:var(--muted);font-size:12.5px;font-weight:700}
-  .actionbar .play{min-height:60px}
+  .actionrow{display:flex;gap:10px}
+  .actionbar .play{min-height:60px;flex:1.25 1 0;font-size:clamp(17px,4.6vw,23px);padding:6px 8px}
+  .actiondaily{flex:1 1 0;min-height:60px;border-radius:18px;cursor:pointer;
+    background:rgba(255,194,51,.16);border:2px solid var(--gold);color:var(--gold2);
+    font-size:clamp(16px,4.4vw,21px);font-weight:900;padding:6px 8px;line-height:1.2}
+  .actiondaily:active{transform:scale(.985)}
+  .actiondaily:focus-visible{outline:3px solid #fff;outline-offset:3px}
   /* Quiz ka Next aur result ka Play Again bhi neeche chipke rahen, scroll me khoye nahi */
   .next.show{position:sticky;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:5}
   #againBtn{position:sticky;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:5}
@@ -341,7 +364,19 @@
     <p class="level-note" id="levelNote">Level 2 kholne ke liye Level 1 ke kisi round mein kam se kam 5/10 sahi jawab do. Level 3 ke liye Level 2 mein 5/10 chahiye.</p>
 
     <button class="play" id="playBtn" type="button">▶&nbsp; Play Karo · Mixed</button>
-    <button class="daily" id="dailyBtn" type="button"><b>★ Aaj Ka Daily Challenge</b><span id="dailyInfo">Aaj ke 10 mixed sawal — sabke liye ek jaise</span></button>
+
+    <h2 class="subject-title" style="margin-top:22px">Daily Challenge</h2>
+    <p class="subject-sub">Har date ke apne 10 mixed sawal hote hain — us date ke liye sabke liye ek jaise. Aaj khelo, ya koi pichhli date chun kar us din ka challenge khelo.</p>
+    <button class="daily" id="dailyBtn" type="button"><b>★ Aaj Khelo (Play Today)</b><span id="dailyInfo">Aaj ke 10 mixed sawal — sabke liye ek jaise</span></button>
+    <div class="datebox">
+      <label for="dailyDateInput">📅 Date Select Karo</label>
+      <p class="datesub">Pichhli koi bhi date chuno aur us din ka Daily Challenge khelo. Future date locked hai 🔒 — wo abhi nahi khel sakte.</p>
+      <div class="daterow">
+        <input type="date" id="dailyDateInput" aria-describedby="dateInfo" />
+        <button class="dateplay" id="datePlayBtn" type="button">Is Date Ka Challenge Khelo</button>
+      </div>
+      <p class="dateinfo" id="dateInfo" aria-live="polite"></p>
+    </div>
 
     <div class="rankbox" aria-label="Tumhara rank aur XP">
       <div class="ranktop"><b id="rankTitle">★ Beginner</b><span id="xpText">0 XP</span></div>
@@ -421,7 +456,7 @@
     </div>
     <p class="cheer" id="cheer"></p>
     <button class="play" id="againBtn" type="button">↻&nbsp; Play Again — Naya Round</button>
-    <button class="change" id="resultDailyBtn" type="button">★ Aaj Ka Daily Challenge</button>
+    <button class="change" id="resultDailyBtn" type="button">★ Aaj Khelo (Play Today)</button>
     <button class="change" id="changeBtn" type="button">Subject Badlo</button>
     <p class="credit">Professional Education</p>
   </section>
@@ -429,8 +464,11 @@
 
 <div class="actionbar" id="actionBar">
   <div class="actionbar-inner">
-    <p class="actionhint">↓ Scroll karke subject / level / Daily chuno</p>
-    <button class="play" id="actionPlayBtn" type="button">★ Starter Round Shuru Karo</button>
+    <p class="actionhint">↓ Scroll karke subject / level / date chuno</p>
+    <div class="actionrow">
+      <button class="play" id="actionPlayBtn" type="button">★ Starter Round Shuru Karo</button>
+      <button class="actiondaily" id="actionDailyBtn" type="button">★ Aaj Ka Daily</button>
+    </div>
   </div>
 </div>
 
@@ -451,7 +489,9 @@
      Naya daily update jodne ke liye: QUESTION_PACKS ke END mein ek naya pack
      object append kar do (id, added date, label, questions). Purane packs
      kabhi delete mat karo — pehle din ke sawal hamesha game mein rehte hain.
-     Daily Challenge sabse naye pack ke sawalon ko pehle chun-ta hai.
+     Daily Challenge us date tak ke sabse naye pack ke sawalon ko pehle
+     chun-ta hai, isliye naye pack judne par purani date ka set nahi badalta
+     aur purani dates hamesha playable rehti hain.
      a = index of correct option in the list as written;
      options are shuffled every round. */
   var QUESTION_PACKS = [
@@ -615,6 +655,7 @@
       selectedSubject = "mixed", selectedLevel = 1, unlockedLevel = 1,
       mode = "normal", roundTime = 20, roundBase = 100,
       dailyBest = 0, dailyDate = "", dailyStreak = 0,
+      dailyBestByDate = {}, selectedDailyDate = "", roundDailyDate = "",
       hasPlayed = false, roundsPlayed = 0, xp = 0, totalCorrect = 0,
       earnedBadges = {}, goalDate = "", goalRounds = 0,
       lastXpGained = 0, lastNewBadges = [];
@@ -699,6 +740,7 @@
         dailyBest: dailyBest,
         dailyDate: dailyDate,
         dailyStreak: dailyStreak,
+        dailyBestByDate: dailyBestByDate,
         hasPlayed: hasPlayed,
         roundsPlayed: roundsPlayed,
         xp: xp,
@@ -740,6 +782,11 @@
               if (typeof parsed.dailyBest === "number") dailyBest = parsed.dailyBest;
               if (typeof parsed.dailyDate === "string") dailyDate = parsed.dailyDate;
               if (typeof parsed.dailyStreak === "number") dailyStreak = parsed.dailyStreak;
+              if (parsed.dailyBestByDate && typeof parsed.dailyBestByDate === "object")
+                dailyBestByDate = parsed.dailyBestByDate;
+              /* Purana save: aaj/pichhle Daily ka best usi date ke naam jod do */
+              if (dailyDate && dailyBest > 0 && !(dailyBestByDate[dailyDate] > 0))
+                dailyBestByDate[dailyDate] = dailyBest;
               if (typeof parsed.hasPlayed === "boolean") hasPlayed = parsed.hasPlayed;
               if (typeof parsed.roundsPlayed === "number") roundsPlayed = parsed.roundsPlayed;
               if (typeof parsed.xp === "number") xp = parsed.xp;
@@ -846,7 +893,7 @@
     });
     /* Sawal bank line — pack metadata se, daily update par khud badal jayegi */
     $("bankLine").textContent = "Sawal Bank: " + BANK.length + " sawal · Last update: " +
-      shortDate(LATEST_PACK.added) + " (" + LATEST_PACK.label + ") · Roz Daily Challenge ke sawal badalte hain, purane sawal bhi hamesha rehte hain";
+      shortDate(LATEST_PACK.added) + " (" + LATEST_PACK.label + ") · Roz Daily Challenge ke sawal badalte hain, purane sawal aur purani dates hamesha playable rehte hain";
   }
 
   function renderBest(){
@@ -883,10 +930,17 @@
     return shuffle(picked).slice(0, ROUND);
   }
 
-  /* Daily Challenge: same 10 mixed questions for every player today,
-     seeded only by the date — changes automatically tomorrow. */
-  function buildDailyDeck(){
-    var seedStr = todayStr(), seed = 2166136261;
+  /* Daily Challenge: same 10 mixed questions for every player on a given
+     date, seeded only by that date. Sirf us date tak jud chuke packs use
+     hote hain (sabse naya pack pehle), isliye baad mein naye packs judne
+     par bhi purani date ka set bilkul wahi rehta hai. Game shuru hone se
+     pehle ki date ke liye sabse pehla pack use hota hai. */
+  function packsUpTo(dateStr){
+    var eligible = QUESTION_PACKS.filter(function(pack){ return pack.added <= dateStr; });
+    return eligible.length ? eligible : [QUESTION_PACKS[0]];
+  }
+  function buildDailyDeck(forDate){
+    var seedStr = forDate || todayStr(), seed = 2166136261;
     for (var i = 0; i < seedStr.length; i++){
       seed ^= seedStr.charCodeAt(i);
       seed = Math.imul(seed, 16777619);
@@ -904,12 +958,16 @@
       }
       return a;
     };
+    var eligiblePacks = packsUpTo(seedStr);
+    var freshPack = eligiblePacks[eligiblePacks.length - 1];
+    var pool = [];
+    eligiblePacks.forEach(function(pack){ pool = pool.concat(pack.questions); });
     var cats = {}, picked = [];
-    BANK.forEach(function(q){ (cats[q.c] = cats[q.c] || []).push(q); });
-    /* Har subject ke 2 sawalon mein se 1 sabse naye pack se (daily freshness),
-       dusra poore bank se — kul aadhe sawal latest update ke hote hain. */
+    pool.forEach(function(q){ (cats[q.c] = cats[q.c] || []).push(q); });
+    /* Har subject ke 2 sawalon mein se 1 us date ke sabse naye pack se
+       (daily freshness), dusra us date tak ke poore bank se. */
     Object.keys(cats).sort().forEach(function(c){
-      var fresh = seededShuffle(LATEST_PACK.questions.filter(function(q){ return q.c === c; }));
+      var fresh = seededShuffle(freshPack.questions.filter(function(q){ return q.c === c; }));
       var chosen = [];
       if (fresh.length) chosen.push(fresh[0]);
       var rest = seededShuffle(cats[c].filter(function(q){ return chosen.indexOf(q) === -1; }));
@@ -968,14 +1026,60 @@
     syncActionBar();
   }
 
+  function isValidDateStr(str){
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(str || "")) return false;
+    var p = str.split("-"), y = +p[0], m = +p[1], d = +p[2];
+    var dt = new Date(y, m - 1, d);
+    return dt.getFullYear() === y && dt.getMonth() === m - 1 && dt.getDate() === d;
+  }
+  function bestForDate(dateStr){
+    var best = (typeof dailyBestByDate[dateStr] === "number") ? dailyBestByDate[dateStr] : 0;
+    if (dateStr === dailyDate) best = Math.max(best, dailyBest);
+    return best;
+  }
+  function renderDateSelection(){
+    var input = $("dailyDateInput"), btn = $("datePlayBtn"), info = $("dateInfo");
+    var today = todayStr();
+    input.max = today; /* future date calendar mein select hi nahi hogi */
+    if (input.value !== selectedDailyDate) input.value = selectedDailyDate;
+    if (!isValidDateStr(selectedDailyDate)){
+      btn.disabled = true;
+      btn.textContent = "Is Date Ka Challenge Khelo";
+      info.textContent = "Pehle upar se ek date chuno — aaj ki ya koi pichhli date.";
+      return;
+    }
+    if (selectedDailyDate > today){
+      btn.disabled = true;
+      btn.textContent = "🔒 Future Date Locked Hai";
+      info.textContent = "🔒 " + prettyDate(selectedDailyDate) +
+        " abhi aayi nahi hai — future date ka challenge locked hai. Aaj ki ya koi pichhli date chuno.";
+      return;
+    }
+    btn.disabled = false;
+    var best = bestForDate(selectedDailyDate);
+    var text = (selectedDailyDate === today)
+      ? "Aaj, " + prettyDate(selectedDailyDate) + " chuna hai — yehi upar wala Aaj Khelo set hai."
+      : prettyDate(selectedDailyDate) + " ka Daily Challenge chuna hai — us date ke 10 sawal, sabke liye ek jaise.";
+    text += best > 0
+      ? " Is date ka tumhara best score: " + best + "."
+      : " Is date ka challenge abhi tak nahi khela hai.";
+    if (selectedDailyDate < today)
+      text += " Yaad rahe, daily streak sirf aaj ka challenge khelne par badhta hai.";
+    info.textContent = text;
+    btn.textContent = (selectedDailyDate === today)
+      ? "▶ Aaj Ka Challenge Khelo"
+      : "▶ " + shortDate(selectedDailyDate) + " Ka Challenge Khelo";
+  }
   function renderDaily(){
     var today = todayStr();
     var text = prettyDate(today) + " · 10 mixed sawal · 15s per sawal";
     if (dailyDate === today && dailyBest > 0)
       text += " · Aaj ka best: " + dailyBest + " (practice ke liye phir khelo)";
     if (dailyStreak > 0)
-      text += " · Daily streak: " + dailyStreak + (dailyStreak === 1 ? " din" : " din");
+      text += " · Daily streak: " + dailyStreak + " din";
     $("dailyInfo").textContent = text;
+    $("actionDailyBtn").textContent = (dailyDate === today) ? "★ Aaj Ka Daily ✓" : "★ Aaj Ka Daily";
+    renderDateSelection();
   }
 
   function buildStarterDeck(){
@@ -988,14 +1092,18 @@
     return shuffle(picked).slice(0, ROUND);
   }
 
-  function startRound(roundMode){
+  function startRound(roundMode, dailyForDate){
     mode = (roundMode === "daily" || roundMode === "starter") ? roundMode : "normal";
+    roundDailyDate = "";
     if (mode === "starter"){
       deck = buildStarterDeck();
       roundTime = LEVELS[1].time;
       roundBase = LEVELS[1].base;
     } else if (mode === "daily"){
-      deck = buildDailyDeck();
+      /* Future date kabhi nahi — galat/future date aaye to aaj ka set khelo */
+      roundDailyDate = (isValidDateStr(dailyForDate) && dailyForDate <= todayStr())
+        ? dailyForDate : todayStr();
+      deck = buildDailyDeck(roundDailyDate);
       roundTime = LEVELS[2].time;
       roundBase = LEVELS[2].base;
     } else {
@@ -1031,7 +1139,8 @@
     $("qCat").textContent = mode === "starter"
       ? q.c + " · Starter Round · Level 1"
       : mode === "daily"
-      ? q.c + " · Daily Challenge · " + prettyDate(todayStr())
+      ? q.c + " · Daily Challenge · " + prettyDate(roundDailyDate || todayStr()) +
+        (roundDailyDate && roundDailyDate < todayStr() ? " · Pichhli Date" : "")
       : (selectedSubject === "mixed"
           ? q.c + " · Mixed · Level " + selectedLevel
           : selectedSubject + " · Level " + selectedLevel);
@@ -1229,16 +1338,32 @@
     goalRounds++;
     if (mode === "daily"){
       var today = todayStr();
-      if (dailyDate !== today){
-        dailyStreak = (dailyDate === yesterdayStr()) ? dailyStreak + 1 : 1;
-        dailyDate = today;
-        dailyBest = score;
-        celebration = "★ Aaj ka Daily Challenge poora! Daily streak: " + dailyStreak + " din. ";
-      } else if (score > dailyBest){
-        dailyBest = score;
-        celebration = "★ Aaj ka naya Daily best score! Daily streak: " + dailyStreak + " din. ";
+      var playedDate = roundDailyDate || today;
+      var prevDateBest = bestForDate(playedDate);
+      if (score > prevDateBest) dailyBestByDate[playedDate] = score;
+      if (playedDate === today){
+        /* Streak sirf aaj ka challenge khelne par badhta hai */
+        if (dailyDate !== today){
+          dailyStreak = (dailyDate === yesterdayStr()) ? dailyStreak + 1 : 1;
+          dailyDate = today;
+          dailyBest = score;
+          celebration = "★ Aaj ka Daily Challenge poora! Daily streak: " + dailyStreak + " din. ";
+        } else if (score > dailyBest){
+          dailyBest = score;
+          celebration = "★ Aaj ka naya Daily best score! Daily streak: " + dailyStreak + " din. ";
+        } else {
+          celebration = "Aaj ka best score " + dailyBest + " hai. Daily streak: " + dailyStreak + " din. ";
+        }
+        dailyBestByDate[today] = Math.max(bestForDate(today), dailyBest);
       } else {
-        celebration = "Aaj ka best score " + dailyBest + " hai. Daily streak: " + dailyStreak + " din. ";
+        /* Pichhli date: usi date ka best update hota hai, streak nahi badhta
+           aur aaj ka challenge bhi 'ho gaya' nahi maana jata */
+        celebration = "📅 " + prettyDate(playedDate) + " ka Daily Challenge poora! " +
+          (score > prevDateBest && prevDateBest > 0
+            ? "Is date ka naya best score: " + score + ". "
+            : "Is date ka best score: " + bestForDate(playedDate) + ". ") +
+          "Daily streak sirf aaj khelne par badhta hai" +
+          (dailyDate === today ? " — aaj ka challenge ho chuka hai. " : " — aaj ka challenge bhi khelo! ");
       }
     } else if (correctCount >= 5 && effectiveLevel === unlockedLevel && unlockedLevel < 3){
       unlockedLevel++;
@@ -1273,6 +1398,9 @@
     if (totalCorrect >= 100) award("correct-100");
     saveBest();
     renderBest(); renderLevels(); renderDaily(); renderPlayer();
+    $("againBtn").innerHTML = (mode === "daily" && roundDailyDate && roundDailyDate < todayStr())
+      ? "↻&nbsp; Phir Khelo · " + shortDate(roundDailyDate)
+      : "↻&nbsp; Play Again — Naya Round";
     $("resultTitle").textContent = mode === "daily"
       ? "Daily Challenge Complete!"
       : mode === "starter"
@@ -1321,7 +1449,7 @@
         " khul jata! Ek aur round khelo, is baar pakka khulega. " + msg;
     if (goalRounds === 3) msg += " 🎯 Aaj ka 3-round goal bhi poora ho gaya!";
     if (isRecord && score > 0) msg = "★ Naya Best Score! " + msg;
-    if (mode === "daily") msg = prettyDate(todayStr()) + " ka challenge. " + msg;
+    if (mode === "daily") msg = prettyDate(roundDailyDate || todayStr()) + " ka challenge. " + msg;
     $("cheer").textContent = celebration + msg;
     show("result");
     /* Achhe score par halki confetti celebration (CSS only) */
@@ -1345,10 +1473,27 @@
   $("actionPlayBtn").addEventListener("click", function(){
     if (screens.start.classList.contains("active")) startRound(actionMode);
   });
-  $("againBtn").addEventListener("click", function(){ startRound(mode); });
-  $("dailyBtn").addEventListener("click", function(){ startRound("daily"); });
+  $("againBtn").addEventListener("click", function(){
+    startRound(mode, mode === "daily" ? roundDailyDate : undefined);
+  });
+  $("dailyBtn").addEventListener("click", function(){ startRound("daily", todayStr()); });
+  $("actionDailyBtn").addEventListener("click", function(){
+    if (screens.start.classList.contains("active")) startRound("daily", todayStr());
+  });
+  $("datePlayBtn").addEventListener("click", function(){
+    if (isValidDateStr(selectedDailyDate) && selectedDailyDate <= todayStr())
+      startRound("daily", selectedDailyDate);
+  });
+  $("dailyDateInput").addEventListener("change", function(){
+    selectedDailyDate = this.value;
+    renderDateSelection();
+  });
+  $("dailyDateInput").addEventListener("input", function(){
+    selectedDailyDate = this.value;
+    renderDateSelection();
+  });
   $("starterBtn").addEventListener("click", function(){ startRound("starter"); });
-  $("resultDailyBtn").addEventListener("click", function(){ startRound("daily"); });
+  $("resultDailyBtn").addEventListener("click", function(){ startRound("daily", todayStr()); });
   $("changeBtn").addEventListener("click", function(){ show("start"); });
   (function(){
     var btns = $("subjects").children;
@@ -1373,6 +1518,7 @@
 
   document.addEventListener("keydown", function(ev){
     /* Focused buttons handle Enter/Space natively (subject/level/daily/next) */
+    if (ev.target && ev.target.tagName === "INPUT") return;
     if ((ev.key === "Enter" || ev.key === " ") &&
         ev.target && ev.target.tagName === "BUTTON") return;
     if (paused){
@@ -1385,7 +1531,8 @@
       return;
     }
     if (screens.result.classList.contains("active")){
-      if (ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); startRound(mode); }
+      if (ev.key === "Enter" || ev.key === " "){ ev.preventDefault();
+        startRound(mode, mode === "daily" ? roundDailyDate : undefined); }
       return;
     }
     if (!screens.quiz.classList.contains("active")) return;
@@ -1398,6 +1545,7 @@
   });
 
   /* ================= Boot ================= */
+  selectedDailyDate = todayStr();
   renderBest();
   renderLevels();
   renderDaily();
