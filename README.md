@@ -7,3 +7,4 @@ Hinglish quiz games for Indian government exam aspirants, by Professional Educat
 
 New question packs are added regularly; old questions always remain.
 - **GK India Quiz** — India general knowledge only: Constitution, history, geography, ISRO, awards, sports and culture. Play: https://praveen071194.github.io/sarkari-exam-quiz-challenge/gk-india.html
+- **All games hub** — every game on one page: https://praveen071194.github.io/sarkari-exam-quiz-challenge/games.html
