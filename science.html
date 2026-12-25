@@ -1,0 +1,937 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Science Quiz Challenge</title>
+<script src="https://www.youtube.com/game_api/v1"></script>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; min-height: 100vh; color: #f4f7ff;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+    background:
+      radial-gradient(900px 500px at 85% -5%, rgba(245,185,33,.20), transparent 60%),
+      radial-gradient(800px 520px at -10% 30%, rgba(20,120,90,.22), transparent 60%),
+      linear-gradient(180deg, #0a1e4a 0%, #071633 45%, #050f27 100%);
+    background-attachment: fixed;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 18px 16px 150px; }
+  .tri { display: flex; height: 5px; border-radius: 99px; overflow: hidden; margin-bottom: 16px; }
+  .tri span { flex: 1; } .tri .s { background: #f5b921; } .tri .w { background: #f4f7ff; } .tri .g { background: #2f6fed; }
+  .kicker { display: inline-block; padding: 6px 12px; border: 1px solid rgba(245,185,33,.55); border-radius: 99px;
+    color: #ffd75e; font-size: 12px; font-weight: 800; letter-spacing: .12em; background: rgba(245,185,33,.08); }
+  h1 { margin: 12px 0 6px; font-size: clamp(38px, 10vw, 62px); line-height: 1.02; letter-spacing: -.02em; }
+  h1 .gold { color: #f5b921; }
+  .sub { margin: 0; color: #b9c6ea; font-size: clamp(15px, 4vw, 18px); line-height: 1.5; }
+  .bank { margin-top: 14px; padding: 10px 14px; border: 1.5px dashed rgba(245,185,33,.6); border-radius: 14px;
+    color: #ffe08a; font-size: 14px; font-weight: 600; background: rgba(245,185,33,.06); }
+  .card { margin-top: 16px; padding: 18px; border-radius: 20px; background: rgba(255,255,255,.055);
+    border: 1px solid rgba(255,255,255,.12); box-shadow: 0 12px 30px rgba(0,0,0,.28); }
+  .card h2 { margin: 0 0 10px; font-size: 20px; }
+  .card p { color: #c3cfee; line-height: 1.55; }
+  .how { margin: 0; padding-left: 20px; color: #c3cfee; line-height: 1.65; }
+  .how b, .card p b { color: #fff; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
+  .stat { padding: 12px 8px; text-align: center; border-radius: 16px; background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.12); }
+  .stat .v { font-size: 22px; font-weight: 900; color: #ffd75e; }
+  .stat .l { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #9fb0dd; margin-top: 2px; }
+  .rankrow { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .rankname { font-size: 22px; font-weight: 900; color: #ffd75e; }
+  .bar { height: 12px; border-radius: 99px; background: rgba(255,255,255,.12); overflow: hidden; margin-top: 10px; }
+  .bar > div { height: 100%; width: 0%; border-radius: 99px; background: linear-gradient(90deg, #f08a1d, #f5b921, #1d9e6c); transition: width .6s ease; }
+  .muted { color: #9fb0dd; font-size: 13px; }
+  .levels { display: grid; gap: 10px; }
+  .level { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; cursor: pointer;
+    padding: 14px 16px; min-height: 64px; border-radius: 16px; color: #f4f7ff;
+    background: rgba(255,255,255,.05); border: 2px solid rgba(255,255,255,.14); font: inherit; }
+  .level.sel { border-color: #f5b921; background: rgba(245,185,33,.12); }
+  .level:disabled { opacity: .55; cursor: not-allowed; }
+  .level .num { font-size: 26px; font-weight: 900; color: #f5b921; min-width: 34px; text-align: center; }
+  .level .t { font-weight: 800; font-size: 17px; }
+  .level .d { color: #b9c6ea; font-size: 13px; margin-top: 2px; line-height: 1.4; }
+  .level .lock { margin-left: auto; font-size: 20px; }
+  .daily-card { border-color: rgba(29,158,108,.55); background: rgba(29,158,108,.10); }
+  .daily-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .daily-actions .btn { flex: 1 1 200px; }
+  .date-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; align-items: stretch; }
+  .date-row label { flex: 1 1 180px; display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 700; color: #b9c6ea; }
+  .date-row input[type="date"] { min-height: 52px; border-radius: 14px; border: 2px solid rgba(255,255,255,.25);
+    background: rgba(255,255,255,.08); color: #f4f7ff; font: inherit; font-size: 16px; padding: 8px 12px; color-scheme: dark; }
+  .date-row .btn { flex: 1 1 180px; align-self: flex-end; }
+  .prev-days { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .prev-day { min-height: 44px; padding: 8px 12px; border-radius: 12px; cursor: pointer; font: inherit; font-size: 13px; font-weight: 700;
+    color: #dbe4ff; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.2); }
+  .prev-day.sel { border-color: #27c184; background: rgba(29,158,108,.25); color: #fff; }
+  .goal-dots { display: flex; gap: 8px; margin-top: 8px; }
+  .dot { width: 26px; height: 26px; border-radius: 50%; border: 2px solid rgba(255,255,255,.3);
+    display: grid; place-items: center; font-size: 13px; color: transparent; }
+  .dot.on { background: #1d9e6c; border-color: #1d9e6c; color: #fff; }
+  .badges { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .badge { text-align: center; padding: 12px 4px; border-radius: 16px; background: rgba(255,255,255,.045);
+    border: 1px solid rgba(255,255,255,.1); opacity: .45; filter: grayscale(.8); }
+  .badge.on { opacity: 1; filter: none; border-color: rgba(245,185,33,.6); background: rgba(245,185,33,.1); }
+  .badge .ic { font-size: 26px; }
+  .badge .n { font-size: 11px; font-weight: 700; margin-top: 4px; line-height: 1.3; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .chip { padding: 6px 12px; border-radius: 99px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14);
+    font-size: 13px; font-weight: 600; color: #dbe4ff; }
+  /* Fixed bottom action bar — Play buttons hamesha dikhenge, scroll ki zaroorat nahi */
+  .actionbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+    padding: 12px 16px calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    background: linear-gradient(180deg, rgba(5,15,39,0), rgba(5,15,39,.94) 32%); }
+  .actionbar .inner { max-width: 760px; margin: 0 auto; display: flex; gap: 10px; }
+  .btn { flex: 1; min-height: 56px; border: 0; border-radius: 16px; cursor: pointer; font: inherit;
+    font-size: 17px; font-weight: 900; padding: 12px 10px; transition: transform .08s ease, opacity .2s; }
+  .btn:active { transform: scale(.98); }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .btn-play { background: linear-gradient(180deg, #ffc93c, #f08a1d); color: #2a1600; box-shadow: 0 8px 22px rgba(240,138,29,.4); }
+  .btn-daily { background: linear-gradient(180deg, #27c184, #12805a); color: #fff; box-shadow: 0 8px 22px rgba(29,158,108,.35); }
+  .btn-ghost { background: rgba(255,255,255,.1); color: #f4f7ff; border: 1px solid rgba(255,255,255,.25); }
+  .hidden { display: none !important; }
+  /* Quiz */
+  .qtop { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .pill { padding: 6px 12px; border-radius: 99px; background: rgba(255,255,255,.09); font-weight: 800; font-size: 14px; }
+  .pill.gold { color: #ffd75e; }
+  .timerwrap { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+  .timer-num { font-size: 30px; font-weight: 900; min-width: 52px; text-align: center; color: #ffd75e; }
+  .timer-num.low { color: #ff6b6b; animation: pulse .5s infinite alternate; }
+  @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.12); } }
+  .timerbar { flex: 1; height: 14px; border-radius: 99px; background: rgba(255,255,255,.12); overflow: hidden; }
+  .timerbar > div { height: 100%; background: linear-gradient(90deg, #1d9e6c, #f5b921); border-radius: 99px; }
+  .timerbar > div.low { background: #ff5252; }
+  .qtext { font-size: clamp(21px, 5.6vw, 28px); font-weight: 800; line-height: 1.35; margin: 16px 0 4px; }
+  .opts { display: grid; gap: 10px; margin-top: 16px; }
+  .opt { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; cursor: pointer;
+    min-height: 58px; padding: 13px 16px; border-radius: 16px; font: inherit; font-size: 17px; font-weight: 700;
+    color: #f4f7ff; background: rgba(255,255,255,.06); border: 2px solid rgba(255,255,255,.16); }
+  .opt .key { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+    background: rgba(245,185,33,.18); color: #ffd75e; font-weight: 900; font-size: 15px; }
+  .opt:not(:disabled):hover { border-color: rgba(245,185,33,.7); }
+  .opt.correct { background: rgba(29,158,108,.28); border-color: #1d9e6c; }
+  .opt.wrong { background: rgba(255,82,82,.22); border-color: #ff5252; }
+  .opt.removed { opacity: .3; text-decoration: line-through; }
+  .opt:disabled { cursor: default; }
+  .feedback { margin-top: 16px; padding: 16px; border-radius: 16px; line-height: 1.55; font-size: 16px; }
+  .feedback.good { background: rgba(29,158,108,.16); border: 1px solid rgba(29,158,108,.6); }
+  .feedback.bad { background: rgba(255,82,82,.12); border: 1px solid rgba(255,82,82,.55); }
+  .feedback .head { font-weight: 900; font-size: 18px; margin-bottom: 4px; }
+  .combo { margin-top: 12px; text-align: center; font-weight: 900; font-size: 19px; color: #ffd75e;
+    animation: pop .35s ease; }
+  @keyframes pop { 0% { transform: scale(.7); } 60% { transform: scale(1.12); } 100% { transform: scale(1); } }
+  /* Result */
+  .result-score { text-align: center; padding: 8px 0 2px; }
+  .result-score .big { font-size: clamp(52px, 15vw, 78px); font-weight: 900; color: #ffd75e; line-height: 1; }
+  .result-msg { text-align: center; font-size: 19px; font-weight: 800; margin-top: 8px; line-height: 1.45; }
+  .xp-pop { text-align: center; font-size: 22px; font-weight: 900; color: #3ddc97; margin-top: 10px; }
+  .newbadge { margin-top: 12px; padding: 12px 16px; border-radius: 14px; text-align: center; font-weight: 800;
+    background: rgba(245,185,33,.14); border: 1px solid rgba(245,185,33,.65); color: #ffe08a; }
+  .confetti { position: fixed; top: -12px; z-index: 60; pointer-events: none; border-radius: 3px; }
+  @keyframes fall { to { transform: translateY(110vh) rotate(720deg); opacity: .2; } }
+  .overlay { position: fixed; inset: 0; z-index: 80; background: rgba(4,10,28,.88); display: grid; place-items: center; padding: 24px; text-align: center; }
+  .overlay .box { max-width: 380px; }
+  .overlay h2 { font-size: 30px; margin: 0 0 8px; }
+  .toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(96px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    z-index: 70; max-width: min(92vw, 480px); padding: 12px 18px; border-radius: 14px; text-align: center;
+    background: #12265c; border: 1px solid rgba(245,185,33,.6); color: #ffe9b0; font-weight: 700; font-size: 15px;
+    box-shadow: 0 12px 30px rgba(0,0,0,.45); }
+  @media (max-width: 420px) {
+    .wrap { padding: 14px 12px 140px; }
+    .card { padding: 15px; margin-top: 12px; }
+    .badges { grid-template-columns: repeat(4, 1fr); gap: 7px; }
+    .badge .ic { font-size: 22px; }
+    .stat .v { font-size: 19px; }
+    .btn { font-size: 15px; min-height: 54px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap" id="app">
+
+  <!-- ============ HOME ============ -->
+  <section id="screen-home">
+    <div class="tri" aria-hidden="true"><span class="s"></span><span class="w"></span><span class="g"></span></div>
+    <span class="kicker">🔬 SIRF SCIENCE · SSC · RAILWAY · NTPC</span>
+    <h1>Science Quiz<br /><span class="gold">Challenge</span></h1>
+    <p class="sub">Physics, Chemistry, Biology aur roz-marra ki Science — SSC aur Railway exam wali Science kitni pakki hai? Har jawab ke saath ek-line me samajh bhi milegi.</p>
+    <div class="bank" id="bank-info">Sawal Bank: …</div>
+
+    <div class="stats">
+      <div class="stat"><div class="v" id="st-best">0</div><div class="l">Best Score</div></div>
+      <div class="stat"><div class="v" id="st-xp">0 XP</div><div class="l" id="st-rank">Beginner</div></div>
+      <div class="stat"><div class="v" id="st-streak">0 din</div><div class="l">Daily Streak</div></div>
+    </div>
+
+    <div class="card">
+      <div class="rankrow"><span class="rankname" id="rank-name">Beginner</span><span class="muted" id="rank-next"></span></div>
+      <div class="bar"><div id="rank-bar"></div></div>
+      <div class="rankrow" style="margin-top:14px">
+        <span style="font-weight:800">Aaj ka goal: 3 rounds</span><span class="muted" id="goal-text">0/3 ho gaya</span>
+      </div>
+      <div class="goal-dots" id="goal-dots">
+        <span class="dot">✓</span><span class="dot">✓</span><span class="dot">✓</span>
+      </div>
+    </div>
+
+    <div class="card" id="welcome-card"></div>
+
+    <div class="card">
+      <h2>Level chuno</h2>
+      <div class="levels" id="levels"></div>
+    </div>
+
+    <div class="card daily-card">
+      <h2>📅 Daily Challenge</h2>
+      <p style="margin:0">Har date ke apne <b>10 Science sawal</b> — har sawal ke liye <b>15 second</b>. Aaj ka khelo, ya koi purani date chuno: usi date ke sawal sabke liye ek jaise rahenge. Roz naya sawal-pack judta hai, purane packs aur purani dates hamesha khel sakte ho.</p>
+      <p class="muted" id="daily-status" style="margin:8px 0 0"></p>
+      <div class="daily-actions">
+        <button class="btn btn-daily" id="btn-daily-today" type="button">▶ Aaj Khelo (Play Today)</button>
+      </div>
+      <div class="date-row">
+        <label for="daily-date">Purani date chuno
+          <input type="date" id="daily-date" />
+        </label>
+        <button class="btn btn-ghost" id="btn-daily-date" type="button">📅 Date Select Karo — Khelo</button>
+      </div>
+      <p class="muted" id="daily-date-status" style="margin:10px 0 0"></p>
+      <div class="prev-days" id="daily-prev" aria-label="Pichhle din"></div>
+    </div>
+
+    <div class="card">
+      <h2>Tumhare Badges <span class="muted" id="badge-count"></span></h2>
+      <div class="badges" id="badges"></div>
+    </div>
+
+    <div class="card">
+      <h2>Kis-kis topic ke sawal hain?</h2>
+      <div class="chips">
+        <span class="chip">⚛️ Physics — Units, Motion, Light, Sound</span>
+        <span class="chip">🧪 Chemistry — Elements, Acids, Reactions</span>
+        <span class="chip">🧬 Biology — Body, Plants, Vitamins</span>
+        <span class="chip">🚀 Space &amp; ISRO</span>
+        <span class="chip">🏠 Everyday Science</span>
+      </div>
+      <p class="muted" style="margin:12px 0 0">Neeche wale button se turant shuru karo — scroll karne ki zaroorat nahi. Keyboard par 1–4 ya A–D se bhi jawab de sakte ho.</p>
+    </div>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section id="screen-quiz" class="hidden">
+    <div class="qtop">
+      <span class="pill" id="q-progress">Sawal 1/10</span>
+      <span class="pill gold" id="q-score">Score: 0</span>
+      <span class="pill" id="q-streak">🔥 0</span>
+    </div>
+    <div class="bar" style="margin-top:12px"><div id="q-bar"></div></div>
+    <div class="timerwrap">
+      <div class="timer-num" id="timer-num">20</div>
+      <div class="timerbar"><div id="timer-fill" style="width:100%"></div></div>
+    </div>
+    <div class="chips"><span class="chip" id="q-cat"></span><span class="chip" id="q-mode"></span></div>
+    <p class="qtext" id="q-text"></p>
+    <div class="opts" id="q-opts"></div>
+    <div class="combo hidden" id="q-combo"></div>
+    <div class="feedback hidden" id="q-feedback"></div>
+  </section>
+
+  <!-- ============ RESULT ============ -->
+  <section id="screen-result" class="hidden">
+    <div class="tri" aria-hidden="true"><span class="s"></span><span class="w"></span><span class="g"></span></div>
+    <h1 style="font-size:clamp(32px,9vw,48px)">Round <span class="gold">Khatam!</span></h1>
+    <div class="card">
+      <div class="result-score"><div class="big" id="r-correct">0/10</div></div>
+      <p class="result-msg" id="r-msg"></p>
+      <div class="xp-pop" id="r-xp">+0 XP</div>
+      <div class="stats">
+        <div class="stat"><div class="v" id="r-score">0</div><div class="l">Score</div></div>
+        <div class="stat"><div class="v" id="r-best">0</div><div class="l">Best Score</div></div>
+        <div class="stat"><div class="v" id="r-rank">—</div><div class="l">Rank</div></div>
+      </div>
+      <div id="r-extra"></div>
+    </div>
+    <div class="card">
+      <div class="rankrow"><span class="rankname" id="r-rank-name"></span><span class="muted" id="r-rank-next"></span></div>
+      <div class="bar"><div id="r-rank-bar"></div></div>
+      <div class="rankrow" style="margin-top:14px">
+        <span style="font-weight:800">Aaj ka goal: 3 rounds</span><span class="muted" id="r-goal-text"></span>
+      </div>
+      <div class="goal-dots" id="r-goal-dots"><span class="dot">✓</span><span class="dot">✓</span><span class="dot">✓</span></div>
+    </div>
+  </section>
+</main>
+
+<div class="actionbar"><div class="inner" id="action-inner"></div></div>
+<div class="overlay hidden" id="pause-overlay">
+  <div class="box"><h2>⏸️ Ruka hua hai</h2><p class="muted">Game pause hai. Wapas aate hi timer wahi se chalega jahan ruka tha.</p></div>
+</div>
+<div class="toast hidden" id="toast"></div>
+<script>
+"use strict";
+/* ================= Question Bank — dated packs, purane packs kabhi delete nahi hote =================
+   Naya pack jodne ke liye QUESTION_PACKS me ek aur {added, label, questions:[...]} jodo.
+   d: 1=Easy, 2=Medium, 3=Hard | a: sahi option ka index (0-3) | e: ek-line Hinglish samajh */
+var QUESTION_PACKS = [
+  {
+    added: "2026-12-25",
+    label: "Initial Pack — 25 Dec 2026",
+    questions: [
+      { d:1, c:"Physics", q:"Bal (Force) ki SI unit kya hai?", o:["Joule", "Newton", "Watt", "Pascal"], a:1, e:"Force ki SI unit Newton (N) hai — Newton ke naam par." },
+      { d:1, c:"Chemistry", q:"Paani ka chemical formula kya hai?", o:["CO2", "H2O2", "H2O", "HO"], a:2, e:"Paani = H2O — 2 Hydrogen + 1 Oxygen." },
+      { d:1, c:"Biology", q:"Paudhe apna khana kis process se banate hain?", o:["Respiration", "Photosynthesis", "Digestion", "Fermentation"], a:1, e:"Suraj ki roshni se khana banana Photosynthesis hai." },
+      { d:1, c:"Biology", q:"Manav shareer ka sabse bada ang (organ) kaun sa hai?", o:["Liver", "Dil (Heart)", "Twacha (Skin)", "Fefde (Lungs)"], a:2, e:"Skin shareer ka sabse bada organ hai." },
+      { d:1, c:"Space", q:"Prithvi ke sabse nazdeek taara kaun sa hai?", o:["Dhruv Taara", "Suraj", "Sirius", "Chand"], a:1, e:"Suraj hi Prithvi ke sabse paas ka taara hai; Chand upgrah hai." },
+      { d:1, c:"Physics", q:"Samanya dabav par paani kitne temperature par ubalta hai?", o:["90°C", "80°C", "120°C", "100°C"], a:3, e:"Sea level par paani 100°C par ubalta hai." },
+      { d:1, c:"Chemistry", q:"Sone (Gold) ka chemical symbol kya hai?", o:["Gd", "Au", "Ag", "Go"], a:1, e:"Gold ka symbol Au hai — Latin naam Aurum se." },
+      { d:1, c:"Biology", q:"Dhoop se shareer me kaun sa vitamin banta hai?", o:["Vitamin A", "Vitamin C", "Vitamin D", "Vitamin B12"], a:2, e:"Subah ki dhoop se Vitamin D banta hai, haddiyon ke liye zaroori." },
+      { d:1, c:"Physics", q:"Roshni (light) ki speed lagbhag kitni hai?", o:["3 lakh km/s", "3 hazaar km/s", "300 km/s", "30 lakh km/s"], a:0, e:"Light ki speed lagbhag 3,00,000 km per second hai." },
+      { d:1, c:"Chemistry", q:"Neutral solution ka pH kitna hota hai?", o:["0", "1", "7", "14"], a:2, e:"pH 7 neutral hai — 7 se kam acid, 7 se zyada base." },
+      { d:1, c:"Biology", q:"Khoon me oxygen le jaane ka kaam kaun karta hai?", o:["WBC", "Platelets", "Plasma", "RBC (Hemoglobin)"], a:3, e:"RBC me maujood Hemoglobin oxygen ko bandhkar le jata hai." },
+      { d:1, c:"Physics", q:"Bijli ki dhaara (electric current) ki SI unit kya hai?", o:["Volt", "Ampere", "Ohm", "Watt"], a:1, e:"Current ki unit Ampere (A) hai; Volt voltage ki hai." },
+      { d:1, c:"Space", q:"'Laal Grah' (Red Planet) kisey kehte hain?", o:["Shukra (Venus)", "Mangal (Mars)", "Budh (Mercury)", "Shani (Saturn)"], a:1, e:"Mars laal dikhta hai iron oxide ki wajah se — Red Planet." },
+      { d:1, c:"Everyday Science", q:"Fridge me khana thanda rehne se kharab kyun nahi hota jaldi?", o:["Bacteria mar jate hain", "Bacteria ki growth slow ho jati hai", "Khana pak jata hai", "Oxygen khatam ho jati hai"], a:1, e:"Thand me bacteria dheere badhte hain, isliye khana der tak safe rehta hai." },
+      { d:2, c:"Physics", q:"Power ki SI unit kya hai?", o:["Joule", "Newton", "Watt", "Ampere"], a:2, e:"Power = kaam/time, iski unit Watt hai." },
+      { d:2, c:"Chemistry", q:"Nimbu me kaun sa acid paya jata hai?", o:["Acetic acid", "Citric acid", "Lactic acid", "Sulphuric acid"], a:1, e:"Nimbu, santra jaise khatte falon me Citric acid hota hai." },
+      { d:2, c:"Biology", q:"Cell ka 'powerhouse' kisey kehte hain?", o:["Nucleus", "Ribosome", "Mitochondria", "Golgi body"], a:2, e:"Mitochondria energy (ATP) banata hai — cell ka powerhouse." },
+      { d:2, c:"Physics", q:"Nikat-drishti dosh (Myopia) theek karne ke liye kaun sa lens lagta hai?", o:["Convex lens", "Concave lens", "Bifocal lens", "Cylindrical lens"], a:1, e:"Myopia me Concave (avatal) lens image ko retina par lata hai." },
+      { d:2, c:"Chemistry", q:"Carbon ka atomic number kitna hai?", o:["4", "6", "8", "12"], a:1, e:"Carbon ke nucleus me 6 proton hote hain — atomic number 6." },
+      { d:2, c:"Chemistry", q:"Baking soda ka chemical naam kya hai?", o:["Sodium carbonate", "Sodium chloride", "Sodium bicarbonate", "Calcium carbonate"], a:2, e:"Baking soda = Sodium bicarbonate (NaHCO3)." },
+      { d:2, c:"Biology", q:"Blood pressure napne ke yantra ko kya kehte hain?", o:["Thermometer", "Sphygmomanometer", "Stethoscope", "Barometer"], a:1, e:"BP napne wala yantra Sphygmomanometer hai." },
+      { d:2, c:"Physics", q:"Frequency ki SI unit kya hai?", o:["Hertz", "Decibel", "Joule", "Tesla"], a:0, e:"Frequency Hertz (Hz) me napi jati hai — prati second chakkar." },
+      { d:2, c:"Biology", q:"Photosynthesis me paudhe kaun si gas chhodte hain?", o:["Carbon dioxide", "Nitrogen", "Oxygen", "Hydrogen"], a:2, e:"Paudhe CO2 lete hain aur Oxygen chhodte hain." },
+      { d:2, c:"Biology", q:"Insulin hormone shareer ke kis ang se banta hai?", o:["Liver", "Pancreas (Agnashay)", "Kidney", "Thyroid"], a:1, e:"Pancreas ki beta cells Insulin banati hain — sugar control ke liye." },
+      { d:2, c:"Chemistry", q:"Prakriti me sabse kathor (hardest) padarth kaun sa hai?", o:["Loha", "Steel", "Heera (Diamond)", "Quartz"], a:2, e:"Diamond sabse kathor natural padarth hai — carbon ka roop." },
+      { d:2, c:"Everyday Science", q:"Ghar ki wiring me fuse kyun lagaya jata hai?", o:["Bijli badhane ke liye", "Zyada current par pighalkar circuit todne ke liye", "Voltage kam karne ke liye", "Roshni badhane ke liye"], a:1, e:"Fuse kam melting point wala taar hai — zyada current par pighal kar upkaran bachata hai." },
+      { d:2, c:"Physics", q:"Awaaz (sound) kis me travel NAHI kar sakti?", o:["Paani", "Loha", "Hawa", "Vacuum (nirvaat)"], a:3, e:"Sound ko medium chahiye — vacuum me awaaz nahi ja sakti." },
+      { d:3, c:"Space", q:"Prithvi ki escape velocity lagbhag kitni hai?", o:["7.9 km/s", "11.2 km/s", "9.8 km/s", "3 km/s"], a:1, e:"Prithvi se bahar nikalne ke liye 11.2 km/s ki speed chahiye." },
+      { d:3, c:"Chemistry", q:"Tungsten ka chemical symbol kya hai?", o:["T", "Tu", "W", "Tn"], a:2, e:"Tungsten ka symbol W hai — purane naam Wolfram se." },
+      { d:3, c:"Biology", q:"Vanshanugata (heredity) ki ikai (unit) kya hai?", o:["Cell", "Gene", "Chromosome", "DNA strand"], a:1, e:"Gene vanshanugata lakshanon ki ikai hai." },
+      { d:3, c:"Physics", q:"Ohm ke niyam ka sahi formula kaun sa hai?", o:["V = I/R", "V = IR", "I = VR", "R = VI"], a:1, e:"Ohm's Law: Voltage = Current × Resistance (V = IR)." },
+      { d:3, c:"Chemistry", q:"Washing soda ka chemical formula kya hai?", o:["NaHCO3", "Na2CO3·10H2O", "NaCl", "CaCO3"], a:1, e:"Washing soda = Na2CO3·10H2O (sodium carbonate decahydrate)." },
+      { d:3, c:"Space", q:"'Light year' kiski ikai hai?", o:["Samay (time)", "Speed", "Doori (distance)", "Roshni ki chamak"], a:2, e:"Light year doori hai — roshni ek saal me jitni door jati hai." },
+      { d:3, c:"Biology", q:"Chlorophyll me kaun si dhatu (metal) payi jati hai?", o:["Loha (Iron)", "Magnesium", "Calcium", "Zinc"], a:1, e:"Chlorophyll ke kendra me Magnesium hota hai." },
+      { d:3, c:"Physics", q:"Rocket kis Newton niyam par kaam karta hai?", o:["Pehla niyam", "Doosra niyam", "Teesra niyam (action-reaction)", "Gurutvakarshan niyam"], a:2, e:"Rocket gas peeche phenkta hai, reaction se aage badhta hai — teesra niyam." },
+      { d:3, c:"Chemistry", q:"Gubbaron me bhari jaane wali halki noble gas kaun si hai?", o:["Neon", "Argon", "Helium", "Xenon"], a:2, e:"Helium hawa se halki aur surakshit hai — gubbaron me wahi bharti hai." },
+      { d:3, c:"Biology", q:"Khoon ka thakka (blood clotting) jamne me kaun sa vitamin madad karta hai?", o:["Vitamin A", "Vitamin K", "Vitamin C", "Vitamin E"], a:1, e:"Vitamin K khoon jamne ke liye zaroori hai." },
+      { d:3, c:"Space", q:"Bharat ka pehla upgrah (satellite) kaun sa tha?", o:["Bhaskara", "Aryabhata", "INSAT-1A", "Chandrayaan-1"], a:1, e:"Aryabhata (1975) Bharat ka pehla satellite tha." },
+      { d:3, c:"Physics", q:"Ultrasonic sound ki frequency kitni se zyada hoti hai?", o:["20 Hz", "2,000 Hz", "20,000 Hz", "200 Hz"], a:2, e:"20,000 Hz se upar ki awaaz ultrasonic hai — insaan sun nahi sakta." },
+      { d:3, c:"Chemistry", q:"Acid rain (amliya varsha) ke liye mukhya zimmedar gasen kaun si hain?", o:["CO2 aur O2", "SO2 aur NOx", "CH4 aur H2", "N2 aur Ar"], a:1, e:"Sulphur dioxide aur nitrogen oxides se acid rain banti hai." }
+    ]
+  }
+];
+var ALL_QUESTIONS = [];
+var LAST_UPDATE = "";
+QUESTION_PACKS.forEach(function (p) {
+  p.questions.forEach(function (q) { q._added = p.added; ALL_QUESTIONS.push(q); });
+  if (p.added > LAST_UPDATE) LAST_UPDATE = p.added;
+});
+function fmtDate(iso) {
+  var m = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var p = iso.split("-"); return (+p[2]) + " " + m[(+p[1]) - 1] + " " + p[0];
+}
+</script>
+<script>
+"use strict";
+/* ================= Config ================= */
+var LEVELS = [
+  { n:1, name:"Easy",   time:20, base:100, unlockNote:"Sabke liye khula hai" },
+  { n:2, name:"Medium", time:15, base:150, unlockNote:"Level 1 me 5+ sahi jawab par unlock hoga" },
+  { n:3, name:"Hard",   time:10, base:200, unlockNote:"Level 2 me 5+ sahi jawab par unlock hoga" }
+];
+var RANKS = [
+  { name:"Beginner", xp:0 }, { name:"Student", xp:200 }, { name:"Achiever", xp:500 },
+  { name:"Topper", xp:1000 }, { name:"Sarkari Star", xp:2000 }
+];
+var BADGES = [
+  { id:"first",   ic:"🌱", name:"Pehla Kadam",    hint:"1 round poora karo" },
+  { id:"perfect", ic:"💯", name:"Perfect 10",     hint:"Ek round me 10/10" },
+  { id:"speed",   ic:"⚡", name:"Speed Star",     hint:"5 tez sahi jawab" },
+  { id:"combo",   ic:"🔥", name:"Combo King",     hint:"Lagatar 5 sahi" },
+  { id:"daily",   ic:"📅", name:"Daily Hero",     hint:"Daily Challenge poora karo" },
+  { id:"lvl2",    ic:"🔓", name:"Level 2 Unlock", hint:"Level 2 kholo" },
+  { id:"hard",    ic:"🏔️", name:"Hard Champion",  hint:"Level 3 me 5+ sahi" },
+  { id:"xp500",   ic:"⭐", name:"500 XP Star",    hint:"500 XP kamao" }
+];
+var DAILY_TIME = 15, DAILY_BASE = 150, ROUND_Q = 10, DAILY_GOAL = 3;
+
+/* ================= State (Playables saveData; preview me in-memory) ================= */
+function defaultState() {
+  return { xp:0, best:0, unlocked:1, rounds:0, totalCorrect:0, fastCorrect:0, bestStreak:0,
+    badges:{}, dailyBest:{}, lastDaily:"", dailyStreak:0, goalDate:"", goalRounds:0 };
+}
+var S = defaultState();
+function todayStr(d) {
+  d = d || new Date();
+  return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+}
+function yesterdayStr() { var d = new Date(); d.setDate(d.getDate()-1); return todayStr(d); }
+
+/* ================= YouTube Playables SDK (fully guarded) ================= */
+var yt = (typeof window !== "undefined" && window.ytgame) ? window.ytgame : null;
+var audioEnabled = true;
+function sdk(fn) { try { if (yt) return fn(yt); } catch (e) {} return undefined; }
+function saveGame() { sdk(function (y) { if (y.game && y.game.saveData) y.game.saveData(JSON.stringify(S)); }); }
+sdk(function (y) { if (y.game && y.game.firstFrameReady) y.game.firstFrameReady(); });
+sdk(function (y) {
+  if (y.system) {
+    if (typeof y.system.isAudioEnabled === "boolean") audioEnabled = y.system.isAudioEnabled;
+    if (y.system.onAudioEnabledChange) y.system.onAudioEnabledChange(function (v) { audioEnabled = !!v; });
+    if (y.system.onPause) y.system.onPause(onPause);
+    if (y.system.onResume) y.system.onResume(onResume);
+  }
+});
+function loadGame(done) {
+  var finished = false;
+  function finish() { if (!finished) { finished = true; done(); } }
+  try {
+    if (yt && yt.game && yt.game.loadData) {
+      var p = yt.game.loadData();
+      if (p && p.then) {
+        p.then(function (data) {
+          try { if (data) { var parsed = JSON.parse(data); if (parsed && typeof parsed === "object")
+            Object.keys(defaultState()).forEach(function (k) { if (k in parsed) S[k] = parsed[k]; }); } } catch (e) {}
+          finish();
+        }).catch(finish);
+        setTimeout(finish, 2500);
+        return;
+      }
+    }
+  } catch (e) {}
+  finish();
+}
+
+/* ================= Sound (WebAudio, user tap par resume) ================= */
+var actx = null;
+function beep(freq, dur, type) {
+  if (!audioEnabled) return;
+  try {
+    if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === "suspended") actx.resume();
+    var o = actx.createOscillator(), g = actx.createGain();
+    o.type = type || "sine"; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.12, actx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + dur);
+    o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime + dur);
+  } catch (e) {}
+}
+function sndGood() { beep(660, .12); setTimeout(function(){ beep(880, .18); }, 90); }
+function sndBad() { beep(220, .25, "triangle"); }
+function sndWin() { [523,659,784,1046].forEach(function(f,i){ setTimeout(function(){ beep(f,.22); }, i*130); }); }
+
+/* ================= Helpers ================= */
+function $(id) { return document.getElementById(id); }
+function shuffle(a) { a = a.slice(); for (var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
+function seededRng(seedStr) {
+  var h = 2166136261;
+  for (var i=0;i<seedStr.length;i++){ h ^= seedStr.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return function () { h = Math.imul(h ^ (h>>>15), 2246822507); h = Math.imul(h ^ (h>>>13), 3266489909);
+    return ((h ^= h>>>16) >>> 0) / 4294967296; };
+}
+function rankOf(xp) {
+  var cur = RANKS[0], next = null;
+  for (var i=0;i<RANKS.length;i++){ if (xp >= RANKS[i].xp) cur = RANKS[i]; }
+  for (var j=0;j<RANKS.length;j++){ if (RANKS[j].xp > xp) { next = RANKS[j]; break; } }
+  return { cur:cur, next:next };
+}
+var toastTimer = null;
+function toast(msg) {
+  var t = $("toast"); t.textContent = msg; t.classList.remove("hidden");
+  clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.add("hidden"); }, 3200);
+}
+function goalToday() { return S.goalDate === todayStr() ? S.goalRounds : 0; }
+function renderGoal(dotsId, textId) {
+  var g = Math.min(goalToday(), DAILY_GOAL), dots = $(dotsId).children;
+  for (var i=0;i<dots.length;i++) dots[i].classList.toggle("on", i < g);
+  $(textId).textContent = g + "/" + DAILY_GOAL + (g >= DAILY_GOAL ? " — goal poora! 🎉" : " ho gaya");
+}
+function renderRank(nameId, barId, nextId) {
+  var r = rankOf(S.xp);
+  $(nameId).textContent = "⭐ " + r.cur.name + " · " + S.xp + " XP";
+  if (r.next) {
+    var prevXp = r.cur.xp, pct = Math.round((S.xp - prevXp) / (r.next.xp - prevXp) * 100);
+    $(barId).style.width = pct + "%";
+    $(nextId).textContent = r.next.name + " banne ke liye " + (r.next.xp - S.xp) + " XP aur";
+  } else { $(barId).style.width = "100%"; $(nextId).textContent = "Sabse unchi rank! 🏆"; }
+}
+
+/* ================= Screens & action bar ================= */
+var selectedLevel = 1;
+function show(screen) {
+  ["home","quiz","result"].forEach(function (s) {
+    $("screen-" + s).classList.toggle("hidden", s !== screen);
+  });
+  window.scrollTo(0, 0);
+}
+function setBar(buttons) {
+  var inner = $("action-inner"); inner.innerHTML = "";
+  buttons.forEach(function (b) {
+    var btn = document.createElement("button");
+    btn.className = "btn " + b.cls; btn.innerHTML = b.label; btn.disabled = !!b.disabled;
+    if (b.id) btn.id = b.id;
+    btn.addEventListener("click", b.fn);
+    inner.appendChild(btn);
+  });
+}
+function homeBar() {
+  var first = S.rounds === 0;
+  setBar([
+    { label: first ? "▶ Starter Round Shuru Karo" : "▶ Level " + selectedLevel + " Khelo",
+      cls:"btn-play", fn:function(){ startRound({ mode:"level", level:selectedLevel }); } },
+    { label:"📅 Aaj ka Daily", cls:"btn-daily", fn:function(){ startDaily(todayStr()); } }
+  ]);
+}
+
+/* ================= Daily date selection ================= */
+var chosenDailyDate = "";
+function startDaily(iso) {
+  iso = iso || todayStr();
+  if (iso > todayStr()) { renderDailyPicker("🔒 Future date locked hai — aaj ya purani date chuno."); return; }
+  startRound({ mode:"daily", date:iso });
+}
+function renderDailyPicker(msg) {
+  var today = todayStr();
+  if (!chosenDailyDate || chosenDailyDate > today) chosenDailyDate = today;
+  var input = $("daily-date");
+  input.max = today; input.value = chosenDailyDate;
+  var best = S.dailyBest[chosenDailyDate];
+  $("daily-date-status").textContent = msg ||
+    ("Chuni date: " + fmtDate(chosenDailyDate) +
+     (chosenDailyDate === today ? " (aaj)" : " (purani date)") +
+     (best != null ? " · Is date ka tumhara best score: " + best : " · Is date ka Daily abhi nahi khela") +
+     (chosenDailyDate === today ? " · Streak aaj ke Daily se banta hai 🔥" : " · Streak sirf aaj ke Daily se banta hai"));
+  $("btn-daily-today").onclick = function () { startDaily(todayStr()); };
+  $("btn-daily-date").onclick = function () { startDaily(input.value || todayStr()); };
+  input.onchange = function () {
+    if (input.value && input.value > todayStr()) { chosenDailyDate = todayStr(); renderDailyPicker("🔒 Future date locked hai — aaj ya purani date chuno."); return; }
+    chosenDailyDate = input.value || todayStr(); renderDailyPicker();
+  };
+  var prev = $("daily-prev"); prev.innerHTML = "";
+  for (var i = 1; i <= 7; i++) {
+    (function (daysAgo) {
+      var d = new Date(); d.setDate(d.getDate() - daysAgo);
+      var iso = todayStr(d), b = S.dailyBest[iso];
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "prev-day" + (iso === chosenDailyDate ? " sel" : "");
+      btn.textContent = fmtDate(iso) + (b != null ? " · Best " + b : "");
+      btn.onclick = function () { chosenDailyDate = iso; renderDailyPicker(); };
+      prev.appendChild(btn);
+    })(i);
+  }
+}
+
+/* ================= Home render ================= */
+function renderHome() {
+  $("bank-info").textContent = "Sawal Bank: " + ALL_QUESTIONS.length + " sawal · Last update: " + fmtDate(LAST_UPDATE) +
+    " (" + QUESTION_PACKS[QUESTION_PACKS.length-1].label + ")";
+  $("st-best").textContent = S.best;
+  $("st-xp").textContent = S.xp + " XP";
+  $("st-rank").textContent = rankOf(S.xp).cur.name;
+  $("st-streak").textContent = S.dailyStreak + " din";
+  renderRank("rank-name", "rank-bar", "rank-next");
+  renderGoal("goal-dots", "goal-text");
+
+  var wc = $("welcome-card");
+  if (S.rounds === 0) {
+    wc.innerHTML = "<h2>Pehli baar aaye ho? Yahan se shuru karo 👋</h2><ul class='how'>" +
+      "<li>Har round me <b>10 Science sawal</b>, har sawal ke <b>4 options</b>.</li>" +
+      "<li>Level 1 me har sawal ke liye <b>20 second</b> — aaram se shuru karo.</li>" +
+      "<li>Sahi jawab par points + <b>time bonus</b> + <b>streak bonus</b> milega.</li>" +
+      "<li>Har jawab ke baad <b>ek-line ki samajh</b> dikhegi — wahi asli seekh hai.</li>" +
+      "<li>Level 1 me <b>5+ sahi</b> = Level 2 unlock, Level 2 me 5+ sahi = Level 3 unlock.</li>" +
+      "<li><b>Daily Challenge</b> me aaj ya koi purani date chuno — streak sirf aaj ke Daily se banta hai!</li></ul>";
+  } else {
+    wc.innerHTML = "<h2>Wapas swagat hai, " + rankOf(S.xp).cur.name + "! 🙌</h2>" +
+      "<p style='margin:0'>Best score <b>" + S.best + "</b> · <b>" + S.xp + " XP</b> · Daily streak <b>" +
+      S.dailyStreak + " din</b> · Level <b>" + S.unlocked + "</b> tak unlock hai. " +
+      (goalToday() >= DAILY_GOAL ? "Aaj ka goal poora ho gaya — ek aur round ho jaye?" :
+        "Aaj ke goal ke liye " + (DAILY_GOAL - goalToday()) + " round aur khelo!") + "</p>";
+  }
+
+  var lv = $("levels"); lv.innerHTML = "";
+  LEVELS.forEach(function (L) {
+    var locked = L.n > S.unlocked;
+    var b = document.createElement("button");
+    b.className = "level" + (selectedLevel === L.n && !locked ? " sel" : "");
+    b.disabled = locked;
+    b.innerHTML = "<span class='num'>" + L.n + "</span><span><span class='t'>Level " + L.n + " · " + L.name + "</span>" +
+      "<div class='d'>⏱️ " + L.time + " sec/sawal · " + L.base + " points/sahi jawab" +
+      (locked ? "<br/>🔒 " + L.unlockNote : "") + "</div></span>" +
+      (locked ? "<span class='lock'>🔒</span>" : (selectedLevel === L.n ? "<span class='lock'>▶</span>" : ""));
+    b.addEventListener("click", function () { selectedLevel = L.n; beep(520, .07); renderHome(); });
+    lv.appendChild(b);
+  });
+
+  var today = todayStr(), db = S.dailyBest[today];
+  $("daily-status").textContent = db != null
+    ? "Aaj ka Daily ho gaya hai — best score " + db + ". Dobara khelkar score sudhaaro, streak surakshit hai! 🔥 " + S.dailyStreak + " din"
+    : "Aaj ka Daily abhi baki hai — khelkar streak " + (S.lastDaily === yesterdayStr() ? (S.dailyStreak + 1) + " din ki karo!" : "shuru karo!");
+  renderDailyPicker();
+
+  var bg = $("badges"); bg.innerHTML = ""; var got = 0;
+  BADGES.forEach(function (bd) {
+    var on = !!S.badges[bd.id]; if (on) got++;
+    var d = document.createElement("div");
+    d.className = "badge" + (on ? " on" : "");
+    d.title = bd.hint;
+    d.innerHTML = "<div class='ic'>" + bd.ic + "</div><div class='n'>" + bd.name + "</div>";
+    bg.appendChild(d);
+  });
+  $("badge-count").textContent = "(" + got + "/" + BADGES.length + ")";
+  homeBar();
+}
+</script>
+<script>
+"use strict";
+/* ================= Quiz engine ================= */
+var G = null; /* current game */
+function pickQuestions(cfg) {
+  if (cfg.mode === "daily") {
+    var date = cfg.date || todayStr();
+    var rng = seededRng("science-quiz-" + date);
+    var pool = ALL_QUESTIONS.filter(function (q) { return q._added <= date; });
+    if (pool.length < ROUND_Q) { /* date pehle pack se bhi purani hai — sabse pehla pack use karo */
+      var firstAdded = QUESTION_PACKS[0].added;
+      pool = ALL_QUESTIONS.filter(function (q) { return q._added === firstAdded; });
+    }
+    pool = pool.slice();
+    for (var i = pool.length - 1; i > 0; i--) {
+      var j = Math.floor(rng() * (i + 1)); var t = pool[i]; pool[i] = pool[j]; pool[j] = t;
+    }
+    return pool.slice(0, ROUND_Q);
+  }
+  var pool2 = ALL_QUESTIONS.filter(function (q) { return q.d === cfg.level; });
+  return shuffle(pool2).slice(0, ROUND_Q);
+}
+function startRound(cfg) {
+  beep(587, .08);
+  var isDaily = cfg.mode === "daily";
+  var L = isDaily ? null : LEVELS[cfg.level - 1];
+  G = {
+    mode: cfg.mode, level: isDaily ? 0 : cfg.level, date: isDaily ? (cfg.date || todayStr()) : "",
+    timePer: isDaily ? DAILY_TIME : L.time,
+    base: isDaily ? DAILY_BASE : L.base,
+    questions: pickQuestions(cfg), idx: 0, score: 0, correct: 0,
+    streak: 0, bestStreakRound: 0, fastRound: 0,
+    answered: false, hintUsed: false, deadline: 0, remaining: 0,
+    timerId: null, paused: false, optOrder: [], removed: {}
+  };
+  show("quiz");
+  nextQuestion();
+}
+function quizBar() {
+  setBar([
+    { label:"💡 Hint", cls:"btn-ghost", id:"btn-hint", disabled: G.answered || G.hintUsed, fn: useHint },
+    { label: G.idx >= G.questions.length - 1 ? "Result Dekho ▶" : "Agla Sawal ▶",
+      cls:"btn-play", id:"btn-next", disabled: !G.answered, fn: advance }
+  ]);
+}
+function nextQuestion() {
+  var q = G.questions[G.idx];
+  G.answered = false; G.hintUsed = false; G.removed = {};
+  G.optOrder = shuffle([0,1,2,3]);
+  $("q-progress").textContent = "Sawal " + (G.idx + 1) + "/" + G.questions.length;
+  $("q-score").textContent = "Score: " + G.score;
+  $("q-streak").textContent = "🔥 " + G.streak;
+  $("q-bar").style.width = (G.idx / G.questions.length * 100) + "%";
+  $("q-cat").textContent = "🏷️ " + q.c;
+  $("q-mode").textContent = G.mode === "daily" ? "📅 Daily · " + fmtDate(G.date) + (G.date === todayStr() ? " (Aaj)" : "") :
+    "Level " + G.level + " · " + LEVELS[G.level-1].name;
+  $("q-text").textContent = q.q;
+  $("q-feedback").className = "feedback hidden";
+  $("q-combo").classList.add("hidden");
+  var box = $("q-opts"); box.innerHTML = "";
+  var keys = ["A","B","C","D"];
+  G.optOrder.forEach(function (origIdx, pos) {
+    var b = document.createElement("button");
+    b.className = "opt"; b.dataset.orig = origIdx;
+    b.innerHTML = "<span class='key'>" + keys[pos] + "</span><span></span>";
+    b.children[1].textContent = q.o[origIdx];
+    b.addEventListener("click", function () { answer(origIdx, b); });
+    box.appendChild(b);
+  });
+  quizBar();
+  startTimer(G.timePer * 1000);
+  window.scrollTo(0, 0);
+}
+function startTimer(ms) {
+  stopTimer();
+  G.remaining = ms;
+  G.deadline = Date.now() + ms;
+  paintTimer();
+  G.timerId = setInterval(tick, 100);
+}
+function stopTimer() { if (G && G.timerId) { clearInterval(G.timerId); G.timerId = null; } }
+function tick() {
+  if (!G || G.paused || G.answered) return;
+  /* Deadline-based, lekin har tick par kam se kam 100ms ghatta hai taaki
+     timer har haal me visibly countdown kare */
+  G.remaining = Math.min(G.remaining - 100, G.deadline - Date.now());
+  if (G.remaining <= 0) { G.remaining = 0; paintTimer(); stopTimer(); answer(-1, null); return; }
+  paintTimer();
+}
+function paintTimer() {
+  var secs = Math.ceil(G.remaining / 1000);
+  var num = $("timer-num");
+  num.textContent = secs;
+  num.classList.toggle("low", secs <= 5 && !G.answered);
+  var fill = $("timer-fill");
+  fill.style.width = Math.max(0, G.remaining / (G.timePer * 1000) * 100) + "%";
+  fill.classList.toggle("low", secs <= 5);
+}
+function answer(origIdx, btn) {
+  if (!G || G.answered) return;
+  G.answered = true;
+  stopTimer();
+  var q = G.questions[G.idx];
+  var correct = origIdx === q.a;
+  var timeLeft = Math.max(0, G.remaining);
+  var gained = 0, timeBonus = 0, streakBonus = 0;
+  if (correct) {
+    timeBonus = Math.round(timeLeft / (G.timePer * 1000) * 50);
+    streakBonus = Math.min(G.streak, 5) * 10;
+    gained = G.base + timeBonus + streakBonus;
+    G.score += gained; G.correct++;
+    G.streak++; G.bestStreakRound = Math.max(G.bestStreakRound, G.streak);
+    if (G.timePer * 1000 - timeLeft <= 3000) G.fastRound++;
+    sndGood();
+  } else {
+    G.streak = 0; sndBad();
+  }
+  var opts = $("q-opts").children;
+  for (var i = 0; i < opts.length; i++) {
+    var oi = +opts[i].dataset.orig;
+    opts[i].disabled = true;
+    if (oi === q.a) opts[i].classList.add("correct");
+    else if (oi === origIdx) opts[i].classList.add("wrong");
+  }
+  $("q-score").textContent = "Score: " + G.score;
+  $("q-streak").textContent = "🔥 " + G.streak;
+  $("q-bar").style.width = ((G.idx + 1) / G.questions.length * 100) + "%";
+
+  var combo = $("q-combo");
+  if (correct && G.streak >= 3) {
+    combo.textContent = "🔥 COMBO x" + G.streak + "! Lagatar " + G.streak + " sahi — aise hi chalo!";
+    combo.classList.remove("hidden");
+  } else combo.classList.add("hidden");
+
+  var fb = $("q-feedback");
+  fb.className = "feedback " + (correct ? "good" : "bad");
+  var head, detail;
+  if (correct) {
+    head = "✅ Sahi jawab! +" + gained + " points";
+    detail = G.base + " base + " + timeBonus + " time bonus" +
+      (streakBonus ? " + " + streakBonus + " streak bonus" : "") + ". ";
+  } else if (origIdx === -1) {
+    head = "⏰ Samay khatam! Sahi jawab: " + q.o[q.a];
+    detail = "";
+  } else {
+    head = "❌ Galat! Sahi jawab: " + q.o[q.a];
+    detail = "";
+  }
+  fb.innerHTML = "<div class='head'></div><div class='body'></div>";
+  fb.children[0].textContent = head;
+  fb.children[1].textContent = detail + "💡 " + q.e;
+  quizBar();
+  setTimeout(function () { fb.scrollIntoView({ behavior:"smooth", block:"nearest" }); }, 60);
+}
+function advance() {
+  if (!G || !G.answered) return;
+  beep(520, .06);
+  G.idx++;
+  if (G.idx >= G.questions.length) finishRound();
+  else nextQuestion();
+}
+function useHint() {
+  if (!G || G.answered || G.hintUsed) return;
+  G.hintUsed = true; quizBar();
+  var done = function (ok) {
+    if (!G || G.answered) return;
+    if (ok) {
+      var q = G.questions[G.idx];
+      var wrong = G.optOrder.filter(function (oi) { return oi !== q.a; });
+      shuffle(wrong).slice(0, 2).forEach(function (oi) { G.removed[oi] = true; });
+      var opts = $("q-opts").children;
+      for (var i = 0; i < opts.length; i++) {
+        if (G.removed[+opts[i].dataset.orig]) { opts[i].classList.add("removed"); opts[i].disabled = true; }
+      }
+      toast("💡 Hint mil gaya — 2 galat options hat gaye!");
+      beep(784, .12);
+    } else {
+      toast("Hint abhi uplabdh nahi hai — bina hint ke try karo, tum kar sakte ho! 💪");
+    }
+    quizBar();
+  };
+  try {
+    if (yt && yt.ads && yt.ads.requestRewardedAd) {
+      var p = yt.ads.requestRewardedAd();
+      if (p && p.then) { p.then(function (r) { done(r === true); }).catch(function () { done(false); }); return; }
+    }
+  } catch (e) {}
+  done(false);
+}
+
+/* ================= Pause / Resume ================= */
+function onPause() {
+  if (G && !G.answered && !$("screen-quiz").classList.contains("hidden")) {
+    G.paused = true;
+    G.remaining = Math.max(0, G.deadline - Date.now());
+    stopTimer();
+  }
+  $("pause-overlay").classList.remove("hidden");
+}
+function onResume() {
+  $("pause-overlay").classList.add("hidden");
+  if (G && G.paused && !G.answered) {
+    G.paused = false;
+    startTimer(G.remaining);
+  }
+}
+
+/* ================= Result ================= */
+function awardBadges() {
+  var fresh = [];
+  function give(id) { if (!S.badges[id]) { S.badges[id] = true; fresh.push(id); } }
+  if (S.rounds >= 1) give("first");
+  if (G.correct === G.questions.length) give("perfect");
+  if (S.fastCorrect >= 5) give("speed");
+  if (S.bestStreak >= 5) give("combo");
+  if (G.mode === "daily") give("daily");
+  if (S.unlocked >= 2) give("lvl2");
+  if (G.level === 3 && G.correct >= 5) give("hard");
+  if (S.xp >= 500) give("xp500");
+  return fresh;
+}
+function confetti() {
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var colors = ["#f08a1d","#f5b921","#1d9e6c","#ffffff","#5b8cff"];
+  for (var i = 0; i < 42; i++) {
+    var d = document.createElement("div");
+    d.className = "confetti";
+    var sz = 6 + Math.random() * 7;
+    d.style.width = sz + "px"; d.style.height = (sz * 0.5) + "px";
+    d.style.left = Math.random() * 100 + "vw";
+    d.style.background = colors[i % colors.length];
+    d.style.animation = "fall " + (2 + Math.random() * 1.6) + "s ease-in forwards";
+    d.style.animationDelay = (Math.random() * 0.5) + "s";
+    document.body.appendChild(d);
+    (function (el) { setTimeout(function () { el.remove(); }, 4600); })(d);
+  }
+}
+function finishRound() {
+  stopTimer();
+  /* Interstitial sirf round ke ant me */
+  sdk(function (y) { if (y.ads && y.ads.requestInterstitialAd) {
+    var p = y.ads.requestInterstitialAd(); if (p && p.catch) p.catch(function(){}); } });
+
+  var xpGain = G.correct * 10 + Math.round(G.score / 50) + (G.mode === "daily" ? 20 : 0);
+  var oldRank = rankOf(S.xp).cur.name;
+  var newlyUnlocked = 0, nearMiss = "";
+
+  S.rounds++; S.totalCorrect += G.correct; S.fastCorrect += G.fastRound;
+  S.bestStreak = Math.max(S.bestStreak, G.bestStreakRound);
+  S.best = Math.max(S.best, G.score);
+  S.xp += xpGain;
+  if (S.goalDate !== todayStr()) { S.goalDate = todayStr(); S.goalRounds = 0; }
+  S.goalRounds++;
+
+  if (G.mode === "level" && G.level === S.unlocked && S.unlocked < 3) {
+    if (G.correct >= 5) { S.unlocked++; newlyUnlocked = S.unlocked; selectedLevel = S.unlocked; }
+    else if (G.correct === 4) nearMiss = "😮 Bas 1 aur sahi hota to Level " + (G.level + 1) +
+      " unlock ho jata! Ek baar phir try karo — tum bahut paas ho!";
+  }
+  if (G.mode === "daily") {
+    S.dailyBest[G.date] = Math.max(S.dailyBest[G.date] || 0, G.score);
+    if (G.date === todayStr() && S.lastDaily !== G.date) {
+      S.dailyStreak = (S.lastDaily === yesterdayStr()) ? S.dailyStreak + 1 : 1;
+      S.lastDaily = G.date;
+    }
+  }
+  var freshBadges = awardBadges();
+  saveGame();
+
+  show("result");
+  $("r-correct").textContent = G.correct + "/" + G.questions.length;
+  var msg;
+  if (G.correct === 10) msg = "🏆 Perfect! Tum to Science ke Sarkari Star ho!";
+  else if (G.correct >= 8) msg = "🌟 Bahut badhiya! Exam me ye Science pakka kaam aayegi.";
+  else if (G.correct >= 5) msg = "👍 Achha khela! Thodi aur practice aur Level up pakka.";
+  else if (G.correct >= 3) msg = "💪 Shuruaat achhi hai — har galat jawab ek nayi seekh hai.";
+  else msg = "🌱 Koi baat nahi! Samajh wale points yaad karo aur phir try karo.";
+  $("r-msg").textContent = msg;
+  $("r-score").textContent = G.score;
+  $("r-best").textContent = S.best;
+  $("r-rank").textContent = rankOf(S.xp).cur.name;
+  renderRank("r-rank-name", "r-rank-bar", "r-rank-next");
+  renderGoal("r-goal-dots", "r-goal-text");
+
+  var extra = "";
+  if (newlyUnlocked) extra += "<div class='newbadge'>🔓 Badhai ho! Level " + newlyUnlocked + " (" +
+    LEVELS[newlyUnlocked-1].name + ") unlock ho gaya!</div>";
+  if (nearMiss) extra += "<div class='newbadge'>" + nearMiss + "</div>";
+  if (rankOf(S.xp).cur.name !== oldRank) extra += "<div class='newbadge'>⭐ Nayi rank mili: " +
+    rankOf(S.xp).cur.name + "!</div>";
+  freshBadges.forEach(function (id) {
+    var bd = BADGES.filter(function (b) { return b.id === id; })[0];
+    extra += "<div class='newbadge'>" + bd.ic + " Naya badge: " + bd.name + "!</div>";
+  });
+  if (G.mode === "daily" && G.date === todayStr()) extra += "<div class='newbadge'>🔥 Daily streak: " + S.dailyStreak +
+    " din — kal phir aana, streak todna mat!</div>";
+  if (G.mode === "daily" && G.date !== todayStr()) extra += "<div class='newbadge'>📅 Ye " + fmtDate(G.date) +
+    " ka Daily tha — is date ka tumhara best score: " + S.dailyBest[G.date] +
+    ". Streak sirf aaj ke Daily se banta hai.</div>";
+  if (goalToday() === DAILY_GOAL) extra += "<div class='newbadge'>🎯 Aaj ka 3-round goal poora!</div>";
+  $("r-extra").innerHTML = extra;
+
+  /* XP count-up */
+  var xpEl = $("r-xp"), shown = 0, step = Math.max(1, Math.round(xpGain / 24));
+  xpEl.textContent = "+0 XP";
+  var iv = setInterval(function () {
+    shown = Math.min(xpGain, shown + step);
+    xpEl.textContent = "+" + shown + " XP";
+    if (shown >= xpGain) clearInterval(iv);
+  }, 40);
+
+  if (G.correct >= 7) { confetti(); sndWin(); } else beep(659, .15);
+
+  var cfg = G.mode === "daily" ? { mode:"daily", date:G.date } : { mode:"level", level:G.level };
+  setBar([
+    { label:"🔁 Phir Khelo", cls:"btn-play", fn:function(){ startRound(cfg); } },
+    G.mode === "daily"
+      ? { label:"🏠 Home", cls:"btn-ghost", fn:function(){ renderHome(); show("home"); } }
+      : { label:"📅 Aaj ka Daily", cls:"btn-daily", fn:function(){ startDaily(todayStr()); } }
+  ]);
+  if (G.mode === "daily") {
+    /* Home ke saath level bhi mil sake — teesra chhota button nahi, bar saaf rakha hai */
+  }
+}
+
+/* ================= Keyboard ================= */
+document.addEventListener("keydown", function (e) {
+  if ($("screen-quiz").classList.contains("hidden") || !G) return;
+  if (!G.answered) {
+    var map = { "1":0, "2":1, "3":2, "4":3, "a":0, "b":1, "c":2, "d":3 };
+    var pos = map[e.key.toLowerCase()];
+    if (pos != null) {
+      var btn = $("q-opts").children[pos];
+      if (btn && !btn.disabled) answer(+btn.dataset.orig, btn);
+    }
+  } else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); advance(); }
+});
+
+/* ================= Init ================= */
+loadGame(function () {
+  selectedLevel = Math.min(S.unlocked, 3);
+  renderHome();
+  show("home");
+  sdk(function (y) { if (y.game && y.game.gameReady) y.game.gameReady(); });
+});
+</script>
+</body>
+</html>

@@ -10,3 +10,4 @@ New question packs are added regularly; old questions always remain.
 - **All games hub** — every game on one page: https://praveen071194.github.io/sarkari-exam-quiz-challenge/games.html
 - **Reasoning Challenge** — series, coding-decoding, direction, blood relation. Play: https://praveen071194.github.io/sarkari-exam-quiz-challenge/reasoning.html
 - **English Vocab Challenge** — synonyms, antonyms, idioms, grammar. Play: https://praveen071194.github.io/sarkari-exam-quiz-challenge/english.html
+- **Science Quiz Challenge** — physics, chemistry, biology, space. Play: https://praveen071194.github.io/sarkari-exam-quiz-challenge/science.html
