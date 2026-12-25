@@ -12,8 +12,8 @@ padding:14px 14px 104px}
 .badge{display:inline-block;background:rgba(255,215,0,.2);border:1px solid #ffd700;color:#ffe082;font-weight:800;letter-spacing:.1em;font-size:12px;padding:6px 12px;border-radius:999px}
 h1{font-size:clamp(36px,9vw,56px);line-height:1.02;margin:10px 0 6px;font-weight:900;text-shadow:0 3px 0 rgba(0,0,0,.25)}
 h1 .gold{color:#ffd700}.tag{color:#fce4ec;font-size:17px;line-height:1.45;margin:0 0 12px}
-.stage{position:relative;border-radius:24px;overflow:hidden;border:3px solid rgba(255,215,0,.75);box-shadow:0 14px 34px rgba(0,0,0,.35);background:linear-gradient(180deg,#f8bbd0,#f48fb1 45%,#ba68c8)}
-.stage svg{display:block;width:100%;height:auto}
+.stage{position:relative;max-height:52dvh;scroll-margin-top:10px;border-radius:24px;overflow:hidden;border:3px solid rgba(255,215,0,.75);box-shadow:0 14px 34px rgba(0,0,0,.35);background:linear-gradient(180deg,#f8bbd0,#f48fb1 45%,#ba68c8)}
+.stage svg{display:block;width:100%;height:min(52dvh,430px);margin:0 auto}
 .ba{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.55);padding:7px 12px;border-radius:999px;font-weight:900;font-size:14px}
 .scorechip{position:absolute;top:10px;right:10px;background:#ffd700;color:#880e4f;padding:7px 12px;border-radius:999px;font-weight:900;font-size:14px}
 .playbig{display:block;width:100%;margin:14px 0 10px;padding:18px;border:0;border-radius:999px;background:linear-gradient(180deg,#ffeb3b,#ff9800);color:#6a1b9a;font-size:25px;font-weight:900;cursor:pointer;box-shadow:0 8px 0 #bf360c}
@@ -40,8 +40,10 @@ h1 .gold{color:#ffd700}.tag{color:#fce4ec;font-size:17px;line-height:1.45;margin
 
 <div class="stage">
  <div class="ba" id="baLabel">✨ AFTER LOOK</div><div class="scorechip">Glam ✨ <span id="glamScore">0</span></div>
- <svg id="charSvg" viewBox="0 0 400 430" role="img" aria-label="Adult Indian glam character">
-  <defs><linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fce4ec"/><stop offset=".55" stop-color="#f48fb1"/><stop offset="1" stop-color="#ba68c8"/></linearGradient></defs>
+ <svg id="charSvg" viewBox="0 0 400 430" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Adult Indian glam character">
+  <defs><linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3e0"/><stop offset=".45" stop-color="#f8bbd0"/><stop offset="1" stop-color="#8e24aa"/></linearGradient>
+<radialGradient id="skinGrad" cx=".5" cy=".38" r=".75"><stop offset="0" stop-color="#ffe0bd"/><stop offset=".7" stop-color="#f7c39a"/><stop offset="1" stop-color="#eda978"/></radialGradient>
+<linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff59d"/><stop offset=".5" stop-color="#ffd700"/><stop offset="1" stop-color="#ff8f00"/></linearGradient></defs>
   <rect width="400" height="430" fill="url(#bgGrad)"/>
   <circle cx="200" cy="185" r="150" fill="rgba(255,255,255,.35)"/>
   <g font-size="28"><text x="24" y="52">✨</text><text x="344" y="60">✨</text><text x="30" y="380">🌸</text><text x="338" y="385">🌺</text></g>
@@ -56,22 +58,26 @@ h1 .gold{color:#ffd700}.tag{color:#fce4ec;font-size:17px;line-height:1.45;margin
   <g fill="#fff" opacity=".85"><circle cx="185" cy="365" r="5"/><circle cx="225" cy="385" r="5"/><circle cx="205" cy="410" r="5"/><circle cx="250" cy="350" r="4"/></g>
   <!-- gardan + face makeup close-up -->
   <rect x="183" y="205" width="34" height="58" rx="14" fill="#eaa87c"/>
-  <ellipse cx="200" cy="152" rx="66" ry="76" fill="#f7c39a"/>
-  <ellipse id="blushL" cx="152" cy="182" rx="17" ry="11" fill="#ff80ab" opacity=".7"/>
-  <ellipse id="blushR" cx="248" cy="182" rx="17" ry="11" fill="#ff80ab" opacity=".7"/>
+  <ellipse cx="200" cy="152" rx="66" ry="76" fill="url(#skinGrad)"/>
+  <ellipse id="blushL" cx="152" cy="182" rx="17" ry="11" fill="#ff80ab" opacity=".45"/>
+  <ellipse id="blushR" cx="248" cy="182" rx="17" ry="11" fill="#ff80ab" opacity=".45"/>
   <path d="M150 140 Q166 130 184 140 M216 140 Q234 130 250 140" stroke="#2b1608" stroke-width="5" fill="none" stroke-linecap="round"/>
   <path id="shadowL" d="M148 156 Q166 143 186 156 Q166 150 148 156Z" fill="#ab47bc"/>
   <path id="shadowR" d="M214 156 Q234 143 252 156 Q234 150 214 156Z" fill="#ab47bc"/>
   <ellipse cx="167" cy="160" rx="13" ry="8" fill="#fff"/><ellipse cx="233" cy="160" rx="13" ry="8" fill="#fff"/>
   <circle cx="167" cy="160" r="5.5" fill="#1a0d05"/><circle cx="233" cy="160" r="5.5" fill="#1a0d05"/>
   <circle cx="169" cy="158" r="1.8" fill="#fff"/><circle cx="235" cy="158" r="1.8" fill="#fff"/>
+  <path d="M154 156 Q167 146 181 156 M219 156 Q233 146 247 156" stroke="#1a0d05" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M154 156 l-6-4 M247 156 l6-4" stroke="#1a0d05" stroke-width="3.5" stroke-linecap="round"/>
   <path d="M200 162 L194 186 Q200 192 207 186" stroke="#d18a5a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
   <path id="lips" d="M176 204 Q200 192 224 204 Q200 224 176 204Z" fill="#d81b60"/>
-  <circle id="bindi" cx="200" cy="132" r="6" fill="#c2185b"/>
+  <ellipse cx="192" cy="203" rx="9" ry="3.4" fill="#fff" opacity=".55"/><circle id="bindi" cx="200" cy="132" r="6" fill="#c2185b"/>
   <!-- hairstyles -->
   <g id="hairLong"><path d="M132 150 C126 70 274 70 268 150 C252 96 148 96 132 150Z" fill="#2b1608" class="hairFill"/>
    <path d="M132 140 C124 230 130 320 146 380 L172 380 C158 300 156 210 160 140Z" fill="#2b1608" class="hairFill"/>
-   <path d="M268 140 C276 230 270 320 254 380 L228 380 C242 300 244 210 240 140Z" fill="#2b1608" class="hairFill"/></g>
+   <path d="M268 140 C276 230 270 320 254 380 L228 380 C242 300 244 210 240 140Z" fill="#2b1608" class="hairFill"/>
+   <path d="M146 150 C140 240 146 320 158 372" stroke="#fff" stroke-width="5" fill="none" opacity=".22" stroke-linecap="round"/>
+   <path d="M254 150 C260 240 254 320 242 372" stroke="#fff" stroke-width="5" fill="none" opacity=".22" stroke-linecap="round"/></g>
   <g id="hairBun" style="display:none"><circle cx="200" cy="52" r="34" fill="#2b1608" class="hairFill"/>
    <path d="M132 150 C130 66 270 66 268 150 C250 92 150 92 132 150Z" fill="#2b1608" class="hairFill"/>
    <g fill="#fff"><circle cx="176" cy="38" r="6"/><circle cx="196" cy="28" r="6"/><circle cx="218" cy="36" r="6"/></g></g>
@@ -80,7 +86,7 @@ h1 .gold{color:#ffd700}.tag{color:#fce4ec;font-size:17px;line-height:1.45;margin
    <circle cx="262" cy="388" r="9" fill="#ffd700"/></g>
   <!-- jewellery -->
   <g id="jewellery">
-   <circle cx="132" cy="178" r="10" fill="#ffd700"/><circle cx="268" cy="178" r="10" fill="#ffd700"/>
+   <circle cx="132" cy="178" r="10" fill="url(#goldGrad)"/><circle cx="268" cy="178" r="10" fill="#ffd700"/>
    <circle cx="132" cy="198" r="6" fill="#ff4081"/><circle cx="268" cy="198" r="6" fill="#ff4081"/>
    <path d="M168 248 Q200 282 232 248" stroke="#ffd700" stroke-width="7" fill="none"/>
    <circle cx="200" cy="272" r="10" fill="#ffd700"/><circle cx="200" cy="272" r="5" fill="#c2185b"/>
@@ -186,7 +192,7 @@ function renderOpts(){
 function start(){
  $("panel").style.display="block";$("playBtn").style.display="none";
  renderTabs();apply();
- $("panel").scrollIntoView({behavior:"smooth",block:"start"});
+ var cv=document.querySelector(".coverphoto");if(cv)cv.style.display="none";var st=document.querySelector(".stage");window.scrollTo(0,Math.max(0,st.getBoundingClientRect().top+window.scrollY-8));
 }
 function reset(){
  state={hair:"long",hairColor:"#2b1608",shadow:"#ab47bc",lip:"#d81b60",bindi:"#c2185b",jewel:true,outfit:0,before:false};
@@ -224,17 +230,19 @@ $("shareBtn").onclick=function(){
 apply();
 </script>
 <style>/*playfix-css*/body{padding-bottom:130px!important}.bar{pointer-events:none}.bar button,.bar a{pointer-events:auto}</style>
-<script>/*playfix-v1: Play dabne par game screen par dikhe*/
+<script>/*playfix-v3: Play par game poora screen par dikhe, kata nahi*/
 (function(){
 function showGame(){
   try{
     var covers=document.querySelectorAll('img.cover,img.hero,img.coverphoto,.coverphoto');
     for(var i=0;i<covers.length;i++){var c=covers[i];if(c.getBoundingClientRect().height>180){c.style.display='none';}}
     var target=null;
-    var cands=document.querySelectorAll('canvas,#game,#stage,#gates,#hud,[id*="game"],[id*="Game"],main,section');
+    var cands=document.querySelectorAll('.stage,canvas,#game,#stage,#gates,#hud,[id*="game"],[id*="Game"],main,section');
     for(var j=0;j<cands.length;j++){var el=cands[j];var r=el.getBoundingClientRect();var st=getComputedStyle(el);
       if(st.display!=='none'&&st.visibility!=='hidden'&&r.height>120&&r.width>120){target=el;break;}}
-    if(target){var y=target.getBoundingClientRect().top+window.scrollY-8;window.scrollTo(0,Math.max(0,y));}
+    if(target){var r2=target.getBoundingClientRect();
+      if(r2.top<4||r2.top>window.innerHeight*0.35){
+        window.scrollTo(0,Math.max(0,r2.top+window.scrollY-8));}}
   }catch(e){}
 }
 document.addEventListener('click',function(e){
@@ -242,7 +250,7 @@ document.addEventListener('click',function(e){
   if(!b)return;
   var t=(b.textContent||'')+' '+(b.id||'');
   if(!/play|start|shuru|khelo|restart|again|phir|level|round/i.test(t))return;
-  setTimeout(showGame,150);setTimeout(showGame,600);setTimeout(showGame,1200);setTimeout(showGame,2000);
+  setTimeout(showGame,120);setTimeout(showGame,350);setTimeout(showGame,700);setTimeout(showGame,1300);setTimeout(showGame,2100);
 },true);
 })();
 </script>
