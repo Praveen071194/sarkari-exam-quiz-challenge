@@ -1,0 +1,857 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Maths Trick Challenge</title>
+<script src="https://www.youtube.com/game_api/v1"></script>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  :root{
+    --navy:#0a1230;--navy2:#111c4a;--card:#16225c;--card2:#1b2a6e;
+    --gold:#f5c542;--gold2:#ffdf7e;--ink:#f4f6ff;--muted:#a9b4e6;
+    --green:#22c55e;--red:#ef4444;--line:rgba(245,197,66,.35);
+  }
+  html,body{margin:0;padding:0}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;
+    background:radial-gradient(120% 90% at 50% 0%,#1a2a72 0%,var(--navy2) 45%,var(--navy) 100%);
+    color:var(--ink);min-height:100dvh;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    overflow-x:hidden;position:relative;
+  }
+  /* Maths symbols motif, CSS only */
+  body::before{
+    content:"∑  π  √  ÷  ×  %  ²  ∞  ∆  θ  ∑  π  √  ÷  ×  %  ²  ∞  ∆  θ  ∑  π  √  ÷  ×  %  ²  ∞";
+    position:fixed;inset:0;font-size:64px;line-height:2.1;letter-spacing:38px;
+    color:rgba(245,197,66,.055);font-weight:800;pointer-events:none;
+    word-break:break-all;padding:10px;
+  }
+  .wrap{position:relative;max-width:720px;margin:0 auto;padding:18px 16px 34px}
+  .hidden{display:none!important}
+
+  /* ---------- Start screen ---------- */
+  .badge-top{display:inline-block;background:rgba(245,197,66,.14);border:1px solid var(--line);
+    color:var(--gold2);border-radius:999px;padding:5px 14px;font-size:13px;font-weight:700;letter-spacing:.4px}
+  h1{font-size:clamp(34px,8.5vw,54px);line-height:1.05;margin:12px 0 6px;font-weight:900}
+  h1 .gold{color:var(--gold)}
+  .tagline{color:var(--muted);font-size:16px;margin:0 0 16px;line-height:1.5}
+  .bankline{font-size:13.5px;color:var(--gold2);background:rgba(245,197,66,.09);
+    border:1px dashed var(--line);border-radius:12px;padding:9px 13px;margin-bottom:16px}
+  .card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid rgba(255,255,255,.09);
+    border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 10px 28px rgba(0,0,0,.35)}
+  .card h2{margin:0 0 10px;font-size:18px}
+  .howto{margin:0;padding-left:20px;color:var(--muted);line-height:1.65;font-size:15px}
+  .howto b{color:var(--ink)}
+  .starter{background:linear-gradient(135deg,#f5c542,#e8930c);color:#231a00;border:none;width:100%;
+    border-radius:16px;padding:17px;font-size:19px;font-weight:900;cursor:pointer;min-height:60px;
+    box-shadow:0 8px 22px rgba(245,197,66,.35)}
+  .starter:active{transform:scale(.985)}
+  .starter small{display:block;font-size:13px;font-weight:700;opacity:.8;margin-top:2px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:14px}
+  .stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);border-radius:14px;
+    padding:11px 6px;text-align:center}
+  .stat .v{font-size:20px;font-weight:900;color:var(--gold)}
+  .stat .k{font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.3}
+  .rankrow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .rankname{font-size:19px;font-weight:900;color:var(--gold2)}
+  .xptext{font-size:13px;color:var(--muted)}
+  .bar{height:12px;background:rgba(255,255,255,.1);border-radius:999px;overflow:hidden;margin-top:9px}
+  .bar>i{display:block;height:100%;background:linear-gradient(90deg,#e8930c,var(--gold),var(--gold2));
+    border-radius:999px;transition:width .6s ease;width:0}
+  .goalrow{display:flex;align-items:center;gap:10px;margin-top:13px;font-size:14.5px;color:var(--muted);flex-wrap:wrap}
+  .dots{display:inline-flex;gap:7px}
+  .dot{width:17px;height:17px;border-radius:50%;border:2px solid var(--gold);display:inline-block}
+  .dot.on{background:var(--gold)}
+  .levels{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .level{background:rgba(255,255,255,.05);border:2px solid rgba(255,255,255,.12);border-radius:16px;
+    padding:15px 10px;text-align:center;color:var(--ink);cursor:pointer;min-height:118px;font-family:inherit}
+  .level .ln{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.6px}
+  .level .lt{font-size:19px;font-weight:900;margin:3px 0}
+  .level .ld{font-size:12.5px;color:var(--muted);line-height:1.5}
+  .level.sel{border-color:var(--gold);background:rgba(245,197,66,.13)}
+  .level.locked{opacity:.55;cursor:not-allowed}
+  .level .lock{font-size:22px}
+  .dailybtn{width:100%;border:2px solid var(--gold);background:rgba(245,197,66,.1);color:var(--gold2);
+    border-radius:16px;padding:16px;font-size:18px;font-weight:900;cursor:pointer;min-height:60px;font-family:inherit}
+  .dailybtn small{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-top:3px}
+  .dailybtn:active{transform:scale(.985)}
+  .badges{display:flex;flex-wrap:wrap;gap:8px}
+  .bdg{font-size:13px;font-weight:700;border-radius:999px;padding:7px 12px;
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:var(--muted)}
+  .bdg.earned{background:rgba(245,197,66,.16);border-color:var(--line);color:var(--gold2)}
+
+  /* ---------- Game screen ---------- */
+  .hud{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+  .pill{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:999px;
+    padding:7px 14px;font-size:14px;font-weight:800}
+  .pill.gold{color:var(--gold)}
+  #pauseBtn{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);color:var(--ink);
+    border-radius:999px;width:42px;height:42px;font-size:16px;cursor:pointer}
+  .timerwrap{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .timernum{font-size:30px;font-weight:900;color:var(--gold);min-width:52px;text-align:center;
+    font-variant-numeric:tabular-nums}
+  .timernum.low{color:var(--red);animation:pulse .5s infinite alternate}
+  @keyframes pulse{from{transform:scale(1)}to{transform:scale(1.14)}}
+  .timerbar{flex:1;height:14px;background:rgba(255,255,255,.1);border-radius:999px;overflow:hidden}
+  .timerbar>i{display:block;height:100%;background:linear-gradient(90deg,#e8930c,var(--gold));
+    border-radius:999px;transition:width .12s linear}
+  .timerbar>i.low{background:var(--red)}
+  .topic{font-size:12.5px;font-weight:800;letter-spacing:1px;color:var(--gold2);text-transform:uppercase}
+  .question{font-size:clamp(21px,5.6vw,29px);font-weight:800;line-height:1.4;margin:8px 0 18px}
+  .combo{text-align:center;font-weight:900;color:var(--gold);font-size:17px;min-height:24px;margin-bottom:8px}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+  .opt{background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.16);color:var(--ink);
+    border-radius:15px;padding:16px 13px;font-size:17.5px;font-weight:700;text-align:left;cursor:pointer;
+    min-height:62px;font-family:inherit;line-height:1.35}
+  .opt .key{display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;
+    border-radius:8px;background:rgba(245,197,66,.18);color:var(--gold2);font-size:14px;
+    font-weight:900;margin-right:9px;vertical-align:-6px}
+  .opt:active{transform:scale(.985)}
+  .opt.correct{background:rgba(34,197,94,.22);border-color:var(--green)}
+  .opt.wrong{background:rgba(239,68,68,.22);border-color:var(--red)}
+  .opt.dim{opacity:.45}
+  .opt:disabled{cursor:default}
+  .hintrow{margin-top:14px;text-align:center}
+  .hintbtn{background:none;border:1.5px dashed var(--line);color:var(--gold2);border-radius:999px;
+    padding:11px 20px;font-size:14.5px;font-weight:800;cursor:pointer;min-height:44px;font-family:inherit}
+  .hintbtn:disabled{opacity:.45;cursor:default}
+  .feedback{margin-top:16px;border-radius:15px;padding:15px 16px;font-size:15.5px;line-height:1.6}
+  .feedback.good{background:rgba(34,197,94,.14);border:1px solid rgba(34,197,94,.5)}
+  .feedback.bad{background:rgba(239,68,68,.13);border:1px solid rgba(239,68,68,.5)}
+  .feedback .pts{font-weight:900;color:var(--gold);font-size:18px}
+  .nextbtn{width:100%;margin-top:14px;background:linear-gradient(135deg,#f5c542,#e8930c);color:#231a00;
+    border:none;border-radius:15px;padding:16px;font-size:18px;font-weight:900;cursor:pointer;min-height:58px;font-family:inherit}
+  .nextbtn:active{transform:scale(.985)}
+
+  /* ---------- Result ---------- */
+  .result{text-align:center}
+  .result .big{font-size:clamp(30px,8vw,44px);font-weight:900;margin:6px 0}
+  .result .score{font-size:clamp(44px,13vw,68px);font-weight:900;color:var(--gold);line-height:1.1}
+  .resultgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:16px 0}
+  .newbadge{background:rgba(245,197,66,.15);border:1px solid var(--line);border-radius:13px;
+    padding:11px;font-weight:800;color:var(--gold2);margin:8px 0;font-size:15px}
+  .note{color:var(--muted);font-size:15px;line-height:1.6}
+  .btnrow{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:16px}
+  .btn-gold{background:linear-gradient(135deg,#f5c542,#e8930c);color:#231a00;border:none;border-radius:15px;
+    padding:16px 10px;font-size:16.5px;font-weight:900;cursor:pointer;min-height:58px;font-family:inherit}
+  .btn-ghost{background:rgba(255,255,255,.06);border:2px solid var(--line);color:var(--gold2);border-radius:15px;
+    padding:16px 10px;font-size:16.5px;font-weight:900;cursor:pointer;min-height:58px;font-family:inherit}
+  .homebtn{width:100%;margin-top:11px;background:none;border:none;color:var(--muted);
+    font-size:15px;font-weight:700;cursor:pointer;min-height:44px;font-family:inherit;text-decoration:underline}
+
+  /* ---------- Pause overlay ---------- */
+  .overlay{position:fixed;inset:0;background:rgba(5,9,32,.88);display:flex;align-items:center;
+    justify-content:center;z-index:50;padding:20px}
+  .overlay .box{text-align:center;max-width:360px;width:100%}
+  .overlay h2{font-size:30px;margin:0 0 8px}
+  .overlay p{color:var(--muted);line-height:1.6}
+
+  @media (max-width:480px){
+    .opts{grid-template-columns:1fr}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .levels{grid-template-columns:1fr}
+    .level{min-height:0;text-align:left;padding:14px 16px}
+    .btnrow{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ================= START ================= -->
+  <section id="startScreen">
+    <span class="badge-top">✦ SIRF MATHS · TRICK KE SAATH</span>
+    <h1>Maths Trick<br><span class="gold">Challenge</span></h1>
+    <p class="tagline">Percentage, BODMAS, ratio, series — har sawal ke saath ek shortcut trick. Speed bhi, samajh bhi!</p>
+    <div class="bankline" id="bankLine"></div>
+
+    <div id="firstTimeBox" class="card hidden">
+      <h2>Pehli baar aaye ho? Yahan se shuru karo 👋</h2>
+      <ul class="howto">
+        <li>Har round me <b>10 Maths sawal</b>, har sawal ke <b>4 options</b>.</li>
+        <li>Level 1 me har sawal ke liye <b>20 second</b> — aaram se shuru karo.</li>
+        <li>Sahi jawab par points + <b>time bonus</b> + <b>streak bonus</b> milega.</li>
+        <li>Har jawab ke baad <b>trick</b> dikhegi — wahi asli seekh hai.</li>
+        <li>Level 1 me <b>5+ sahi</b> = Level 2 unlock, Level 2 me 5+ sahi = Level 3 unlock.</li>
+        <li>Roz ka <b>Daily Challenge</b> alag hai — roz naye sawal, streak banao!</li>
+      </ul>
+    </div>
+
+    <div id="returnBox" class="hidden">
+      <div class="stats">
+        <div class="stat"><div class="v" id="stBest">0</div><div class="k">Best Score</div></div>
+        <div class="stat"><div class="v" id="stXP">0</div><div class="k">Total XP</div></div>
+        <div class="stat"><div class="v" id="stStreak">0</div><div class="k">Din ki Streak</div></div>
+        <div class="stat"><div class="v" id="stLevel">1</div><div class="k">Unlocked Level</div></div>
+      </div>
+      <div class="card">
+        <div class="rankrow"><span class="rankname" id="rankName">Beginner</span><span class="xptext" id="xpText"></span></div>
+        <div class="bar"><i id="xpBar"></i></div>
+        <div class="goalrow"><span><b style="color:var(--ink)">Aaj ka goal:</b> 3 round khelo</span>
+          <span class="dots" id="goalDots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></span>
+          <span id="goalText"></span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Level chuno</h2>
+      <div class="levels" id="levelRow"></div>
+    </div>
+
+    <button class="starter" id="playBtn">▶ Khel Shuru Karo<small id="playSub">Level 1 · Easy · 20 second / sawal</small></button>
+
+    <div style="height:12px"></div>
+    <button class="dailybtn" id="dailyBtn">📅 Aaj Ka Daily Challenge<small id="dailySub">Roz naye 10 sawal · 15 second / sawal</small></button>
+
+    <div class="card" style="margin-top:14px">
+      <h2>Badges</h2>
+      <div class="badges" id="badgeRow"></div>
+    </div>
+  </section>
+
+  <!-- ================= GAME ================= -->
+  <section id="gameScreen" class="hidden">
+    <div class="hud">
+      <span class="pill" id="hudMode">Level 1</span>
+      <span class="pill" id="hudQ">Sawal 1/10</span>
+      <span class="pill gold" id="hudScore">Score: 0</span>
+      <button id="pauseBtn" aria-label="Pause">⏸</button>
+    </div>
+    <div class="timerwrap">
+      <div class="timernum" id="timerNum">20</div>
+      <div class="timerbar"><i id="timerFill"></i></div>
+    </div>
+    <div class="combo" id="comboText"></div>
+    <div class="card">
+      <div class="topic" id="qTopic"></div>
+      <div class="question" id="qText"></div>
+      <div class="opts" id="optRow"></div>
+      <div class="hintrow">
+        <button class="hintbtn" id="hintBtn">💡 Ad dekho, Hint lo (2 galat option hatenge)</button>
+        <div class="note" id="hintNote" style="margin-top:8px"></div>
+      </div>
+      <div id="feedbackBox"></div>
+    </div>
+  </section>
+
+  <!-- ================= RESULT ================= -->
+  <section id="resultScreen" class="hidden">
+    <div class="card result">
+      <div style="font-size:52px" id="resEmoji">🏆</div>
+      <div class="big" id="resTitle">Shandaar!</div>
+      <div class="score" id="resScore">0</div>
+      <div class="note" id="resSub"></div>
+      <div class="resultgrid">
+        <div class="stat"><div class="v" id="resCorrect">0/10</div><div class="k">Sahi Jawab</div></div>
+        <div class="stat"><div class="v" id="resXP">+0</div><div class="k">XP Mila</div></div>
+        <div class="stat"><div class="v" id="resBest">0</div><div class="k">Best Score</div></div>
+      </div>
+      <div id="resBadges"></div>
+      <p class="note" id="resNote"></p>
+      <div class="btnrow">
+        <button class="btn-gold" id="againBtn">↻ Phir Khelo</button>
+        <button class="btn-ghost" id="resDailyBtn">📅 Daily Challenge</button>
+      </div>
+      <button class="homebtn" id="homeBtn">Home par wapas</button>
+    </div>
+  </section>
+</div>
+
+<!-- ================= PAUSE ================= -->
+<div class="overlay hidden" id="pauseOverlay">
+  <div class="box">
+    <h2>⏸ Paused</h2>
+    <p>Game ruka hua hai. Timer bhi ruk gaya hai — aaram se wapas aao.</p>
+    <button class="nextbtn" id="resumeBtn">▶ Wapas Khelo</button>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* =====================================================================
+   Maths Trick Challenge — Game 2 (sirf Maths)
+   Question bank = dated packs. Naya pack APPEND karo, purana kabhi
+   delete mat karo — Daily Challenge date-seed se poore bank se chunta hai.
+   ===================================================================== */
+var QUESTION_PACKS = [
+  {
+    added: "2026-12-25",
+    label: "Initial Pack — 25 Dec 2026",
+    questions: [
+      /* ---------- Level 1 · Easy (15) ---------- */
+      {level:1, topic:"Percentage", q:"480 ka 25% kitna hoga?", options:["100","120","140","160"], answer:1,
+       trick:"Trick: 25% matlab 1/4. 480 ÷ 4 = 120. Khatam!"},
+      {level:1, topic:"Squares", q:"15² (15 ka square) kitna hai?", options:["125","215","225","250"], answer:2,
+       trick:"Trick: 15×15 — 5 par khatam hone wale number: 1×2=2, aage 25 → 225."},
+      {level:1, topic:"BODMAS", q:"12 × 8 + 6 = ?", options:["96","102","108","168"], answer:1,
+       trick:"Trick: BODMAS — pehle guna: 12×8=96, phir +6 = 102."},
+      {level:1, topic:"Average", q:"10, 20 aur 30 ka average kitna hai?", options:["15","20","25","30"], answer:1,
+       trick:"Trick: Sum 60 ÷ 3 = 20. Beech wala number hi average hai jab gap barabar ho."},
+      {level:1, topic:"Ratio", q:"Do numbers ka ratio 2:3 hai aur sum 50 hai. Bada number kitna?", options:["20","25","30","35"], answer:2,
+       trick:"Trick: Kul hisse 2+3=5, ek hissa 50÷5=10, bada = 3×10 = 30."},
+      {level:1, topic:"Profit-Loss", q:"CP ₹100, SP ₹120. Profit % kitna?", options:["10%","15%","20%","25%"], answer:2,
+       trick:"Trick: Profit ₹20, CP ₹100 par — 20/100×100 = 20%."},
+      {level:1, topic:"Simple Interest", q:"₹1,000 par 10% saalana SI, 2 saal me kitna byaaj?", options:["₹100","₹150","₹200","₹210"], answer:2,
+       trick:"Trick: SI = P×R×T/100 = 1000×10×2/100 = ₹200."},
+      {level:1, topic:"Speed", q:"Ek car 60 km, 2 ghante me chali. Speed kitni?", options:["20 km/h","30 km/h","40 km/h","120 km/h"], answer:1,
+       trick:"Trick: Speed = Distance ÷ Time = 60 ÷ 2 = 30 km/h."},
+      {level:1, topic:"Number Series", q:"Series poori karo: 2, 4, 6, 8, ?", options:["9","10","11","12"], answer:1,
+       trick:"Trick: Har baar +2. 8+2 = 10."},
+      {level:1, topic:"Cubes", q:"3³ (3 ka cube) kitna hai?", options:["9","18","27","81"], answer:2,
+       trick:"Trick: 3×3×3 = 27. Cube matlab number ko 3 baar guna."},
+      {level:1, topic:"Percentage", q:"90 ka 50% kitna hoga?", options:["40","45","50","55"], answer:1,
+       trick:"Trick: 50% matlab aadha. 90 ka aadha = 45."},
+      {level:1, topic:"Simplification", q:"45/60 ko sabse chhoti form me likho:", options:["2/3","3/4","4/5","5/6"], answer:1,
+       trick:"Trick: Dono ko 15 se kaato — 45÷15=3, 60÷15=4 → 3/4."},
+      {level:1, topic:"Addition Trick", q:"36 + 48 = ?", options:["74","82","84","86"], answer:2,
+       trick:"Trick: 36+40=76, phir +8 = 84. Tod kar jodo, galti nahi hogi."},
+      {level:1, topic:"Prime Numbers", q:"7 ke baad agli prime number kaun si hai?", options:["9","10","11","13"], answer:2,
+       trick:"Trick: 9=3×3, 10 even — prime sirf 11 hai (1 aur khud se kat-ti hai)."},
+      {level:1, topic:"Division Trick", q:"1000 ÷ 25 = ?", options:["25","30","40","50"], answer:2,
+       trick:"Trick: 25 se bhaag = 100 se bhaag karke ×4. 1000÷100=10, 10×4=40."},
+
+      /* ---------- Level 2 · Medium (15) ---------- */
+      {level:2, topic:"Percentage", q:"600 ka 15% kitna hoga?", options:["75","90","105","120"], answer:1,
+       trick:"Trick: 10% = 60, 5% = 30 (uska aadha). 60+30 = 90."},
+      {level:2, topic:"Squares", q:"24² kitna hai?", options:["484","524","576","624"], answer:2,
+       trick:"Trick: 24² = (25−1)² = 625 − 50 + 1 = 576."},
+      {level:2, topic:"BODMAS", q:"8 + 4 × 3 − 6 ÷ 2 = ?", options:["13","15","17","27"], answer:2,
+       trick:"Trick: Pehle ÷ aur ×: 4×3=12, 6÷2=3. Phir 8+12−3 = 17."},
+      {level:2, topic:"Average", q:"12, 18, 24, 30 ka average kitna hai?", options:["19","21","22","24"], answer:1,
+       trick:"Trick: Sum 84 ÷ 4 = 21. Ya pehla+last ÷2 = (12+30)÷2 = 21."},
+      {level:2, topic:"Ratio", q:"Do numbers ka ratio 3:5 hai, sum 64 hai. Chhota number?", options:["16","20","24","40"], answer:2,
+       trick:"Trick: Hisse 8, ek hissa 64÷8=8, chhota = 3×8 = 24."},
+      {level:2, topic:"Profit-Loss", q:"CP ₹800, SP ₹920. Profit % kitna?", options:["10%","12%","15%","20%"], answer:2,
+       trick:"Trick: Profit ₹120. 120/800 = 15/100 = 15%."},
+      {level:2, topic:"Simple Interest", q:"₹5,000 par 8% SI, 3 saal me byaaj kitna?", options:["₹800","₹1,000","₹1,200","₹1,600"], answer:2,
+       trick:"Trick: Ek saal ka byaaj 5000×8/100=₹400, 3 saal = ₹1,200."},
+      {level:2, topic:"Speed", q:"Speed 45 km/h hai. 2.5 ghante me kitni doori?", options:["90 km","100 km","112.5 km","125 km"], answer:2,
+       trick:"Trick: Distance = Speed × Time = 45 × 2.5 = 112.5 km."},
+      {level:2, topic:"Number Series", q:"Series poori karo: 3, 6, 12, 24, ?", options:["30","36","42","48"], answer:3,
+       trick:"Trick: Har baar double (×2). 24×2 = 48."},
+      {level:2, topic:"Cubes", q:"343 ka cube root (∛343) kitna hai?", options:["5","6","7","8"], answer:2,
+       trick:"Trick: 7³ = 343 yaad rakho — cubes 1,8,27,64,125,216,343,512..."},
+      {level:2, topic:"Discount", q:"MRP ₹1,000 par 20% discount. Dena kitna padega?", options:["₹750","₹800","₹820","₹900"], answer:1,
+       trick:"Trick: 20% off matlab 80% dena hai. 1000 ka 80% = ₹800."},
+      {level:2, topic:"Percentage", q:"Ek cheez ₹50 se ₹65 ho gayi. Kitne % badhi?", options:["15%","25%","30%","35%"], answer:2,
+       trick:"Trick: Badha ₹15, purani keemat ₹50 par. 15/50×100 = 30%."},
+      {level:2, topic:"Simplification", q:"2/3 + 1/6 = ?", options:["3/9","4/6","5/6","1"], answer:2,
+       trick:"Trick: 2/3 = 4/6 bana lo, phir 4/6+1/6 = 5/6."},
+      {level:2, topic:"LCM", q:"12 aur 18 ka LCM kitna hai?", options:["24","30","36","72"], answer:2,
+       trick:"Trick: 12=2²×3, 18=2×3². Badi powers lo: 2²×3² = 36."},
+      {level:2, topic:"HCF", q:"24 aur 36 ka HCF kitna hai?", options:["6","8","12","18"], answer:2,
+       trick:"Trick: 24=2³×3, 36=2²×3². Chhoti powers: 2²×3 = 12."},
+
+      /* ---------- Level 3 · Hard (10) ---------- */
+      {level:3, topic:"Compound Interest", q:"₹10,000 par 10% CI, 2 saal me kul byaaj kitna?", options:["₹2,000","₹2,050","₹2,100","₹2,200"], answer:2,
+       trick:"Trick: Pehle saal ₹1,000, doosre saal ₹11,000 par ₹1,100. Kul ₹2,100."},
+      {level:3, topic:"Squares", q:"35² kitna hai?", options:["1,025","1,125","1,225","1,325"], answer:2,
+       trick:"Trick: 5 par khatam: 3×(3+1)=12, aage 25 → 1225. Ye trick har _5 par chalegi!"},
+      {level:3, topic:"BODMAS", q:"36 ÷ 6 + 2³ × 2 = ?", options:["18","20","22","28"], answer:2,
+       trick:"Trick: 2³=8, 36÷6=6, 8×2=16. 6+16 = 22."},
+      {level:3, topic:"Average", q:"4 numbers ka average 30 hai. 5th number 50 jod dein to naya average?", options:["32","34","36","40"], answer:1,
+       trick:"Trick: Purana sum 4×30=120, +50 = 170, ÷5 = 34."},
+      {level:3, topic:"Ratio", q:"A:B = 2:3 aur B:C = 4:5 hai. A:C kitna hoga?", options:["2:5","8:15","3:5","4:9"], answer:1,
+       trick:"Trick: B ko barabar karo (12): A:B=8:12, B:C=12:15 → A:C = 8:15."},
+      {level:3, topic:"Profit-Loss", q:"SP ₹990 hai aur 10% profit hua. CP kitni thi?", options:["₹880","₹890","₹900","₹910"], answer:2,
+       trick:"Trick: SP = CP ka 110%. CP = 990×100/110 = ₹900."},
+      {level:3, topic:"Speed", q:"Jaate waqt 40 km/h, aate waqt 60 km/h. Average speed?", options:["45 km/h","48 km/h","50 km/h","52 km/h"], answer:1,
+       trick:"Trick: Average speed = 2xy/(x+y) = 2×40×60/100 = 48. Seedha average (50) galat hota hai!"},
+      {level:3, topic:"Number Series", q:"Series poori karo: 2, 6, 12, 20, 30, ?", options:["36","40","42","44"], answer:2,
+       trick:"Trick: Antar 4,6,8,10 — agla antar 12. 30+12 = 42."},
+      {level:3, topic:"Percentage", q:"Keemat pehle 20% badhi, phir 20% ghati. Net asar?", options:["0%","2% kam","4% kam","4% zyada"], answer:2,
+       trick:"Trick: ₹100 → ₹120 → ₹96. Net 4% kam. +20 −20 kabhi zero nahi hota!"},
+      {level:3, topic:"Time & Work", q:"A ek kaam 10 din me, B 15 din me karta hai. Dono milkar kitne din?", options:["5 din","6 din","8 din","12.5 din"], answer:1,
+       trick:"Trick: Ek din ka kaam 1/10+1/15 = 5/30 = 1/6. Matlab 6 din."}
+    ]
+  }
+  /* Naya pack yahan APPEND karo, jaise:
+  ,{ added:"2026-12-26", label:"Daily Pack — 26 Dec 2026", questions:[ ... ] }
+  */
+];
+
+var ALL_QUESTIONS = [];
+QUESTION_PACKS.forEach(function(p){ ALL_QUESTIONS = ALL_QUESTIONS.concat(p.questions); });
+
+var LEVELS = {
+  1:{name:"Level 1", title:"Easy",   time:20, base:100},
+  2:{name:"Level 2", title:"Medium", time:15, base:150},
+  3:{name:"Level 3", title:"Hard",   time:10, base:200}
+};
+var RANKS = [
+  {xp:0, name:"Beginner 🌱"}, {xp:500, name:"Student 📚"}, {xp:1500, name:"Achiever ⭐"},
+  {xp:3000, name:"Topper 🏅"}, {xp:6000, name:"Sarkari Star 👑"}
+];
+var BADGES = [
+  {id:"first",   label:"★ Pehla Round"},
+  {id:"streak5", label:"🔥 5 Lagatar Sahi"},
+  {id:"level2",  label:"🔓 Level 2 Unlock"},
+  {id:"level3",  label:"🔓 Level 3 Unlock"},
+  {id:"daily",   label:"📅 Daily Complete"},
+  {id:"streak3d",label:"📆 3 Din Streak"},
+  {id:"streak7d",label:"📆 7 Din Streak"},
+  {id:"correct100",label:"💯 100 Sahi Jawab"}
+];
+
+/* ---------- Playables SDK (fully guarded) ---------- */
+var SDK = (typeof ytgame !== "undefined") ? ytgame : null;
+var audioEnabled = true, audioVolume = 1;
+function sdkCall(fn){ try{ return fn(); }catch(e){ return null; } }
+
+var save = {
+  bestScore:0, xp:0, badges:[], unlockedLevel:1,
+  dailyBest:0, dailyStreak:0, lastDailyDate:"",
+  hasPlayed:false, totalCorrect:0, roundsToday:0, roundsDate:""
+};
+function persist(){
+  if(SDK && SDK.game && SDK.game.saveData)
+    sdkCall(function(){ SDK.game.saveData(JSON.stringify(save)); });
+}
+function applyLoaded(data){
+  if(!data) return;
+  try{
+    var d = (typeof data === "string") ? JSON.parse(data) : data;
+    for(var k in save){ if(d[k] !== undefined) save[k] = d[k]; }
+  }catch(e){}
+}
+
+/* ---------- Helpers ---------- */
+function $(id){ return document.getElementById(id); }
+function todayKey(d){ d = d || new Date();
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function yesterdayKey(){ var d=new Date(); d.setDate(d.getDate()-1); return todayKey(d); }
+function shuffle(arr, rng){
+  var a = arr.slice();
+  for(var i=a.length-1;i>0;i--){ var j=Math.floor((rng?rng():Math.random())*(i+1));
+    var t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+function seededRng(seedStr){
+  var h = 2166136261;
+  for(var i=0;i<seedStr.length;i++){ h ^= seedStr.charCodeAt(i); h = Math.imul(h,16777619); }
+  return function(){ h = Math.imul(h ^ (h>>>15), 2246822519); h ^= h>>>13;
+    h = Math.imul(h, 3266489917); h ^= h>>>16; return (h>>>0)/4294967296; };
+}
+function rankOf(xp){
+  var r = RANKS[0], next = null;
+  for(var i=0;i<RANKS.length;i++){ if(xp>=RANKS[i].xp) r=RANKS[i];
+    else { next=RANKS[i]; break; } }
+  return {rank:r, next:next};
+}
+function fmtDate(iso){
+  var m=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var p=iso.split("-"); return parseInt(p[2],10)+" "+m[parseInt(p[1],10)-1]+" "+p[0];
+}
+
+/* ---------- Sound (WebAudio, guarded) ---------- */
+var actx = null;
+function beep(freq, dur){
+  if(!audioEnabled || audioVolume<=0) return;
+  try{
+    if(!actx) actx = new (window.AudioContext||window.webkitAudioContext)();
+    if(actx.state==="suspended") actx.resume();
+    var o=actx.createOscillator(), g=actx.createGain();
+    o.frequency.value=freq; o.type="sine";
+    g.gain.value=0.12*audioVolume;
+    o.connect(g); g.connect(actx.destination);
+    o.start(); g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime+dur);
+    o.stop(actx.currentTime+dur);
+  }catch(e){}
+}
+
+/* ---------- Game state ---------- */
+var selectedLevel = 1;
+var game = null; /* {mode, level, questions, idx, score, correct, streak, bestStreak, timePerQ, base, deadline, timerId, answered, hintUsed, paused, remainingMs} */
+
+function renderStart(){
+  var lastPack = QUESTION_PACKS[QUESTION_PACKS.length-1];
+  $("bankLine").textContent = "Sawal Bank: " + ALL_QUESTIONS.length +
+    " sawal · Last update: " + fmtDate(lastPack.added) + " (" + lastPack.label + ")";
+  $("firstTimeBox").classList.toggle("hidden", !!save.hasPlayed);
+  $("returnBox").classList.toggle("hidden", !save.hasPlayed);
+  if(save.hasPlayed){
+    $("stBest").textContent = save.bestScore;
+    $("stXP").textContent = save.xp;
+    $("stStreak").textContent = save.dailyStreak;
+    $("stLevel").textContent = save.unlockedLevel;
+    var r = rankOf(save.xp);
+    $("rankName").textContent = r.rank.name;
+    if(r.next){
+      var span = r.next.xp - r.rank.xp, done = save.xp - r.rank.xp;
+      $("xpBar").style.width = Math.min(100, Math.round(done/span*100)) + "%";
+      $("xpText").textContent = save.xp + " XP · agla rank " + r.next.name + " (" + (r.next.xp-save.xp) + " XP baaki)";
+    }else{
+      $("xpBar").style.width = "100%";
+      $("xpText").textContent = save.xp + " XP · sabse upar wala rank!";
+    }
+    var rounds = (save.roundsDate === todayKey()) ? save.roundsToday : 0;
+    var dots = $("goalDots").children;
+    for(var i=0;i<3;i++) dots[i].classList.toggle("on", i<rounds);
+    $("goalText").textContent = rounds>=3 ? "Goal poora! 🎉" : "("+rounds+"/3)";
+  }
+  /* Levels */
+  var row = $("levelRow"); row.innerHTML = "";
+  [1,2,3].forEach(function(lv){
+    var L = LEVELS[lv], locked = lv > save.unlockedLevel;
+    var b = document.createElement("button");
+    b.className = "level" + (locked ? " locked" : "") + (selectedLevel===lv && !locked ? " sel" : "");
+    b.disabled = locked;
+    b.innerHTML = locked
+      ? '<div class="lock">🔒</div><div class="ln">'+L.name.toUpperCase()+'</div><div class="lt">'+L.title+'</div>'+
+        '<div class="ld">Level '+(lv-1)+' me 5+ sahi lao,<br>phir ye khulega</div>'
+      : '<div class="ln">'+L.name.toUpperCase()+'</div><div class="lt">'+L.title+'</div>'+
+        '<div class="ld">'+L.time+' second / sawal<br>'+L.base+' base points</div>';
+    b.onclick = function(){ selectedLevel = lv; beep(660,.08); renderStart(); };
+    row.appendChild(b);
+  });
+  if(selectedLevel > save.unlockedLevel) selectedLevel = save.unlockedLevel;
+  var SL = LEVELS[selectedLevel];
+  $("playBtn").firstChild.textContent = save.hasPlayed ? "▶ Khel Shuru Karo" : "▶ Starter Round Shuru Karo";
+  $("playSub").textContent = SL.name+" · "+SL.title+" · "+SL.time+" second / sawal · "+SL.base+" base points";
+  var dailyDone = save.lastDailyDate === todayKey();
+  $("dailySub").textContent = dailyDone
+    ? "Aaj ka challenge ho gaya ✓ · Best: "+save.dailyBest+" · Streak: "+save.dailyStreak+" din — phir bhi khel sakte ho!"
+    : "Roz naye 10 sawal · 15 second / sawal · Streak: "+save.dailyStreak+" din";
+  /* Badges */
+  var br = $("badgeRow"); br.innerHTML = "";
+  BADGES.forEach(function(bd){
+    var s = document.createElement("span");
+    s.className = "bdg" + (save.badges.indexOf(bd.id)>=0 ? " earned" : "");
+    s.textContent = bd.label;
+    br.appendChild(s);
+  });
+}
+
+function show(screen){
+  ["startScreen","gameScreen","resultScreen"].forEach(function(id){
+    $(id).classList.toggle("hidden", id!==screen);
+  });
+  window.scrollTo(0,0);
+}
+
+function startRound(mode){
+  var questions, timePerQ, base, modeLabel;
+  if(mode === "daily"){
+    var rng = seededRng("maths-trick-" + todayKey());
+    questions = shuffle(ALL_QUESTIONS, rng).slice(0,10);
+    timePerQ = 15; base = 150; modeLabel = "📅 Daily Challenge";
+  }else{
+    var pool = ALL_QUESTIONS.filter(function(q){ return q.level === selectedLevel; });
+    questions = shuffle(pool).slice(0,10);
+    timePerQ = LEVELS[selectedLevel].time; base = LEVELS[selectedLevel].base;
+    modeLabel = LEVELS[selectedLevel].name + " · " + LEVELS[selectedLevel].title;
+  }
+  game = { mode:mode, level:selectedLevel, questions:questions, idx:0, score:0,
+    correct:0, streak:0, bestStreak:0, timePerQ:timePerQ, base:base,
+    modeLabel:modeLabel, answered:false, hintUsed:false, paused:false,
+    timerId:null, deadline:0, remainingMs:0 };
+  show("gameScreen");
+  nextQuestion();
+}
+
+function nextQuestion(){
+  game.answered = false; game.hintUsed = false;
+  var q = game.questions[game.idx];
+  $("hudMode").textContent = game.modeLabel;
+  $("hudQ").textContent = "Sawal " + (game.idx+1) + "/10";
+  $("hudScore").textContent = "Score: " + game.score;
+  $("comboText").textContent = game.streak>=3 ? "🔥 Combo x"+game.streak+" — aise hi chalao!" : "";
+  $("qTopic").textContent = q.topic;
+  $("qText").textContent = q.q;
+  $("feedbackBox").innerHTML = "";
+  $("hintNote").textContent = "";
+  var hb = $("hintBtn"); hb.disabled = false;
+  hb.textContent = "💡 Ad dekho, Hint lo (2 galat option hatenge)";
+  var row = $("optRow"); row.innerHTML = "";
+  var keys = ["A","B","C","D"];
+  q.options.forEach(function(opt, i){
+    var b = document.createElement("button");
+    b.className = "opt"; b.dataset.idx = i;
+    b.innerHTML = '<span class="key">'+keys[i]+'</span>' + opt;
+    b.onclick = function(){ answer(i); };
+    row.appendChild(b);
+  });
+  startTimer(game.timePerQ*1000);
+}
+
+function startTimer(ms){
+  stopTimer();
+  game.remainingMs = ms;
+  game.deadline = Date.now() + ms;
+  drawTimer();
+  game.timerId = setInterval(function(){
+    if(game.paused) return;
+    game.remainingMs = game.deadline - Date.now();
+    if(game.remainingMs <= 0){
+      game.remainingMs = 0; drawTimer(); stopTimer();
+      if(!game.answered) answer(-1);
+      return;
+    }
+    drawTimer();
+  }, 100);
+}
+function stopTimer(){ if(game && game.timerId){ clearInterval(game.timerId); game.timerId=null; } }
+function drawTimer(){
+  var secs = Math.ceil(game.remainingMs/1000);
+  var num = $("timerNum");
+  num.textContent = secs;
+  num.classList.toggle("low", secs<=5 && !game.answered);
+  var pct = Math.max(0, game.remainingMs/(game.timePerQ*1000)*100);
+  var fill = $("timerFill");
+  fill.style.width = pct + "%";
+  fill.classList.toggle("low", secs<=5 && !game.answered);
+}
+
+function answer(choice){
+  if(!game || game.answered || game.paused) return;
+  game.answered = true;
+  stopTimer();
+  var q = game.questions[game.idx];
+  var right = choice === q.answer;
+  var pts = 0;
+  if(right){
+    game.correct++; game.streak++;
+    if(game.streak > game.bestStreak) game.bestStreak = game.streak;
+    var timeBonus = Math.ceil(game.remainingMs/1000) * 5;
+    var streakBonus = Math.min(50, Math.max(0,(game.streak-1)*10));
+    pts = game.base + timeBonus + streakBonus;
+    game.score += pts;
+    beep(880,.15); setTimeout(function(){beep(1174,.18);},110);
+  }else{
+    game.streak = 0;
+    beep(220,.25);
+  }
+  var opts = $("optRow").children;
+  for(var i=0;i<opts.length;i++){
+    opts[i].disabled = true;
+    if(i === q.answer) opts[i].classList.add("correct");
+    else if(i === choice) opts[i].classList.add("wrong");
+    else opts[i].classList.add("dim");
+  }
+  $("hintBtn").disabled = true;
+  $("hudScore").textContent = "Score: " + game.score;
+  $("comboText").textContent = game.streak>=3 ? "🔥 Combo x"+game.streak+" — aise hi chalao!" : "";
+  var head = right ? "✅ Sahi jawab! <span class='pts'>+"+pts+" points</span>"
+    : (choice===-1 ? "⏰ Time khatam! Sahi jawab: <b>"+q.options[q.answer]+"</b>"
+                   : "❌ Galat! Sahi jawab: <b>"+q.options[q.answer]+"</b>");
+  $("feedbackBox").innerHTML =
+    '<div class="feedback '+(right?"good":"bad")+'">'+head+'<br>'+q.trick+'</div>'+
+    '<button class="nextbtn" id="nextBtn">'+(game.idx>=9 ? "Result Dekho →" : "Agla Sawal →")+'</button>';
+  $("nextBtn").onclick = advance;
+  $("nextBtn").focus();
+}
+
+function advance(){
+  if(!game) return;
+  if(game.idx >= 9){ finishRound(); }
+  else { game.idx++; nextQuestion(); }
+}
+
+/* ---------- Ads (guarded; standalone preview me skip) ---------- */
+function requestAd(kind){
+  return new Promise(function(resolve){
+    if(!SDK || !SDK.ads){ resolve(false); return; }
+    var fn = kind==="rewarded" ? SDK.ads.requestRewardedAd : SDK.ads.requestInterstitialAd;
+    if(typeof fn !== "function"){ resolve(false); return; }
+    var done=false;
+    var timer=setTimeout(function(){ if(!done){done=true;resolve(false);} }, 8000);
+    try{
+      var p = fn.call(SDK.ads);
+      if(p && p.then) p.then(function(v){ if(!done){done=true;clearTimeout(timer);resolve(v===true);} },
+                             function(){ if(!done){done=true;clearTimeout(timer);resolve(false);} });
+      else { clearTimeout(timer); resolve(false); }
+    }catch(e){ clearTimeout(timer); resolve(false); }
+  });
+}
+
+$("hintBtn").onclick = function(){
+  if(!game || game.answered || game.hintUsed || game.paused) return;
+  var hb = $("hintBtn"); hb.disabled = true; hb.textContent = "Ad load ho raha hai…";
+  requestAd("rewarded").then(function(ok){
+    if(!game || game.answered) return;
+    if(ok){
+      game.hintUsed = true;
+      var q = game.questions[game.idx];
+      var wrong = [0,1,2,3].filter(function(i){ return i!==q.answer; });
+      shuffle(wrong).slice(0,2).forEach(function(i){
+        var el = $("optRow").children[i];
+        el.disabled = true; el.classList.add("dim");
+        el.innerHTML = '<span class="key">✕</span>—';
+      });
+      hb.textContent = "💡 Hint mil gaya!";
+      $("hintNote").textContent = "2 galat option hat gaye — ab 50-50 hai!";
+    }else{
+      hb.disabled = false;
+      hb.textContent = "💡 Ad dekho, Hint lo (2 galat option hatenge)";
+      $("hintNote").textContent = "Hint abhi uplabdh nahi hai — bina hint ke try karo, tum kar sakte ho!";
+    }
+  });
+};
+
+/* ---------- Finish ---------- */
+function earnBadge(id, list){
+  if(save.badges.indexOf(id) < 0){ save.badges.push(id); list.push(id); }
+}
+function finishRound(){
+  stopTimer();
+  var g = game;
+  /* Interstitial sirf round ke end par, result se pehle */
+  requestAd("interstitial").then(function(){ showResult(g); });
+}
+function showResult(g){
+  var newBadges = [];
+  var xpGained = g.correct*10 + (g.mode==="daily" ? 30 : g.level*10);
+  save.xp += xpGained;
+  save.totalCorrect += g.correct;
+  save.hasPlayed = true;
+  if(save.roundsDate !== todayKey()){ save.roundsDate = todayKey(); save.roundsToday = 0; }
+  save.roundsToday++;
+  if(g.score > save.bestScore) save.bestScore = g.score;
+  earnBadge("first", newBadges);
+  if(g.bestStreak >= 5) earnBadge("streak5", newBadges);
+  if(save.totalCorrect >= 100) earnBadge("correct100", newBadges);
+
+  var note = "";
+  if(g.mode === "daily"){
+    if(g.score > save.dailyBest) save.dailyBest = g.score;
+    if(save.lastDailyDate !== todayKey()){
+      save.dailyStreak = (save.lastDailyDate === yesterdayKey()) ? save.dailyStreak+1 : 1;
+      save.lastDailyDate = todayKey();
+    }
+    earnBadge("daily", newBadges);
+    if(save.dailyStreak >= 3) earnBadge("streak3d", newBadges);
+    if(save.dailyStreak >= 7) earnBadge("streak7d", newBadges);
+    note = "Daily Challenge complete! Streak: "+save.dailyStreak+" din 🔥 Kal naye sawal milenge — streak todna mat!";
+  }else if(g.level < 3){
+    if(g.correct >= 5 && save.unlockedLevel < g.level+1){
+      save.unlockedLevel = g.level+1;
+      earnBadge("level"+(g.level+1), newBadges);
+      note = "🎉 Level "+(g.level+1)+" ("+LEVELS[g.level+1].title+") unlock ho gaya! Home se chuno aur aage badho.";
+    }else if(g.correct === 4 && save.unlockedLevel < g.level+1){
+      note = "Bas 1 aur sahi hota to Level "+(g.level+1)+" unlock ho jata! Ek round aur khelo — ho jayega.";
+    }else if(save.unlockedLevel < g.level+1){
+      note = "Level "+(g.level+1)+" unlock karne ke liye is level me 5+ sahi chahiye. Tricks yaad karke phir try karo!";
+    }else{
+      note = "Level "+(g.level+1)+" pehle se unlock hai — wahan jaakar bade points kamao!";
+    }
+  }else{
+    note = g.correct>=8 ? "Hard level par ye score — tum to Topper material ho! 👑"
+                         : "Hard level asaan nahi hota. Tricks revise karke phir aao!";
+  }
+  persist();
+  if(SDK && SDK.engagement && SDK.engagement.sendScore)
+    sdkCall(function(){ SDK.engagement.sendScore({value:g.score}); });
+
+  var title, emoji;
+  if(g.correct>=9){ title="Shandaar! Maths Star!"; emoji="🏆"; }
+  else if(g.correct>=7){ title="Bahut Badhiya!"; emoji="🎉"; }
+  else if(g.correct>=5){ title="Achha Khela!"; emoji="👏"; }
+  else if(g.correct>=3){ title="Koshish Achhi Thi!"; emoji="💪"; }
+  else { title="Har Topper Yahi Se Shuru Karta Hai"; emoji="🌱"; }
+  $("resEmoji").textContent = emoji;
+  $("resTitle").textContent = title;
+  $("resScore").textContent = g.score;
+  $("resSub").textContent = g.modeLabel + " · Rank: " + rankOf(save.xp).rank.name;
+  $("resCorrect").textContent = g.correct + "/10";
+  $("resXP").textContent = "+" + xpGained;
+  $("resBest").textContent = save.bestScore;
+  $("resNote").textContent = note;
+  var rb = $("resBadges"); rb.innerHTML = "";
+  newBadges.forEach(function(id){
+    var bd = BADGES.filter(function(x){return x.id===id;})[0];
+    var d = document.createElement("div");
+    d.className = "newbadge";
+    d.textContent = "Naya Badge mila: " + (bd ? bd.label : id);
+    rb.appendChild(d);
+  });
+  $("againBtn").textContent = g.mode==="daily" ? "↻ Daily Phir Khelo" : "↻ Phir Khelo";
+  show("resultScreen");
+  game = g; /* again/daily buttons ke liye mode yaad rakho */
+}
+
+/* ---------- Buttons / keyboard ---------- */
+$("playBtn").onclick = function(){ beep(660,.08); startRound("level"); };
+$("dailyBtn").onclick = function(){ beep(660,.08); startRound("daily"); };
+$("againBtn").onclick = function(){ startRound(game && game.mode==="daily" ? "daily" : "level"); };
+$("resDailyBtn").onclick = function(){ startRound("daily"); };
+$("homeBtn").onclick = function(){ renderStart(); show("startScreen"); };
+
+function setPaused(p){
+  if(!game) return;
+  if(p && !game.paused){
+    game.paused = true;
+    game.remainingMs = Math.max(0, game.deadline - Date.now());
+    stopTimer();
+    $("pauseOverlay").classList.remove("hidden");
+  }else if(!p && game.paused){
+    game.paused = false;
+    $("pauseOverlay").classList.add("hidden");
+    if(!game.answered && !$("gameScreen").classList.contains("hidden"))
+      startTimer(game.remainingMs);
+  }
+}
+$("pauseBtn").onclick = function(){ setPaused(true); };
+$("resumeBtn").onclick = function(){ setPaused(false); };
+
+document.addEventListener("keydown", function(e){
+  if(!$("pauseOverlay").classList.contains("hidden")){
+    if(e.key==="Enter" || e.key===" "){ e.preventDefault(); setPaused(false); }
+    return;
+  }
+  if(!$("gameScreen").classList.contains("hidden") && game){
+    if(game.answered){
+      if(e.key==="Enter"){ e.preventDefault(); advance(); }
+      return;
+    }
+    var map = {"1":0,"2":1,"3":2,"4":3,"a":0,"b":1,"c":2,"d":3,"A":0,"B":1,"C":2,"D":3};
+    if(e.key in map){
+      var el = $("optRow").children[map[e.key]];
+      if(el && !el.disabled) answer(map[e.key]);
+    }
+  }else if(!$("startScreen").classList.contains("hidden") && e.key==="Enter"){
+    startRound("level");
+  }else if(!$("resultScreen").classList.contains("hidden") && e.key==="Enter"){
+    startRound(game && game.mode==="daily" ? "daily" : "level");
+  }
+});
+
+/* ---------- SDK lifecycle ---------- */
+renderStart();
+show("startScreen");
+if(SDK){
+  if(SDK.game && SDK.game.firstFrameReady) sdkCall(function(){ SDK.game.firstFrameReady(); });
+  if(SDK.system){
+    if(SDK.system.onPause) sdkCall(function(){ SDK.system.onPause(function(){ setPaused(true); }); });
+    if(SDK.system.onResume) sdkCall(function(){ SDK.system.onResume(function(){ setPaused(false); }); });
+    if(SDK.system.onAudioEnabledChange)
+      sdkCall(function(){ SDK.system.onAudioEnabledChange(function(v){ audioEnabled = !!v; }); });
+    if(SDK.system.onAudioVolumeChange)
+      sdkCall(function(){ SDK.system.onAudioVolumeChange(function(v){ audioVolume = v; }); });
+    if(SDK.system.isAudioEnabled)
+      sdkCall(function(){ audioEnabled = !!SDK.system.isAudioEnabled(); });
+  }
+  if(SDK.game && SDK.game.loadData){
+    sdkCall(function(){
+      var p = SDK.game.loadData();
+      if(p && p.then) p.then(function(data){
+        applyLoaded(data);
+        if(selectedLevel > save.unlockedLevel) selectedLevel = save.unlockedLevel;
+        renderStart();
+        if(SDK.game.gameReady) sdkCall(function(){ SDK.game.gameReady(); });
+      }, function(){
+        if(SDK.game.gameReady) sdkCall(function(){ SDK.game.gameReady(); });
+      });
+    });
+  }else if(SDK.game && SDK.game.gameReady){
+    sdkCall(function(){ SDK.game.gameReady(); });
+  }
+}
+</script>
+</body>
+</html>

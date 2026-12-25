@@ -1,0 +1,8 @@
+# Sarkari Exam Quiz Challenge
+
+Hinglish quiz games for Indian government exam aspirants, by Professional Education (@Praveensir_official on YouTube).
+
+- **Sarkari Exam Quiz Challenge** — subject select (Maths, GK, Reasoning, English, Science), 3 levels, Daily Challenge, XP, ranks and badges. Play: https://praveen071194.github.io/sarkari-exam-quiz-challenge/
+- **Maths Trick Challenge** — Maths-only quiz with a Hinglish trick after every answer. Play: https://praveen071194.github.io/sarkari-exam-quiz-challenge/maths-trick.html
+
+New question packs are added regularly; old questions always remain.

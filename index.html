@@ -1,0 +1,1342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Sarkari Exam Quiz Challenge</title>
+<script src="https://www.youtube.com/game_api/v1"></script>
+<style>
+  :root{
+    --navy:#071633; --navy2:#0b2150; --card:#102a63; --card2:#16336f;
+    --gold:#ffc233; --gold2:#ffdf7e; --ink:#ffffff; --muted:#b9c7e8;
+    --green:#22c55e; --green-bg:#0d3d27; --red:#f04444; --red-bg:#4a1620;
+    --line:rgba(255,255,255,.14); --radius:20px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    margin:0; color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:
+      radial-gradient(900px 520px at 85% -10%, rgba(255,194,51,.20), transparent 60%),
+      radial-gradient(760px 560px at -10% 110%, rgba(56,110,255,.35), transparent 60%),
+      linear-gradient(160deg,var(--navy2),var(--navy) 55%,#04102a);
+    min-height:100dvh; overflow-x:hidden;
+    padding:max(env(safe-area-inset-top,0px),10px) 14px max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px),12px);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .shell{width:min(760px,100%); margin:auto}
+  .screen{display:none}
+  .screen.active{display:block; animation:pop .28s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.screen.active{animation:none}*{transition:none!important}}
+
+  /* ---------- Start ---------- */
+  .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,194,51,.14);border:1px solid rgba(255,194,51,.5);
+    color:var(--gold2);font-weight:800;letter-spacing:.12em;font-size:12px;padding:7px 14px;border-radius:999px;text-transform:uppercase}
+  .badge i{width:8px;height:8px;border-radius:50%;background:var(--gold);display:inline-block}
+  h1{font-size:clamp(38px,8.5vw,64px);line-height:1.04;margin:16px 0 10px;font-weight:900;letter-spacing:-.01em}
+  h1 .gold{color:var(--gold)}
+  .tagline{color:var(--muted);font-size:clamp(16px,3.6vw,19px);line-height:1.5;margin:0 0 20px;max-width:34em}
+  .how{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 14px}
+  .how div{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:16px;padding:14px 12px;text-align:center}
+  .how b{display:block;font-size:clamp(20px,5vw,28px);color:var(--gold)}
+  .how span{color:var(--muted);font-size:13px;line-height:1.35;display:block;margin-top:3px}
+  .scoring{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:16px;padding:13px 16px;
+    color:var(--muted);font-size:15px;line-height:1.55;margin:0 0 16px}
+  .scoring b{color:#fff}
+  .subject-title{font-size:clamp(19px,4.6vw,23px);font-weight:900;margin:0 0 4px}
+  .subject-sub{color:var(--muted);font-size:14.5px;line-height:1.45;margin:0 0 12px}
+  .subjects{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 20px}
+  .subject{min-height:64px;border-radius:16px;cursor:pointer;text-align:left;
+    background:rgba(255,255,255,.06);border:2px solid var(--line);color:#fff;
+    padding:11px 15px;transition:border-color .12s ease,background .12s ease,transform .12s ease}
+  .subject b{display:block;font-size:17.5px;line-height:1.25}
+  .subject span{display:block;color:var(--muted);font-size:13px;line-height:1.35;margin-top:2px}
+  .subject.wide{grid-column:1 / -1}
+  .subject:hover{border-color:rgba(255,194,51,.65)}
+  .subject:active{transform:scale(.99)}
+  .subject.selected{background:rgba(255,194,51,.16);border-color:var(--gold);
+    box-shadow:0 0 0 1px var(--gold) inset}
+  .subject.selected b{color:var(--gold2)}
+  .subject.selected span{color:#ffe9ad}
+  .subject:focus-visible,.change:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  .change{width:100%;min-height:58px;margin-top:11px;border-radius:16px;cursor:pointer;
+    background:transparent;border:2px solid rgba(255,194,51,.65);color:var(--gold2);
+    font-size:19px;font-weight:900}
+  .change:hover{background:rgba(255,194,51,.12)}
+  .levels{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 8px}
+  .level{min-height:64px;border-radius:16px;cursor:pointer;text-align:center;
+    background:rgba(255,255,255,.06);border:2px solid var(--line);color:#fff;
+    padding:10px 6px;transition:border-color .12s ease,background .12s ease,transform .12s ease}
+  .level b{display:block;font-size:16.5px;line-height:1.25}
+  .level span{display:block;color:var(--muted);font-size:12.5px;line-height:1.35;margin-top:2px}
+  .level:hover{border-color:rgba(255,194,51,.65)}
+  .level:active{transform:scale(.99)}
+  .level.selected{background:rgba(255,194,51,.16);border-color:var(--gold);
+    box-shadow:0 0 0 1px var(--gold) inset}
+  .level.selected b{color:var(--gold2)}
+  .level.selected span{color:#ffe9ad}
+  .level.locked{opacity:.55}
+  .level:focus-visible,.daily:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  .level-note{color:var(--muted);font-size:13.5px;line-height:1.45;margin:0 0 18px}
+  .daily{width:100%;min-height:64px;margin-top:11px;border-radius:18px;cursor:pointer;
+    background:rgba(255,255,255,.06);border:2px solid rgba(255,194,51,.65);color:#fff;
+    padding:10px 15px;text-align:center;transition:background .12s ease,transform .12s ease}
+  .daily b{display:block;font-size:clamp(18px,4.6vw,22px);color:var(--gold2)}
+  .daily span{display:block;color:var(--muted);font-size:13.5px;line-height:1.4;margin-top:2px}
+  .daily:hover{background:rgba(255,194,51,.12)}
+  .daily:active{transform:scale(.99)}
+  .play{width:100%;min-height:66px;border:0;border-radius:18px;cursor:pointer;
+    background:linear-gradient(180deg,var(--gold2),var(--gold));color:#231a00;
+    font-size:clamp(21px,5vw,26px);font-weight:900;letter-spacing:.01em;
+    box-shadow:0 10px 28px rgba(255,194,51,.35);transition:transform .12s ease,filter .12s ease}
+  .play:hover{filter:brightness(1.05)} .play:active{transform:scale(.985)}
+  .play:focus-visible,.opt:focus-visible,.next:focus-visible,.resume:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;align-items:center;margin-top:16px;color:var(--muted);font-size:13.5px}
+  .best{color:var(--gold2);font-weight:800}
+  .credit{text-align:center;color:rgba(185,199,232,.75);font-size:13px;margin:18px 0 0;letter-spacing:.04em}
+
+  /* ---------- Quiz ---------- */
+  .pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:9px}
+  .pill{flex:1 1 auto;text-align:center;background:rgba(255,255,255,.07);border:1px solid var(--line);
+    border-radius:999px;padding:7px 10px;font-weight:800;font-size:15px;white-space:nowrap}
+  .pill small{color:var(--muted);font-weight:700;margin-right:6px;letter-spacing:.06em}
+  .pill .gold{color:var(--gold)}
+  .bar{height:10px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden}
+  .bar>i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#3b82f6,var(--gold));transition:width .35s ease}
+  .timerrow{display:flex;align-items:center;gap:12px;margin:8px 0 12px}
+  .timerrow .bar{flex:1;height:12px}
+  #timerFill{background:var(--gold);transition:width .1s linear}
+  #timerFill.low{background:var(--red)}
+  #timerNum{font-weight:900;font-size:20px;min-width:52px;text-align:right;font-variant-numeric:tabular-nums}
+  #timerNum.low{color:#ff7b7b}
+  .card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);
+    border-radius:var(--radius);padding:clamp(16px,3.5vw,26px);box-shadow:0 18px 44px rgba(0,0,0,.35)}
+  .cat{color:var(--gold);font-weight:900;letter-spacing:.14em;text-transform:uppercase;font-size:12.5px;margin:0 0 7px}
+  #question{font-size:clamp(22px,5.2vw,33px);line-height:1.28;font-weight:800;margin:0 0 15px}
+  .opts{display:grid;grid-template-columns:1fr;gap:8px}
+  @media (min-width:640px) and (orientation:landscape){.opts{grid-template-columns:1fr 1fr}}
+  .opt{display:flex;align-items:center;gap:13px;width:100%;min-height:58px;text-align:left;cursor:pointer;
+    background:rgba(255,255,255,.07);border:2px solid var(--line);border-radius:16px;color:#fff;
+    font-size:clamp(17px,4.2vw,20px);font-weight:700;padding:8px 15px;line-height:1.3;
+    transition:border-color .12s ease,background .12s ease,transform .12s ease}
+  .opt:hover:not(:disabled){border-color:rgba(255,194,51,.7);background:rgba(255,255,255,.11)}
+  .opt:active:not(:disabled){transform:scale(.99)}
+  .opt .key{flex:0 0 auto;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;
+    background:rgba(255,194,51,.16);color:var(--gold2);font-weight:900;font-size:16px}
+  .opt:disabled{cursor:default;opacity:.92}
+  .opt.correct{background:var(--green-bg);border-color:var(--green)}
+  .opt.correct .key{background:var(--green);color:#04150a}
+  .opt.wrong{background:var(--red-bg);border-color:var(--red)}
+  .opt.wrong .key{background:var(--red);color:#fff}
+  .opt.dim{opacity:.45}
+  .feedback{display:none;margin-top:12px;border-radius:16px;padding:12px 16px;border:1px solid var(--line);background:rgba(255,255,255,.06)}
+  .feedback.show{display:block;animation:pop .25s ease}
+  .feedback h2{margin:0 0 5px;font-size:20px}
+  .feedback h2.good{color:#5eeaa0}.feedback h2.bad{color:#ff9a9a}
+  .feedback p{margin:0;color:var(--muted);font-size:16px;line-height:1.55}
+  .feedback .pts{color:var(--gold2);font-weight:800}
+  .next{display:none;width:100%;min-height:56px;margin-top:11px;border:0;border-radius:16px;cursor:pointer;
+    background:linear-gradient(180deg,var(--gold2),var(--gold));color:#231a00;font-size:20px;font-weight:900;
+    box-shadow:0 8px 22px rgba(255,194,51,.3)}
+  .next.show{display:block;animation:pop .25s ease}
+  .hintrow{display:flex;align-items:center;gap:11px;flex-wrap:wrap;margin-top:11px}
+  .hint{min-height:44px;padding:8px 17px;border-radius:999px;cursor:pointer;background:transparent;
+    border:2px solid rgba(255,194,51,.65);color:var(--gold2);font-size:15.5px;font-weight:800}
+  .hint:hover:not(:disabled){background:rgba(255,194,51,.12)}
+  .hint:disabled{opacity:.45;cursor:default}
+  .hint:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  .hintnote{color:var(--muted);font-size:14px;line-height:1.45;flex:1 1 180px}
+  .opt.eliminated{opacity:.32}
+  .opt.eliminated span:last-child{text-decoration:line-through}
+  .keys{text-align:center;color:rgba(185,199,232,.7);font-size:13px;margin:14px 0 0}
+  @media (hover:none){.keys{display:none}}
+
+  /* ---------- Result ---------- */
+  .result{text-align:center}
+  .tick{width:84px;height:84px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;
+    background:rgba(255,194,51,.14);border:2px solid var(--gold);color:var(--gold);font-size:42px;font-weight:900}
+  .result h1{font-size:clamp(34px,8vw,52px);margin:0 0 8px}
+  .result .done{color:var(--muted);font-size:17px;line-height:1.55;margin:0 auto 8px;max-width:30em}
+  .final{font-size:clamp(58px,15vw,92px);font-weight:900;color:var(--gold);line-height:1.05;margin:8px 0 2px;font-variant-numeric:tabular-nums}
+  .final-label{color:var(--muted);letter-spacing:.16em;text-transform:uppercase;font-size:12.5px;font-weight:800;margin:0 0 20px}
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:0 0 18px}
+  @media (min-width:560px){.stats{grid-template-columns:repeat(4,1fr)}}
+  .stats div{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:16px;padding:15px 8px}
+  .stats b{display:block;font-size:26px;color:#fff}
+  .stats span{color:var(--muted);font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;font-weight:700}
+  .cheer{font-size:clamp(18px,4.6vw,22px);font-weight:800;line-height:1.45;margin:0 0 22px}
+
+  /* ---------- Paused ---------- */
+  .paused{position:fixed;inset:0;background:rgba(3,10,28,.82);display:none;place-items:center;z-index:20;padding:20px}
+  .paused.show{display:grid}
+  .paused .box{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px 26px;text-align:center;max-width:380px;width:100%}
+  .paused h2{margin:0 0 8px;font-size:28px}
+  .paused p{color:var(--muted);line-height:1.55;margin:0 0 20px}
+  .resume{width:100%;min-height:58px;border:0;border-radius:15px;cursor:pointer;
+    background:linear-gradient(180deg,var(--gold2),var(--gold));color:#231a00;font-size:19px;font-weight:900}
+
+  /* ---------- First-time / returning / XP / badges / goal ---------- */
+  .welcome{background:linear-gradient(180deg,rgba(255,194,51,.20),rgba(255,194,51,.08));
+    border:2px solid var(--gold);border-radius:20px;padding:18px;margin:0 0 16px}
+  .welcome h2{margin:0 0 6px;font-size:clamp(22px,5.4vw,29px);line-height:1.2}
+  .welcome p{color:#ffe9ad;font-size:15.5px;line-height:1.55;margin:0 0 13px}
+  .welcome ul{margin:0 0 15px;padding-left:20px;color:var(--muted);font-size:14.5px;line-height:1.65}
+  .starter{width:100%;min-height:64px;border:0;border-radius:17px;cursor:pointer;
+    background:linear-gradient(180deg,var(--gold2),var(--gold));color:#231a00;
+    font-size:clamp(20px,5vw,25px);font-weight:900;box-shadow:0 10px 28px rgba(255,194,51,.4);
+    }
+  .starter small{display:block;font-size:13.5px;font-weight:800;margin-top:2px}
+  .returning{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:18px;
+    padding:15px 17px;margin:0 0 14px}
+  .returning h2{margin:0 0 5px;font-size:21px}
+  .returning p{color:var(--muted);font-size:14.5px;line-height:1.55;margin:0}
+  .returning b{color:var(--gold2)}
+  .daily.highlight{background:rgba(255,194,51,.18);border-color:var(--gold);
+    box-shadow:0 0 0 1px var(--gold) inset,0 8px 24px rgba(255,194,51,.25)}
+  .bankline{text-align:center;color:rgba(185,199,232,.85);font-size:13px;line-height:1.5;margin:12px 0 0}
+  .rankbox{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:18px;
+    padding:15px 17px;margin:16px 0 12px}
+  .ranktop{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .ranktop b{font-size:20px;color:var(--gold2)}
+  .ranktop span{color:var(--muted);font-size:13.5px;font-weight:700}
+  .rankbar{height:12px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden;margin:10px 0 7px}
+  .rankbar>i{display:block;height:100%;width:0;border-radius:999px;
+    background:linear-gradient(90deg,#3b82f6,var(--gold));transition:width .5s ease}
+  .ranknext{color:var(--muted);font-size:13.5px;margin:0}
+  .goal{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:rgba(255,255,255,.06);
+    border:1px solid var(--line);border-radius:16px;padding:13px 16px;margin:0 0 16px}
+  .goal b{font-size:16px}
+  .goal .dots{display:flex;gap:7px}
+  .goal .dot{width:20px;height:20px;border-radius:50%;border:2px solid rgba(255,194,51,.7)}
+  .goal .dot.done{background:var(--gold)}
+  .goal span{color:var(--muted);font-size:13.5px}
+  .badges{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:0 0 6px}
+  @media (max-width:520px){.badges{grid-template-columns:repeat(2,1fr)}}
+  .badgeitem{text-align:center;border-radius:15px;padding:12px 7px;border:1.5px solid var(--line);
+    background:rgba(255,255,255,.04);color:var(--muted);opacity:.55}
+  .badgeitem .ic{display:block;font-size:25px;line-height:1.25}
+  .badgeitem b{display:block;font-size:13px;line-height:1.3;margin-top:3px}
+  .badgeitem span{display:block;font-size:11.5px;line-height:1.35;margin-top:2px}
+  .badgeitem.earned{opacity:1;color:#ffe9ad;border-color:var(--gold);background:rgba(255,194,51,.13)}
+  .badgeitem.earned b{color:var(--gold2)}
+  .combo{display:none;text-align:center;font-weight:900;font-size:clamp(19px,5vw,25px);
+    color:var(--gold);margin:0 0 11px;animation:pop .25s ease}
+  .combo.show{display:block}
+  .xpgain{font-size:clamp(20px,5vw,26px);font-weight:900;color:var(--gold2);margin:0 0 6px}
+  .xpdetail{color:var(--muted);font-size:14.5px;line-height:1.55;margin:0 0 16px}
+  .newbadges{margin:0 0 18px}
+  .newbadges .nb{display:inline-block;background:rgba(255,194,51,.16);border:1.5px solid var(--gold);
+    color:var(--gold2);font-weight:900;border-radius:999px;padding:9px 16px;margin:4px;font-size:15.5px;
+    animation:pop .3s ease}
+  #confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:15}
+  #confetti i{position:absolute;top:-14px;width:9px;height:15px;border-radius:2px;opacity:.95;
+    animation:confettiFall 2.8s ease-in forwards}
+  @keyframes confettiFall{to{transform:translateY(108vh) rotate(680deg);opacity:.15}}
+  @media (prefers-reduced-motion:reduce){#confetti{display:none}}
+
+  @media (max-height:640px){
+    h1{font-size:clamp(30px,7vh,44px);margin:10px 0 6px}
+    .tagline{margin-bottom:12px;font-size:15px}
+    .how div{padding:9px 8px}.scoring{padding:10px 14px;margin-bottom:11px;font-size:14px}
+    .subjects{margin-bottom:14px;gap:8px}.subject{min-height:52px;padding:8px 12px}
+    .subject-sub{margin-bottom:8px}.play{min-height:56px}
+    #question{font-size:clamp(20px,4.6vh,28px);margin-bottom:13px}
+    .opt{min-height:54px;padding:9px 14px}
+    .card{padding:16px}.tick{width:62px;height:62px;font-size:30px;margin-bottom:10px}
+    .final{font-size:clamp(44px,11vh,64px)}
+  }
+</style>
+</head>
+<body>
+<main class="shell">
+
+  <!-- START -->
+  <section class="screen active" id="startScreen" aria-label="Start screen">
+    <span class="badge"><i></i> Quiz Challenge</span>
+    <h1>Sarkari Exam<br /><span class="gold">Quiz Challenge</span></h1>
+    <p class="tagline">SSC, Banking, Railway, Police aur State exams ki taiyaari — chhote-chhote sawalon ke saath apni speed aur accuracy test karo!</p>
+
+    <div class="welcome" id="welcomePanel" hidden>
+      <h2>Pehli baar aaye ho? Yahan se shuru karo 👋</h2>
+      <p>Swagat hai! Pehle ek aasan Starter Round khelo — phir subject, level aur roz ka Daily Challenge tumhare liye khulta jayega.</p>
+      <ul>
+        <li>10 sawal, har sawal ke 4 options — ek sahi jawab chuno</li>
+        <li>Har sawal ke liye 20 second; jaldi jawab = zyada points</li>
+        <li>Galat jawab par negative marking nahi hai, bina dare khelo</li>
+      </ul>
+      <button class="starter" id="starterBtn" type="button">★ Starter Round Shuru Karo<small>Mixed Subject · Level 1 Easy · 10 Sawal</small></button>
+    </div>
+
+    <div class="returning" id="returnPanel" hidden>
+      <h2>Wapas swagat hai! 🎉</h2>
+      <p id="returnText"></p>
+    </div>
+
+    <div class="how" aria-label="How to play">
+      <div><b>10</b><span>Questions<br />per round</span></div>
+      <div><b id="howTime">20s</b><span>Time for<br />each question</span></div>
+      <div><b>4</b><span>Options —<br />ek sahi jawab</span></div>
+    </div>
+
+    <p class="scoring" id="scoringText">Har sahi jawab par <b>100 points</b>, jaldi jawab dene par <b>time bonus</b> (har bache hue second ke 5 points), aur lagatar sahi jawabon par <b>streak bonus</b> milega. Galat jawab par koi negative marking nahi hai!</p>
+
+    <h2 class="subject-title">Subject Select Karo</h2>
+    <p class="subject-sub">Ek subject chuno — round ke saare 10 sawal usi subject ke honge. Mixed me har subject se 2-2 sawal aayenge.</p>
+    <div class="subjects" id="subjects" role="group" aria-label="Subject select karo">
+      <button class="subject wide selected" type="button" data-subject="mixed" aria-pressed="true"><b>★ Mixed (Sab Subject)</b><span>Maths, GK, Reasoning, English, Science — sab mila ke</span></button>
+      <button class="subject" type="button" data-subject="Maths Trick" aria-pressed="false"><b>Maths Trick</b><span>Percentage, SI, average, speed tricks</span></button>
+      <button class="subject" type="button" data-subject="GK India" aria-pressed="false"><b>GK India</b><span>Samvidhan, rajdhani, Bharat ke tathya</span></button>
+      <button class="subject" type="button" data-subject="Reasoning" aria-pressed="false"><b>Reasoning</b><span>Series, coding, disha, odd one out</span></button>
+      <button class="subject" type="button" data-subject="English" aria-pressed="false"><b>English</b><span>Synonym, antonym, grammar, spelling</span></button>
+      <button class="subject wide" type="button" data-subject="Science" aria-pressed="false"><b>Science</b><span>Physics, chemistry, biology basics</span></button>
+    </div>
+
+    <h2 class="subject-title">Level Select Karo</h2>
+    <p class="subject-sub">Level badhne par sawal mushkil, samay kam aur points zyada milenge.</p>
+    <div class="levels" id="levels" role="group" aria-label="Level select karo">
+      <button class="level selected" type="button" data-level="1" aria-pressed="true"><b>Level 1</b><span>Easy · 20s · 100 pts</span></button>
+      <button class="level locked" type="button" data-level="2" aria-pressed="false"><b>🔒 Level 2</b><span>Medium · 15s · 150 pts</span></button>
+      <button class="level locked" type="button" data-level="3" aria-pressed="false"><b>🔒 Level 3</b><span>Hard · 10s · 200 pts</span></button>
+    </div>
+    <p class="level-note" id="levelNote">Level 2 kholne ke liye Level 1 ke kisi round mein kam se kam 5/10 sahi jawab do. Level 3 ke liye Level 2 mein 5/10 chahiye.</p>
+
+    <button class="play" id="playBtn" type="button">▶&nbsp; Play Karo · Mixed</button>
+    <button class="daily" id="dailyBtn" type="button"><b>★ Aaj Ka Daily Challenge</b><span id="dailyInfo">Aaj ke 10 mixed sawal — sabke liye ek jaise</span></button>
+
+    <div class="rankbox" aria-label="Tumhara rank aur XP">
+      <div class="ranktop"><b id="rankTitle">★ Beginner</b><span id="xpText">0 XP</span></div>
+      <div class="rankbar" aria-hidden="true"><i id="rankFill"></i></div>
+      <p class="ranknext" id="rankNext"></p>
+    </div>
+
+    <div class="goal" aria-label="Aaj ka goal">
+      <b>Aaj ka goal: 3 round</b>
+      <span class="dots" id="goalDots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></span>
+      <span id="goalText"></span>
+    </div>
+
+    <h2 class="subject-title">Tumhare Badges</h2>
+    <p class="subject-sub">Khelte jao, badges jeette jao — sunehra matlab mil gaya!</p>
+    <div class="badges" id="badges"></div>
+    <p class="bankline" id="bankLine"></p>
+
+    <div class="meta">
+      <span class="best" id="bestLine" hidden>★ Best Score: <span id="bestStart">0</span></span>
+      <span>Keyboard: 1–4 ya A–D se jawab do</span>
+    </div>
+    <p class="credit">Professional Education</p>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="screen" id="quizScreen" aria-label="Quiz">
+    <div class="pills">
+      <span class="pill"><small>QUESTION</small><span id="qCount">1 / 10</span></span>
+      <span class="pill"><small>STREAK</small><span class="gold" id="streakVal">★ 0</span></span>
+      <span class="pill"><small>SCORE</small><span class="gold" id="scoreVal">0</span></span>
+    </div>
+    <p class="combo" id="combo" aria-live="polite"></p>
+    <div class="bar" aria-hidden="true"><i id="progressFill"></i></div>
+    <div class="timerrow">
+      <div class="bar" aria-hidden="true"><i id="timerFill"></i></div>
+      <span id="timerNum" aria-label="Time remaining">20s</span>
+    </div>
+
+    <div class="card">
+      <p class="cat" id="qCat">GK India</p>
+      <h2 id="question">Question</h2>
+      <div class="opts" id="opts"></div>
+      <div class="hintrow" id="hintRow">
+        <button class="hint" id="hintBtn" type="button">★ Ad dekho, Hint lo</button>
+        <span class="hintnote" id="hintNote" aria-live="polite">Optional hai — ad dekhne par 2 galat options hat jayenge.</span>
+      </div>
+      <div class="feedback" id="feedback" aria-live="polite">
+        <h2 id="fbTitle"></h2>
+        <p id="fbText"></p>
+      </div>
+      <button class="next" id="nextBtn" type="button">Next Question →</button>
+    </div>
+    <p class="keys">Keys 1–4 / A–D = jawab &nbsp;·&nbsp; Enter = next</p>
+  </section>
+
+  <!-- RESULT -->
+  <section class="screen result" id="resultScreen" aria-label="Result">
+    <div class="tick" aria-hidden="true">✓</div>
+    <h1 id="resultTitle">Round Complete!</h1>
+    <p class="done">Is round ke saare 10 questions khatm ho gaye — ab is round mein koi question bacha nahi hai. Naya round khelne ke liye Play Again dabao.</p>
+    <div class="final" id="finalScore">0</div>
+    <p class="final-label">Final Score</p>
+    <div class="stats">
+      <div><b id="statCorrect">0/10</b><span>Sahi Jawab</span></div>
+      <div><b id="statStreak">0</b><span>Best Streak</span></div>
+      <div><b id="statAcc">0%</b><span>Accuracy</span></div>
+      <div><b id="statBest">0</b><span>Best Score</span></div>
+    </div>
+    <p class="xpgain" id="xpGain"></p>
+    <p class="xpdetail" id="xpDetail"></p>
+    <div class="newbadges" id="newBadges"></div>
+    <div class="rankbox" style="text-align:left" aria-label="Tumhara rank aur XP">
+      <div class="ranktop"><b id="resultRankTitle">★ Beginner</b><span id="resultXpText">0 XP</span></div>
+      <div class="rankbar" aria-hidden="true"><i id="resultRankFill"></i></div>
+      <p class="ranknext" id="resultRankNext"></p>
+    </div>
+    <p class="cheer" id="cheer"></p>
+    <button class="play" id="againBtn" type="button">↻&nbsp; Play Again — Naya Round</button>
+    <button class="change" id="resultDailyBtn" type="button">★ Aaj Ka Daily Challenge</button>
+    <button class="change" id="changeBtn" type="button">Subject Badlo</button>
+    <p class="credit">Professional Education</p>
+  </section>
+</main>
+
+<div id="confetti" aria-hidden="true"></div>
+<div class="paused" id="pausedOverlay" role="dialog" aria-label="Game paused">
+  <div class="box">
+    <h2>⏸ Paused</h2>
+    <p>Game ruk gaya hai aur timer bhi pause hai. Jab ready ho, Resume dabakar wahin se aage badho.</p>
+    <button class="resume" id="resumeBtn" type="button">Resume Karo</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ================= Question packs (daily-update structure) =================
+     Naya daily update jodne ke liye: QUESTION_PACKS ke END mein ek naya pack
+     object append kar do (id, added date, label, questions). Purane packs
+     kabhi delete mat karo — pehle din ke sawal hamesha game mein rehte hain.
+     Daily Challenge sabse naye pack ke sawalon ko pehle chun-ta hai.
+     a = index of correct option in the list as written;
+     options are shuffled every round. */
+  var QUESTION_PACKS = [
+    {
+      id: "initial",
+      added: "2026-12-25",
+      label: "Initial Pack",
+      questions: [
+    /* Maths Trick */
+    {c:"Maths Trick", q:"15% of 200 kitna hoga?", o:["20","25","30","35"], a:2, e:"Trick: 200 ka 10% = 20 aur 5% = 10, dono jodo to 30.", d:1},
+    {c:"Maths Trick", q:"99 × 7 = ?", o:["683","693","703","679"], a:1, e:"Trick: 99 ko (100 − 1) samjho — 700 − 7 = 693.", d:2},
+    {c:"Maths Trick", q:"480 ka 25% kitna hai?", o:["100","110","120","140"], a:2, e:"25% matlab chautha hissa — 480 ÷ 4 = 120.", d:1},
+    {c:"Maths Trick", q:"√144 (square root of 144) kya hai?", o:["11","12","14","16"], a:1, e:"12 × 12 = 144, isliye √144 = 12.", d:1},
+    {c:"Maths Trick", q:"₹1,000 par 10% saalana byaj se 2 saal ka Simple Interest kitna hoga?", o:["₹100","₹150","₹200","₹210"], a:2, e:"Formula SI = P×R×T/100 = 1000×10×2/100 = ₹200.", d:2},
+    {c:"Maths Trick", q:"10, 20 aur 30 ka average kitna hai?", o:["15","20","25","30"], a:1, e:"Average = kul yog ÷ sankhya = 60 ÷ 3 = 20.", d:1},
+    {c:"Maths Trick", q:"12 × 15 = ?", o:["160","170","180","190"], a:2, e:"Trick: 12×10 = 120 aur 12×5 = 60, kul 180.", d:2},
+    {c:"Maths Trick", q:"100 ka 3/4 (three-fourth) kitna hota hai?", o:["65","70","75","80"], a:2, e:"100 ÷ 4 = 25, phir 25 × 3 = 75.", d:1},
+
+    /* GK India */
+    {c:"GK India", q:"Arunachal Pradesh ki rajdhani (capital) kya hai?", o:["Kohima","Itanagar","Aizawl","Imphal"], a:1, e:"Arunachal Pradesh ki rajdhani Itanagar hai.", d:3},
+    {c:"GK India", q:"Bharat ke pehle Rashtrapati (first President) kaun the?", o:["Dr. S. Radhakrishnan","Dr. Rajendra Prasad","Dr. A.P.J. Abdul Kalam","V. V. Giri"], a:1, e:"Dr. Rajendra Prasad Bharat ke sabse pehle Rashtrapati the.", d:1},
+    {c:"GK India", q:"ISRO ka mukhyalaya (headquarters) kahan hai?", o:["Sriharikota","Hyderabad","Bengaluru","Thiruvananthapuram"], a:2, e:"ISRO ka headquarters Bengaluru, Karnataka mein hai.", d:2},
+    {c:"GK India", q:"Bharat mein kul kitne rajya (states) hain?", o:["27","28","29","30"], a:1, e:"Bharat mein is samay kul 28 rajya hain.", d:2},
+    {c:"GK India", q:"Bharat ka rashtriya pashu (national animal) kaun sa hai?", o:["Sher (Lion)","Hathi (Elephant)","Bengal Tiger","Hiran (Deer)"], a:2, e:"Bengal Tiger Bharat ka rashtriya pashu hai.", d:1},
+    {c:"GK India", q:"Bharat ke andar behne wali sabse lambi nadi kaun si hai?", o:["Yamuna","Godavari","Ganga","Brahmaputra"], a:2, e:"Ganga Bharat ke andar sabse lambi doori tak behti hai.", d:2},
+    {c:"GK India", q:"Japan ki mudra (currency) kya hai?", o:["Won","Yuan","Yen","Ringgit"], a:2, e:"Japan ki currency Yen hai — exam mein aksar poochha jata hai.", d:2},
+    {c:"GK India", q:"Bharat ka Samvidhan (Constitution) kab apnaya gaya tha?", o:["15 August 1947","26 November 1949","26 January 1950","2 October 1949"], a:1, e:"Samvidhan 26 Nov 1949 ko apnaya gaya, 26 Jan 1950 se lagu hua.", d:3},
+
+    /* Reasoning */
+    {c:"Reasoning", q:"Series poori karo: 2, 4, 8, 16, ?", o:["24","30","32","36"], a:2, e:"Har number dugna ho raha hai — 16 × 2 = 32.", d:1},
+    {c:"Reasoning", q:"Odd one out — kaun alag hai?", o:["Aam (Mango)","Kela (Banana)","Seb (Apple)","Gajar (Carrot)"], a:3, e:"Baaki teen phal hain, gajar ek sabzi hai.", d:1},
+    {c:"Reasoning", q:"Agar A = 1, B = 2, C = 3 … to CAT = ?", o:["22","23","24","25"], a:2, e:"C=3, A=1, T=20 — kul jod 3+1+20 = 24.", d:2},
+    {c:"Reasoning", q:"Aap Uttar (North) ki taraf munh karke khade ho. Dahine (right) mude to kis disha mein hoge?", o:["Paschim (West)","Purab (East)","Dakshin (South)","Uttar (North)"], a:1, e:"North se right mudne par East (Purab) disha aati hai.", d:2},
+    {c:"Reasoning", q:"Aaj Somvaar (Monday) hai, to parson (day after tomorrow) kya hoga?", o:["Mangalvaar (Tuesday)","Budhvaar (Wednesday)","Guruvaar (Thursday)","Shanivaar (Saturday)"], a:1, e:"Monday ke baad Tuesday, uske baad Wednesday.", d:1},
+    {c:"Reasoning", q:"Series poori karo: 1, 4, 9, 16, ?", o:["20","24","25","36"], a:2, e:"Ye squares hain — 1², 2², 3², 4², isliye agla 5² = 25.", d:2},
+    {c:"Reasoning", q:"Odd one out — kaun si sankhya alag hai?", o:["3","5","7","10"], a:3, e:"Baaki sab odd numbers hain, 10 ek even number hai.", d:1},
+    {c:"Reasoning", q:"Series poori karo: 5, 10, 20, 35, ?", o:["50","55","60","45"], a:1, e:"Antar 5, 10, 15 badh raha hai — agla antar 20, to 35+20 = 55.", d:3},
+
+    /* English */
+    {c:"English", q:"Synonym of HAPPY is —", o:["Sad","Joyful","Angry","Tired"], a:1, e:"Happy ka synonym Joyful hai, dono ka matlab khush.", d:1},
+    {c:"English", q:"Antonym of HOT is —", o:["Warm","Cold","Spicy","Bright"], a:1, e:"Hot ka ulta (antonym) Cold hota hai.", d:1},
+    {c:"English", q:"Correct spelling chuno —", o:["Goverment","Governmant","Government","Govarnment"], a:2, e:"Sahi spelling hai G-O-V-E-R-N-M-E-N-T — Government.", d:3},
+    {c:"English", q:"Plural of CHILD is —", o:["Childs","Childes","Children","Childrens"], a:2, e:"Child ka plural Children hota hai, Childs galat hai.", d:2},
+    {c:"English", q:"She ___ to school every day.", o:["go","goes","going","gone"], a:1, e:"She/He/It ke saath verb mein 's/es' lagta hai — goes.", d:2},
+    {c:"English", q:"Synonym of RAPID is —", o:["Slow","Fast","Weak","Late"], a:1, e:"Rapid matlab tez — iska synonym Fast hai.", d:3},
+    {c:"English", q:"Antonym of BEGIN is —", o:["Start","Open","End","Continue"], a:2, e:"Begin matlab shuru karna, iska ulta hai End.", d:1},
+    {c:"English", q:"Past tense of GO is —", o:["Goed","Went","Gone to","Going"], a:1, e:"Go ka past tense Went hota hai — jaise 'He went home'.", d:1},
+
+    /* Science */
+    {c:"Science", q:"Paani ka chemical formula kya hai?", o:["CO₂","O₂","H₂O","NaCl"], a:2, e:"Paani H₂O hai — 2 Hydrogen aur 1 Oxygen.", d:1},
+    {c:"Science", q:"Cell ka 'powerhouse' kise kehte hain?", o:["Nucleus","Ribosome","Mitochondria","Golgi body"], a:2, e:"Mitochondria cell ko energy deta hai, isliye powerhouse kehlata hai.", d:2},
+    {c:"Science", q:"Force (bal) ki SI unit kya hai?", o:["Joule","Newton","Watt","Pascal"], a:1, e:"Force ki SI unit Newton hai — Sir Isaac Newton ke naam par.", d:2},
+    {c:"Science", q:"'Laal Grah' (Red Planet) kise kehte hain?", o:["Shukra (Venus)","Mangal (Mars)","Budh (Mercury)","Shani (Saturn)"], a:1, e:"Mangal (Mars) apne laal rang ke kaaran Red Planet kehlata hai.", d:1},
+    {c:"Science", q:"Photosynthesis mein paudhe kaun si gas chhodte hain?", o:["Carbon dioxide","Nitrogen","Oxygen","Hydrogen"], a:2, e:"Paudhe photosynthesis mein Oxygen chhodte hain.", d:2},
+    {c:"Science", q:"Samundra tal (sea level) par paani kitne °C par ubalta hai?", o:["90°C","95°C","100°C","110°C"], a:2, e:"Sea level par paani 100°C par ubalta hai.", d:1},
+    {c:"Science", q:"Ek vayask (adult) manushya ke shareer mein kul kitni haddiyan hoti hain?", o:["196","206","216","226"], a:1, e:"Adult human body mein kul 206 haddiyan hoti hain.", d:3},
+    {c:"Science", q:"Suraj ki roshni se shareer mein kaun sa Vitamin banta hai?", o:["Vitamin A","Vitamin B","Vitamin C","Vitamin D"], a:3, e:"Dhoop se shareer mein Vitamin D banta hai.", d:2},
+
+      ]
+    },
+    {
+      id: "pack-2026-12-25-b",
+      added: "2026-12-25",
+      label: "Subject Expansion",
+      questions: [
+    /* Maths Trick — aur sawal */
+    {c:"Maths Trick", q:"400 ka 45% kitna hoga?", o:["160","170","180","190"], a:2, e:"Trick: 400 ka 10% = 40, to 45% = 40 × 4.5 = 180.", d:2},
+    {c:"Maths Trick", q:"125 × 8 = ?", o:["900","1000","950","1050"], a:1, e:"125 × 8 = 1000 — ye jodi yaad kar lo, exam mein bahut kaam aati hai.", d:2},
+    {c:"Maths Trick", q:"₹800 ki cheez par 20% discount mile to kitne rupaye dene honge?", o:["₹600","₹620","₹660","₹640"], a:3, e:"20% discount = ₹160 kam, to 800 − 160 = ₹640.", d:3},
+    {c:"Maths Trick", q:"15² (15 ka square) kitna hai?", o:["215","225","235","245"], a:1, e:"15 × 15 = 225.", d:1},
+    {c:"Maths Trick", q:"Ek train 60 km/h ki speed se 2.5 ghante chale to kitni doori tay karegi?", o:["120 km","140 km","150 km","160 km"], a:2, e:"Doori = speed × samay = 60 × 2.5 = 150 km.", d:3},
+    {c:"Maths Trick", q:"Do sankhyaon ka ratio 3:4 hai aur unka yog 70 hai. Badi sankhya kaun si hai?", o:["30","35","40","45"], a:2, e:"Kul hisse 7, ek hissa = 10, badi sankhya = 4 × 10 = 40.", d:3},
+    {c:"Maths Trick", q:"36 aur 48 ka HCF (Mahasamapvartak) kya hai?", o:["6","8","12","18"], a:2, e:"36 aur 48 dono ko 12 poori tarah baantta hai, isse bada koi nahi.", d:3},
+    {c:"Maths Trick", q:"5, 10, 15, 20, 25 ka average kitna hai?", o:["12","15","18","20"], a:1, e:"Yog = 75, sankhya = 5, average = 75 ÷ 5 = 15.", d:2},
+    {c:"Maths Trick", q:"2/5 ko percentage mein badlo to kitna hoga?", o:["25%","30%","50%","40%"], a:3, e:"2/5 × 100 = 40%.", d:3},
+    {c:"Maths Trick", q:"₹5,000 par 8% saalana byaj se 1 saal ka Simple Interest kitna hoga?", o:["₹300","₹350","₹400","₹450"], a:2, e:"SI = 5000 × 8 × 1 / 100 = ₹400.", d:3},
+    {c:"Maths Trick", q:"25 × 24 = ?", o:["500","550","600","650"], a:2, e:"Trick: 25 × 4 = 100 aur 24 = 4 × 6, to 100 × 6 = 600.", d:2},
+    {c:"Maths Trick", q:"Ek dukaan-daar ₹200 mein khareed kar ₹250 mein bechta hai. Laabh % kitna hai?", o:["20%","25%","30%","50%"], a:1, e:"Laabh ₹50, laabh % = 50/200 × 100 = 25%.", d:3},
+
+    /* GK India — aur sawal */
+    {c:"GK India", q:"RBI (Reserve Bank of India) ka mukhyalaya kahan hai?", o:["New Delhi","Kolkata","Mumbai","Chennai"], a:2, e:"RBI ka headquarters Mumbai mein hai.", d:2},
+    {c:"GK India", q:"Taj Mahal kis nadi ke kinare bana hai?", o:["Yamuna","Ganga","Gomti","Saraswati"], a:0, e:"Taj Mahal Agra mein Yamuna nadi ke kinare hai.", d:1},
+    {c:"GK India", q:"Bharat ke pehle Pradhan Mantri kaun the?", o:["Sardar Patel","Lal Bahadur Shastri","Indira Gandhi","Jawaharlal Nehru"], a:3, e:"Pandit Jawaharlal Nehru Bharat ke pehle Pradhan Mantri the.", d:1},
+    {c:"GK India", q:"Duniya ka sabse bada mahadweep (continent) kaun sa hai?", o:["Africa","Asia","Europe","North America"], a:1, e:"Asia duniya ka sabse bada mahadweep hai.", d:1},
+    {c:"GK India", q:"Rashtriya Geet 'Vande Mataram' kisne likha tha?", o:["Rabindranath Tagore","Bankim Chandra Chatterjee","Sarojini Naidu","Subhas Chandra Bose"], a:1, e:"Vande Mataram Bankim Chandra Chatterjee ne likha; Tagore ne Rashtriya Gaan likha.", d:3},
+    {c:"GK India", q:"Samvidhan mein Maulik Adhikar (Fundamental Rights) kin anuchhedon (articles) mein hain?", o:["Articles 12–35","Articles 36–51","Articles 52–78","Articles 1–11"], a:0, e:"Maulik Adhikar Articles 12–35 mein hain; 36–51 Neeti Nirdeshak Tattva hain.", d:3},
+    {c:"GK India", q:"Kerala ki rajdhani kya hai?", o:["Kochi","Kozhikode","Thiruvananthapuram","Thrissur"], a:2, e:"Kerala ki rajdhani Thiruvananthapuram hai.", d:2},
+    {c:"GK India", q:"Olympic ke chinh (symbol) mein kul kitne ring (chhalle) hote hain?", o:["4","6","5","7"], a:2, e:"Olympic symbol mein 5 ring hote hain.", d:1},
+    {c:"GK India", q:"Bharat ka sabse zyada jansankhya wala rajya kaun sa hai?", o:["Maharashtra","Bihar","West Bengal","Uttar Pradesh"], a:3, e:"Uttar Pradesh Bharat ka sabse zyada jansankhya wala rajya hai.", d:1},
+    {c:"GK India", q:"United Kingdom (UK) ki mudra kya hai?", o:["Euro","Dollar","Pound Sterling","Franc"], a:2, e:"UK ki currency Pound Sterling hai.", d:2},
+    {c:"GK India", q:"Bharat mein pehli train kab chali thi?", o:["1853","1863","1873","1883"], a:0, e:"Pehli train 1853 mein Mumbai se Thane tak chali thi.", d:3},
+    {c:"GK India", q:"Lok Sabha mein nirvachit (elected) sadasya kitne hote hain?", o:["530","543","545","552"], a:1, e:"Lok Sabha mein 543 nirvachit sadasya hote hain.", d:3},
+
+    /* Reasoning — aur sawal */
+    {c:"Reasoning", q:"Series poori karo: 3, 6, 11, 18, ?", o:["25","26","27","28"], a:2, e:"Antar 3, 5, 7 badh raha hai — agla antar 9, to 18 + 9 = 27.", d:3},
+    {c:"Reasoning", q:"Book : Page :: Wall : ?", o:["Cement","Brick (Eent)","Paint","Room"], a:1, e:"Jaise book pages se banti hai, wall eenton (bricks) se banti hai.", d:2},
+    {c:"Reasoning", q:"Agar A = 1, B = 2, C = 3 … to DOG = ?", o:["24","25","26","27"], a:2, e:"D=4, O=15, G=7 — kul jod 4+15+7 = 26.", d:2},
+    {c:"Reasoning", q:"Odd one out — kaun si sankhya alag hai?", o:["2","3","5","9"], a:3, e:"2, 3, 5 prime numbers hain, 9 prime nahi hai.", d:3},
+    {c:"Reasoning", q:"Alphabet mein A ke opposite Z hota hai, to B ke opposite kya hoga?", o:["X","Y","Z","W"], a:1, e:"Opposite jodiyan: A–Z, B–Y, C–X … isliye B ka opposite Y hai.", d:3},
+    {c:"Reasoning", q:"Series poori karo: 8, 27, 64, 125, ?", o:["196","216","225","256"], a:1, e:"Ye cubes hain — 2³, 3³, 4³, 5³, isliye agla 6³ = 216.", d:3},
+    {c:"Reasoning", q:"Pita ke bhai ko kya kehte hain?", o:["Mama","Chacha / Tau","Nana","Bhanja"], a:1, e:"Pita ke bhai Chacha ya Tau hote hain; Mama maa ke bhai hote hain.", d:1},
+    {c:"Reasoning", q:"Series poori karo: Z, Y, X, W, ?", o:["U","V","T","S"], a:1, e:"Alphabet ulta chal raha hai — W ke baad V aayega.", d:1},
+    {c:"Reasoning", q:"A, B se lamba hai aur B, C se lamba hai. Sabse chhota kaun hai?", o:["A","B","C","Pata nahi chal sakta"], a:2, e:"A > B > C, isliye sabse chhota C hai.", d:2},
+    {c:"Reasoning", q:"Ghadi mein 3 baje ghante aur minute ki sui ke beech kitna kon (angle) banta hai?", o:["60°","75°","90°","120°"], a:2, e:"3 baje sui-yaan samkon par hoti hain — 90° ka kon banta hai.", d:3},
+    {c:"Reasoning", q:"Odd one out — kaun sa akshar alag hai?", o:["B","C","D","A"], a:3, e:"B, C, D consonants hain, A ek vowel hai.", d:1},
+    {c:"Reasoning", q:"Series poori karo: 1, 1, 2, 3, 5, 8, ?", o:["11","12","13","15"], a:2, e:"Har number pichhle do ka yog hai — 5 + 8 = 13.", d:3},
+
+    /* English — aur sawal */
+    {c:"English", q:"Synonym of BRAVE is —", o:["Cowardly","Courageous","Weak","Shy"], a:1, e:"Brave matlab bahadur — iska synonym Courageous hai.", d:2},
+    {c:"English", q:"Antonym of ANCIENT is —", o:["Old","Antique","Modern","Past"], a:2, e:"Ancient matlab prachin, iska ulta hai Modern.", d:3},
+    {c:"English", q:"Correct spelling chuno —", o:["Necesary","Neccessary","Necessary","Necessery"], a:2, e:"Sahi spelling hai N-E-C-E-S-S-A-R-Y — ek C, do S.", d:3},
+    {c:"English", q:"He ___ cricket yesterday.", o:["play","plays","played","playing"], a:2, e:"Yesterday matlab past tense — isliye played.", d:1},
+    {c:"English", q:"Plural of TOOTH is —", o:["Toothes","Teeth","Tooths","Teeths"], a:1, e:"Tooth ka plural Teeth hota hai.", d:2},
+    {c:"English", q:"Synonym of LARGE is —", o:["Tiny","Huge","Narrow","Short"], a:1, e:"Large matlab bada — iska synonym Huge hai.", d:1},
+    {c:"English", q:"Antonym of VICTORY is —", o:["Win","Success","Defeat","Prize"], a:2, e:"Victory matlab jeet, iska ulta hai Defeat (haar).", d:3},
+    {c:"English", q:"I ___ a student.", o:["is","am","are","be"], a:1, e:"I ke saath hamesha 'am' lagta hai — I am a student.", d:1},
+    {c:"English", q:"Neither of them ___ present in the class.", o:["were","was","are","have"], a:1, e:"Neither ke saath singular verb lagta hai — was.", d:3},
+    {c:"English", q:"Jo vyakti kavita (poem) likhta hai, use kya kehte hain?", o:["Singer","Actor","Author","Poet"], a:3, e:"Kavita likhne wale ko Poet (kavi) kehte hain.", d:2},
+    {c:"English", q:"Synonym of HONEST is —", o:["Clever","Truthful","Rude","Proud"], a:1, e:"Honest matlab imaandaar — iska synonym Truthful hai.", d:2},
+    {c:"English", q:"The cat is ___ the table. (billi mez ke neeche hai)", o:["between","beside","over","under"], a:3, e:"Neeche ke liye 'under' lagta hai — under the table.", d:2},
+
+    /* Science — aur sawal */
+    {c:"Science", q:"Suraj ke sabse paas wala grah kaun sa hai?", o:["Shukra (Venus)","Budh (Mercury)","Mangal (Mars)","Prithvi (Earth)"], a:1, e:"Budh (Mercury) Suraj ke sabse paas wala grah hai.", d:1},
+    {c:"Science", q:"Vitamin C ki kami se kaun si bimari hoti hai?", o:["Rickets","Scurvy","Beriberi","Night blindness"], a:1, e:"Vitamin C ki kami se Scurvy hota hai.", d:3},
+    {c:"Science", q:"Sadharan namak (common salt) ka chemical formula kya hai?", o:["KCl","NaCl","CaCO₃","NaOH"], a:1, e:"Namak NaCl hai — Sodium aur Chlorine se banta hai.", d:2},
+    {c:"Science", q:"Roshni (light) ki speed lagbhag kitni hai?", o:["1.5 lakh km/s","3 lakh km/s","4.5 lakh km/s","6 lakh km/s"], a:1, e:"Light ki speed lagbhag 3,00,000 km per second hai.", d:3},
+    {c:"Science", q:"Paudhon mein chlorophyll ka rang kya hota hai?", o:["Laal","Neela","Hara","Peela"], a:2, e:"Chlorophyll hara hota hai, isiliye patte hare dikhte hain.", d:1},
+    {c:"Science", q:"Manushya ke hriday (heart) mein kul kitne chamber hote hain?", o:["2","3","4","5"], a:2, e:"Human heart mein 4 chamber hote hain — 2 atria aur 2 ventricles.", d:1},
+    {c:"Science", q:"Electric current ki SI unit kya hai?", o:["Volt","Watt","Ampere","Ohm"], a:2, e:"Current ki unit Ampere hai; Volt voltage ki aur Ohm resistance ki.", d:3},
+    {c:"Science", q:"DNA ka poora naam (full form) kya hai?", o:["Deoxyribonucleic Acid","Diribonucleic Acid","Deoxyribose Acid","Dual Nucleic Acid"], a:0, e:"DNA ka full form hai Deoxyribonucleic Acid.", d:3},
+    {c:"Science", q:"Sabse halki gas kaun si hai?", o:["Oxygen","Hydrogen","Nitrogen","Helium"], a:1, e:"Hydrogen sabse halki gas hai.", d:2},
+    {c:"Science", q:"Manushya ke shareer ka samanya taapmaan lagbhag kitna hota hai?", o:["35°C","36°C","37°C","38°C"], a:2, e:"Normal body temperature lagbhag 37°C (98.6°F) hota hai.", d:1},
+    {c:"Science", q:"Din aur raat kis kaaran hote hain?", o:["Prithvi ke Suraj ke chaaron or ghumne se","Prithvi ke apni dhuri par ghumne se","Chaand ke ghumne se","Suraj ke ghumne se"], a:1, e:"Prithvi apni dhuri par ghumti hai, isiliye din-raat hote hain.", d:2},
+    {c:"Science", q:"Lohe (Iron) ka chemical symbol kya hai?", o:["Ir","In","Fe","F"], a:2, e:"Iron ka symbol Fe hai — Latin naam Ferrum se aaya hai.", d:3}
+      ]
+    }
+    /* Agla daily pack yahan append karo, jaise:
+    ,{ id:"pack-2026-12-26", added:"2026-12-26", label:"Daily Update",
+       questions:[ ...naye sawal yahan... ] } */
+  ];
+
+  /* Saare packs ke sawal ek saath — purane + naye, kuch bhi delete nahi hota */
+  var BANK = [];
+  QUESTION_PACKS.forEach(function(pack){ BANK = BANK.concat(pack.questions); });
+  var INITIAL_QUESTIONS = QUESTION_PACKS[0].questions;
+  var LATEST_PACK = QUESTION_PACKS[QUESTION_PACKS.length - 1];
+
+  var ROUND = 10;
+  var LEVELS = {
+    1:{ time:20, base:100, name:"Level 1 · Easy" },
+    2:{ time:15, base:150, name:"Level 2 · Medium" },
+    3:{ time:10, base:200, name:"Level 3 · Hard" }
+  };
+
+  /* ================= State ================= */
+  var deck = [], idx = 0, score = 0, streak = 0, bestStreak = 0,
+      correctCount = 0, bestScore = 0, answered = false,
+      remaining = 20, timerId = null, deadline = 0,
+      paused = false, audioEnabled = true, current = null,
+      hintUsed = false, adInFlight = false, finishing = false,
+      selectedSubject = "mixed", selectedLevel = 1, unlockedLevel = 1,
+      mode = "normal", roundTime = 20, roundBase = 100,
+      dailyBest = 0, dailyDate = "", dailyStreak = 0,
+      hasPlayed = false, roundsPlayed = 0, xp = 0, totalCorrect = 0,
+      earnedBadges = {}, goalDate = "", goalRounds = 0,
+      lastXpGained = 0, lastNewBadges = [];
+
+  var RANKS = [
+    { xp:0,    title:"Beginner" },
+    { xp:200,  title:"Student" },
+    { xp:500,  title:"Achiever" },
+    { xp:1000, title:"Topper" },
+    { xp:2000, title:"Sarkari Star" }
+  ];
+  var BADGES = [
+    { id:"first-round", icon:"🌱", label:"Pehla Round",        desc:"Pehla round poora karo" },
+    { id:"streak-5",    icon:"🔥", label:"5 Sahi Lagatar",     desc:"Ek round mein 5 ka streak" },
+    { id:"level-2",     icon:"⭐", label:"Level 2 Unlock",     desc:"Level 2 kholo" },
+    { id:"level-3",     icon:"🏆", label:"Level 3 Unlock",     desc:"Level 3 kholo" },
+    { id:"daily-done",  icon:"📅", label:"Daily Challenge",    desc:"Ek Daily Challenge poora karo" },
+    { id:"streak-3d",   icon:"💪", label:"3 Din Streak",       desc:"3 din lagatar Daily khelo" },
+    { id:"streak-7d",   icon:"👑", label:"7 Din Streak",       desc:"7 din lagatar Daily khelo" },
+    { id:"correct-100", icon:"🎯", label:"100 Sahi Jawab",     desc:"Kul 100 sahi jawab do" }
+  ];
+
+  function subjectLabel(){
+    return selectedSubject === "mixed" ? "Mixed" : selectedSubject;
+  }
+
+  /* Dates (player's local day) */
+  function dateStr(d){
+    var m = d.getMonth() + 1, day = d.getDate();
+    return d.getFullYear() + "-" + (m < 10 ? "0" : "") + m + "-" + (day < 10 ? "0" : "") + day;
+  }
+  function todayStr(){ return dateStr(new Date()); }
+  function yesterdayStr(){ var d = new Date(); d.setDate(d.getDate() - 1); return dateStr(d); }
+  function prettyDate(str){
+    var months = ["January","February","March","April","May","June","July",
+                  "August","September","October","November","December"];
+    var p = str.split("-");
+    return parseInt(p[2], 10) + " " + months[parseInt(p[1], 10) - 1] + " " + p[0];
+  }
+
+  var $ = function(id){ return document.getElementById(id); };
+  var screens = { start:$("startScreen"), quiz:$("quizScreen"), result:$("resultScreen") };
+
+  function show(name){
+    for (var k in screens) screens[k].classList.toggle("active", k === name);
+    window.scrollTo(0,0);
+  }
+  function shuffle(arr){
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  /* ================= YouTube Playables SDK (guarded) ================= */
+  var inPlayables = false;
+  try { inPlayables = !!(window.ytgame && ytgame.IN_PLAYABLES_ENV); } catch(e){ inPlayables = false; }
+
+  function sdk(fn){ if (!inPlayables) return; try { fn(); } catch(e){} }
+
+  function saveBest(){
+    sdk(function(){
+      ytgame.game.saveData(JSON.stringify({
+        bestScore: bestScore,
+        unlockedLevel: unlockedLevel,
+        dailyBest: dailyBest,
+        dailyDate: dailyDate,
+        dailyStreak: dailyStreak,
+        hasPlayed: hasPlayed,
+        roundsPlayed: roundsPlayed,
+        xp: xp,
+        totalCorrect: totalCorrect,
+        badges: earnedBadges,
+        goalDate: goalDate,
+        goalRounds: goalRounds
+      }));
+    });
+  }
+
+  function registerSystemHandlers(){
+    sdk(function(){
+      if (ytgame.system.onPause)  ytgame.system.onPause(function(){ pauseGame(true); });
+      if (ytgame.system.onResume) ytgame.system.onResume(function(){ pauseGame(false); });
+      if (ytgame.system.onAudioEnabledChange)
+        ytgame.system.onAudioEnabledChange(function(on){ audioEnabled = !!on; });
+      if (ytgame.system.isAudioEnabled)
+        audioEnabled = !!ytgame.system.isAudioEnabled();
+    });
+  }
+
+  function initSdk(){
+    registerSystemHandlers();
+    sdk(function(){ ytgame.game.firstFrameReady(); });
+    if (!inPlayables) return;
+    var done = function(){ sdk(function(){ ytgame.game.gameReady(); }); };
+    try {
+      var p = ytgame.game.loadData();
+      if (p && typeof p.then === "function"){
+        p.then(function(data){
+          try {
+            var parsed = data ? JSON.parse(data) : null;
+            if (parsed){
+              /* old saves only had {bestScore} — new fields default safely */
+              if (typeof parsed.bestScore === "number") bestScore = parsed.bestScore;
+              if (typeof parsed.unlockedLevel === "number")
+                unlockedLevel = Math.max(1, Math.min(3, parsed.unlockedLevel));
+              if (typeof parsed.dailyBest === "number") dailyBest = parsed.dailyBest;
+              if (typeof parsed.dailyDate === "string") dailyDate = parsed.dailyDate;
+              if (typeof parsed.dailyStreak === "number") dailyStreak = parsed.dailyStreak;
+              if (typeof parsed.hasPlayed === "boolean") hasPlayed = parsed.hasPlayed;
+              if (typeof parsed.roundsPlayed === "number") roundsPlayed = parsed.roundsPlayed;
+              if (typeof parsed.xp === "number") xp = parsed.xp;
+              if (typeof parsed.totalCorrect === "number") totalCorrect = parsed.totalCorrect;
+              if (parsed.badges && typeof parsed.badges === "object") earnedBadges = parsed.badges;
+              if (typeof parsed.goalDate === "string") goalDate = parsed.goalDate;
+              if (typeof parsed.goalRounds === "number") goalRounds = parsed.goalRounds;
+              /* Purana save (bina hasPlayed) — score/level hai to player purana hai */
+              if (!hasPlayed && (bestScore > 0 || unlockedLevel > 1 || dailyDate))
+                hasPlayed = true;
+              if (hasPlayed && roundsPlayed < 1) roundsPlayed = 1;
+            }
+          } catch(e){}
+          renderBest(); renderLevels(); renderDaily(); renderPlayer(); done();
+        }).catch(done);
+      } else { done(); }
+    } catch(e){ done(); }
+  }
+
+  /* ================= Pause ================= */
+  function pauseGame(on){
+    if (on === paused) return;
+    paused = on;
+    $("pausedOverlay").classList.toggle("show", on);
+    if (on){
+      stopTimer();
+      remaining = Math.max(0, (deadline - Date.now()) / 1000);
+    } else if (screens.quiz.classList.contains("active") && !answered && !adInFlight){
+      startTimer();
+    }
+    if (!on) $("playBtn").blur();
+  }
+  $("resumeBtn").addEventListener("click", function(){ pauseGame(false); });
+  document.addEventListener("visibilitychange", function(){
+    if (document.hidden && screens.quiz.classList.contains("active") && !answered) pauseGame(true);
+  });
+
+  /* ================= Game flow ================= */
+  function shortDate(str){
+    var months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    var p = str.split("-");
+    return parseInt(p[2], 10) + " " + months[parseInt(p[1], 10) - 1] + " " + p[0];
+  }
+  function currentRank(){
+    var r = RANKS[0], next = null;
+    for (var i = 0; i < RANKS.length; i++){
+      if (xp >= RANKS[i].xp){ r = RANKS[i]; next = RANKS[i + 1] || null; }
+    }
+    return { rank:r, next:next };
+  }
+  function renderPlayer(){
+    /* First-time vs returning */
+    $("welcomePanel").hidden = hasPlayed;
+    $("returnPanel").hidden = !hasPlayed;
+    if (hasPlayed){
+      var bits = [];
+      if (bestScore > 0) bits.push("Best Score <b>" + bestScore + "</b>");
+      bits.push("<b>Level " + unlockedLevel + "</b> tak khula hai");
+      if (dailyStreak > 0) bits.push("Daily streak <b>" + dailyStreak + " din</b>");
+      bits.push("<b>" + roundsPlayed + "</b> round khel chuke ho");
+      var dailyLine = (dailyDate === todayStr())
+        ? "Aaj ka Daily Challenge ho gaya hai — kal naye sawal aayenge, tab tak ek aur round khelo!"
+        : "★ Aaj ke naye sawal ready hain — neeche Daily Challenge tumhara intezaar kar raha hai!";
+      $("returnText").innerHTML = bits.join(" · ") + "<br />" + dailyLine;
+    }
+    $("dailyBtn").classList.toggle("highlight", hasPlayed && dailyDate !== todayStr());
+    /* Rank + XP */
+    var cr = currentRank();
+    $("rankTitle").textContent = "★ " + cr.rank.title;
+    $("xpText").textContent = xp + " XP";
+    if (cr.next){
+      var span = cr.next.xp - cr.rank.xp, doneXp = xp - cr.rank.xp;
+      $("rankFill").style.width = Math.min(100, Math.round(doneXp / span * 100)) + "%";
+      $("rankNext").textContent = "Agla rank: " + cr.next.title + " — bas " +
+        (cr.next.xp - xp) + " XP aur chahiye. Har round se XP milta hai!";
+    } else {
+      $("rankFill").style.width = "100%";
+      $("rankNext").textContent = "Sabse ooncha rank mil gaya — tum sach mein Sarkari Star ho!";
+    }
+    $("resultRankTitle").textContent = $("rankTitle").textContent;
+    $("resultXpText").textContent = $("xpText").textContent;
+    $("resultRankFill").style.width = $("rankFill").style.width;
+    $("resultRankNext").textContent = $("rankNext").textContent;
+    /* Daily goal */
+    var todayGoal = (goalDate === todayStr()) ? goalRounds : 0;
+    var dots = $("goalDots").children;
+    for (var i = 0; i < dots.length; i++)
+      dots[i].classList.toggle("done", i < Math.min(3, todayGoal));
+    $("goalText").textContent = todayGoal >= 3
+      ? "🎉 Aaj ka goal poora! Shandaar consistency!"
+      : todayGoal + "/3 round ho gaye — " + (3 - todayGoal) + " aur khelo!";
+    /* Badges */
+    var box = $("badges"); box.innerHTML = "";
+    BADGES.forEach(function(b){
+      var d = document.createElement("div");
+      d.className = "badgeitem" + (earnedBadges[b.id] ? " earned" : "");
+      d.title = b.desc;
+      var ic = document.createElement("span"); ic.className = "ic"; ic.textContent = b.icon;
+      var lb = document.createElement("b"); lb.textContent = b.label;
+      var ds = document.createElement("span"); ds.textContent = b.desc;
+      d.appendChild(ic); d.appendChild(lb); d.appendChild(ds);
+      box.appendChild(d);
+    });
+    /* Sawal bank line — pack metadata se, daily update par khud badal jayegi */
+    $("bankLine").textContent = "Sawal Bank: " + BANK.length + " sawal · Last update: " +
+      shortDate(LATEST_PACK.added) + " (" + LATEST_PACK.label + ") · Roz Daily Challenge ke sawal badalte hain, purane sawal bhi hamesha rehte hain";
+  }
+
+  function renderBest(){
+    $("bestLine").hidden = bestScore <= 0;
+    $("bestStart").textContent = bestScore;
+  }
+
+  /* Draw n questions preferring the level's difficulty, topping up
+     from adjacent difficulty only if that pool is short. */
+  function drawFrom(pool, n, level){
+    var order = [level, level - 1, level + 1, level - 2, level + 2]
+      .filter(function(d){ return d >= 1 && d <= 3; });
+    var picked = [];
+    order.forEach(function(d){
+      if (picked.length >= n) return;
+      var tier = shuffle(pool.filter(function(q){ return q.d === d; }));
+      picked = picked.concat(tier.slice(0, n - picked.length));
+    });
+    return picked;
+  }
+
+  function buildDeck(){
+    if (selectedSubject !== "mixed"){
+      /* Single subject: all 10 questions from that subject only */
+      var pool = BANK.filter(function(q){ return q.c === selectedSubject; });
+      return shuffle(drawFrom(pool, ROUND, selectedLevel));
+    }
+    /* Mixed: 2 questions from each of the 5 subjects = balanced 10 */
+    var cats = {}, picked = [];
+    BANK.forEach(function(q){ (cats[q.c] = cats[q.c] || []).push(q); });
+    Object.keys(cats).forEach(function(c){
+      picked = picked.concat(drawFrom(cats[c], 2, selectedLevel));
+    });
+    return shuffle(picked).slice(0, ROUND);
+  }
+
+  /* Daily Challenge: same 10 mixed questions for every player today,
+     seeded only by the date — changes automatically tomorrow. */
+  function buildDailyDeck(){
+    var seedStr = todayStr(), seed = 2166136261;
+    for (var i = 0; i < seedStr.length; i++){
+      seed ^= seedStr.charCodeAt(i);
+      seed = Math.imul(seed, 16777619);
+    }
+    var rng = function(){
+      seed = (seed + 0x6D2B79F5) | 0;
+      var t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+    var seededShuffle = function(arr){
+      var a = arr.slice();
+      for (var i = a.length - 1; i > 0; i--){
+        var j = Math.floor(rng() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t;
+      }
+      return a;
+    };
+    var cats = {}, picked = [];
+    BANK.forEach(function(q){ (cats[q.c] = cats[q.c] || []).push(q); });
+    /* Har subject ke 2 sawalon mein se 1 sabse naye pack se (daily freshness),
+       dusra poore bank se — kul aadhe sawal latest update ke hote hain. */
+    Object.keys(cats).sort().forEach(function(c){
+      var fresh = seededShuffle(LATEST_PACK.questions.filter(function(q){ return q.c === c; }));
+      var chosen = [];
+      if (fresh.length) chosen.push(fresh[0]);
+      var rest = seededShuffle(cats[c].filter(function(q){ return chosen.indexOf(q) === -1; }));
+      while (chosen.length < 2 && rest.length) chosen.push(rest.shift());
+      picked = picked.concat(chosen);
+    });
+    return seededShuffle(picked).slice(0, ROUND);
+  }
+
+  function selectSubject(subject){
+    selectedSubject = subject;
+    var btns = $("subjects").children;
+    for (var i = 0; i < btns.length; i++){
+      var on = btns[i].getAttribute("data-subject") === subject;
+      btns[i].classList.toggle("selected", on);
+      btns[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+    $("playBtn").textContent = "▶  Play Karo · " + subjectLabel();
+  }
+
+  function renderLevels(){
+    var btns = $("levels").children;
+    for (var i = 0; i < btns.length; i++){
+      var lvl = parseInt(btns[i].getAttribute("data-level"), 10);
+      var locked = lvl > unlockedLevel;
+      var on = lvl === selectedLevel && !locked;
+      btns[i].classList.toggle("selected", on);
+      btns[i].classList.toggle("locked", locked);
+      btns[i].setAttribute("aria-pressed", on ? "true" : "false");
+      btns[i].querySelector("b").textContent = (locked ? "🔒 " : "") + "Level " + lvl;
+    }
+    var note = $("levelNote");
+    if (unlockedLevel >= 3)
+      note.textContent = "Teeno level khul gaye hain — Level 3 (Hard) mein 10 second mein jawab do aur 200 points kamao!";
+    else if (unlockedLevel === 2)
+      note.textContent = "Level 2 khul gaya hai! Level 3 kholne ke liye Level 2 ke kisi round mein kam se kam 5/10 sahi jawab do.";
+    else
+      note.textContent = "Level 2 kholne ke liye Level 1 ke kisi round mein kam se kam 5/10 sahi jawab do. Level 3 ke liye Level 2 mein 5/10 chahiye.";
+    $("howTime").textContent = LEVELS[selectedLevel].time + "s";
+    $("scoringText").innerHTML = "Har sahi jawab par <b>" + LEVELS[selectedLevel].base +
+      " points</b>, jaldi jawab dene par <b>time bonus</b> (har bache hue second ke 5 points), " +
+      "aur lagatar sahi jawabon par <b>streak bonus</b> milega. Galat jawab par koi negative marking nahi hai!";
+  }
+
+  function selectLevel(lvl){
+    if (lvl > unlockedLevel){
+      $("levelNote").textContent = "🔒 Level " + lvl + " abhi band hai — pehle Level " +
+        (lvl - 1) + " ke kisi round mein kam se kam 5/10 sahi jawab do, phir ye khul jayega.";
+      return;
+    }
+    selectedLevel = lvl;
+    renderLevels();
+  }
+
+  function renderDaily(){
+    var today = todayStr();
+    var text = prettyDate(today) + " · 10 mixed sawal · 15s per sawal";
+    if (dailyDate === today && dailyBest > 0)
+      text += " · Aaj ka best: " + dailyBest + " (practice ke liye phir khelo)";
+    if (dailyStreak > 0)
+      text += " · Daily streak: " + dailyStreak + (dailyStreak === 1 ? " din" : " din");
+    $("dailyInfo").textContent = text;
+  }
+
+  function buildStarterDeck(){
+    /* Starter Round: sirf Initial Pack ke sawal, Mixed (2 per subject), Easy */
+    var cats = {}, picked = [];
+    INITIAL_QUESTIONS.forEach(function(q){ (cats[q.c] = cats[q.c] || []).push(q); });
+    Object.keys(cats).forEach(function(c){
+      picked = picked.concat(drawFrom(cats[c], 2, 1));
+    });
+    return shuffle(picked).slice(0, ROUND);
+  }
+
+  function startRound(roundMode){
+    mode = (roundMode === "daily" || roundMode === "starter") ? roundMode : "normal";
+    if (mode === "starter"){
+      deck = buildStarterDeck();
+      roundTime = LEVELS[1].time;
+      roundBase = LEVELS[1].base;
+    } else if (mode === "daily"){
+      deck = buildDailyDeck();
+      roundTime = LEVELS[2].time;
+      roundBase = LEVELS[2].base;
+    } else {
+      deck = buildDeck();
+      roundTime = LEVELS[selectedLevel].time;
+      roundBase = LEVELS[selectedLevel].base;
+    }
+    idx = 0; score = 0; streak = 0; bestStreak = 0; correctCount = 0;
+    show("quiz");
+    renderQuestion();
+  }
+
+  function renderQuestion(){
+    answered = false; hintUsed = false; adInFlight = false; finishing = false;
+    $("hintRow").style.display = "";
+    $("hintBtn").disabled = false;
+    $("hintBtn").textContent = "★ Ad dekho, Hint lo";
+    $("hintNote").textContent = "Optional hai — ad dekhne par 2 galat options hat jayenge.";
+    var q = deck[idx];
+    var opts = shuffle(q.o.map(function(text, i){ return { text:text, right:i === q.a }; }));
+    current = { q:q, opts:opts };
+
+    $("qCount").textContent = (idx + 1) + " / " + ROUND;
+    var comboEl = $("combo");
+    if (streak >= 3){
+      comboEl.textContent = "🔥 Combo x" + streak + "! " +
+        (streak >= 5 ? "Topper wali raftaar hai!" : "Aise hi lage raho!");
+      comboEl.className = "combo show";
+    } else { comboEl.className = "combo"; comboEl.textContent = ""; }
+    $("streakVal").textContent = "★ " + streak;
+    $("scoreVal").textContent = score;
+    $("progressFill").style.width = (idx / ROUND * 100) + "%";
+    $("qCat").textContent = mode === "starter"
+      ? q.c + " · Starter Round · Level 1"
+      : mode === "daily"
+      ? q.c + " · Daily Challenge · " + prettyDate(todayStr())
+      : (selectedSubject === "mixed"
+          ? q.c + " · Mixed · Level " + selectedLevel
+          : selectedSubject + " · Level " + selectedLevel);
+    $("question").textContent = q.q;
+    if (streak >= 3){
+      $("combo").textContent = "🔥 Combo x" + streak + "! Ek aur sahi jawab — streak badhao!";
+      $("combo").className = "combo show";
+    } else { $("combo").className = "combo"; $("combo").textContent = ""; }
+    $("feedback").classList.remove("show");
+    $("nextBtn").classList.remove("show");
+    $("nextBtn").textContent = (idx === ROUND - 1) ? "Result Dekho →" : "Next Question →";
+
+    var box = $("opts"); box.innerHTML = "";
+    var letters = ["A","B","C","D"];
+    opts.forEach(function(opt, i){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "opt";
+      b.setAttribute("aria-label", "Option " + letters[i] + ": " + opt.text);
+      var key = document.createElement("span"); key.className = "key"; key.textContent = letters[i];
+      var label = document.createElement("span"); label.textContent = opt.text;
+      b.appendChild(key); b.appendChild(label);
+      b.addEventListener("click", function(){ answer(i); });
+      box.appendChild(b);
+    });
+
+    remaining = roundTime;
+    drawTimer();
+    if (!paused) startTimer();
+  }
+
+  var expiryId = null;
+  function startTimer(){
+    stopTimer();
+    deadline = Date.now() + remaining * 1000;
+    timerId = setInterval(tick, 50);
+    /* Backup expiry in case the interval is throttled */
+    expiryId = setTimeout(function(){
+      if (!answered && !paused && !adInFlight){ remaining = 0; drawTimer(); answer(-1); }
+    }, remaining * 1000 + 30);
+  }
+  function stopTimer(){
+    if (timerId){ clearInterval(timerId); timerId = null; }
+    if (expiryId){ clearTimeout(expiryId); expiryId = null; }
+  }
+  function tick(){
+    remaining = Math.max(0, (deadline - Date.now()) / 1000);
+    drawTimer();
+    if (remaining <= 0){ stopTimer(); answer(-1); }
+  }
+  function drawTimer(){
+    var pct = Math.max(0, Math.min(100, remaining / roundTime * 100));
+    var fill = $("timerFill"), num = $("timerNum");
+    fill.style.width = pct + "%";
+    var secs = Math.ceil(remaining);
+    num.textContent = secs + "s";
+    var low = remaining <= 5 && !answered;
+    fill.classList.toggle("low", low);
+    num.classList.toggle("low", low);
+  }
+
+  function answer(choice){
+    if (answered || paused || adInFlight) return;
+    /* ignore taps on hint-eliminated options */
+    if (choice >= 0 && $("opts").children[choice] &&
+        $("opts").children[choice].classList.contains("eliminated")) return;
+    $("hintBtn").disabled = true;
+    $("hintRow").style.display = "none";
+    answered = true;
+    /* Recompute from the deadline so the time bonus is exact
+       even if interval ticks were throttled. */
+    if (choice !== -1 && deadline)
+      remaining = Math.max(0, (deadline - Date.now()) / 1000);
+    stopTimer();
+    var rightIdx = current.opts.findIndex(function(o){ return o.right; });
+    var isRight = choice === rightIdx;
+    var buttons = $("opts").children;
+
+    for (var i = 0; i < buttons.length; i++){
+      buttons[i].disabled = true;
+      if (i === rightIdx) buttons[i].classList.add("correct");
+      else if (i === choice) buttons[i].classList.add("wrong");
+      else buttons[i].classList.add("dim");
+    }
+
+    var title = $("fbTitle"), text = $("fbText");
+    if (isRight){
+      streak++; bestStreak = Math.max(bestStreak, streak); correctCount++;
+      var timeBonus = Math.ceil(remaining) * 5;
+      var streakBonus = streak > 1 ? (streak - 1) * 20 : 0;
+      var gained = roundBase + timeBonus + streakBonus;
+      score += gained;
+      title.textContent = streak >= 5 ? "✓ Sahi Jawab! 🔥 Combo x" + streak + " — rukna mat!"
+        : streak >= 3 ? "✓ Sahi Jawab! Combo x" + streak + " — aag laga di!"
+        : "✓ Sahi Jawab! Badhai ho!";
+      title.className = "good";
+      text.innerHTML = "";
+      var pts = document.createElement("span"); pts.className = "pts";
+      pts.textContent = "+" + gained + " points (" + roundBase + " + " + timeBonus + " time bonus" +
+        (streakBonus ? " + " + streakBonus + " streak bonus" : "") + "). ";
+      text.appendChild(pts);
+      text.appendChild(document.createTextNode(current.q.e));
+    } else {
+      streak = 0;
+      title.textContent = choice === -1 ? "⏱ Time Khatm! Koi baat nahi." : "✗ Galat Jawab — koi baat nahi!";
+      title.className = "bad";
+      text.textContent = "Sahi jawab hai: " + current.opts[rightIdx].text + ". " + current.q.e;
+    }
+
+    $("streakVal").textContent = "★ " + streak;
+    $("scoreVal").textContent = score;
+    $("progressFill").style.width = ((idx + 1) / ROUND * 100) + "%";
+    drawTimer();
+    $("feedback").classList.add("show");
+    $("nextBtn").classList.add("show");
+    try { $("nextBtn").focus({ preventScroll:true }); } catch(e){ $("nextBtn").focus(); }
+  }
+
+  /* Rewarded-ad hint: strictly opt-in, once per question.
+     Timer pauses while the ad request is in flight. */
+  function requestHint(){
+    if (answered || paused || hintUsed || adInFlight) return;
+    hintUsed = true;
+    var btn = $("hintBtn"), note = $("hintNote");
+    btn.disabled = true;
+
+    if (!inPlayables || !window.ytgame || !ytgame.ads ||
+        typeof ytgame.ads.requestRewardedAd !== "function"){
+      note.textContent = "Hint abhi available nahi hai — bina hint ke aaram se aage badho.";
+      return;
+    }
+
+    adInFlight = true;
+    btn.textContent = "Ad load ho raha hai…";
+    stopTimer();
+    remaining = Math.max(0, (deadline - Date.now()) / 1000);
+
+    var settle = function(granted){
+      adInFlight = false;
+      btn.textContent = granted ? "★ Hint mil gaya" : "★ Ad dekho, Hint lo";
+      if (granted){
+        var wrong = [];
+        current.opts.forEach(function(o, i){ if (!o.right) wrong.push(i); });
+        shuffle(wrong).slice(0, 2).forEach(function(i){
+          var b = $("opts").children[i];
+          b.disabled = true; b.classList.add("eliminated");
+        });
+        note.textContent = "2 galat options hata diye gaye hain — ab sahi jawab chuno!";
+      } else {
+        note.textContent = "Hint abhi available nahi hai — bina hint ke aaram se aage badho.";
+      }
+      if (!answered && !paused) startTimer();
+    };
+
+    try {
+      var p = ytgame.ads.requestRewardedAd("quiz-hint-1");
+      if (p && typeof p.then === "function")
+        p.then(function(ok){ settle(ok === true); }).catch(function(){ settle(false); });
+      else settle(false);
+    } catch(e){ settle(false); }
+  }
+
+  function next(){
+    if (!answered || finishing) return;
+    if (idx < ROUND - 1){ idx++; renderQuestion(); return; }
+    /* Natural break: round finished — interstitial before the result,
+       then show the result regardless of the ad outcome. */
+    finishing = true;
+    stopTimer();
+    $("nextBtn").disabled = true;
+    var go = function(){ $("nextBtn").disabled = false; showResult(); };
+    if (!inPlayables || !window.ytgame || !ytgame.ads ||
+        typeof ytgame.ads.requestInterstitialAd !== "function"){ go(); return; }
+    try {
+      var p = ytgame.ads.requestInterstitialAd();
+      if (p && typeof p.then === "function") p.then(go).catch(go);
+      else go();
+    } catch(e){ go(); }
+  }
+
+  function showResult(){
+    stopTimer();
+    var isRecord = score > bestScore;
+    if (isRecord) bestScore = score;
+
+    var celebration = "";
+    var effectiveLevel = mode === "starter" ? 1 : selectedLevel;
+    /* Engagement progress: first-time flag, rounds, goal, totals */
+    hasPlayed = true;
+    roundsPlayed++;
+    totalCorrect += correctCount;
+    var todayForGoal = todayStr();
+    if (goalDate !== todayForGoal){ goalDate = todayForGoal; goalRounds = 0; }
+    goalRounds++;
+    if (mode === "daily"){
+      var today = todayStr();
+      if (dailyDate !== today){
+        dailyStreak = (dailyDate === yesterdayStr()) ? dailyStreak + 1 : 1;
+        dailyDate = today;
+        dailyBest = score;
+        celebration = "★ Aaj ka Daily Challenge poora! Daily streak: " + dailyStreak + " din. ";
+      } else if (score > dailyBest){
+        dailyBest = score;
+        celebration = "★ Aaj ka naya Daily best score! Daily streak: " + dailyStreak + " din. ";
+      } else {
+        celebration = "Aaj ka best score " + dailyBest + " hai. Daily streak: " + dailyStreak + " din. ";
+      }
+    } else if (correctCount >= 5 && effectiveLevel === unlockedLevel && unlockedLevel < 3){
+      unlockedLevel++;
+      celebration = "🎉 Badhai ho! Level " + unlockedLevel + " unlock ho gaya — ab aur mushkil sawal, zyada points! ";
+    }
+    /* XP: round poora + sahi jawab + streak + daily bonus */
+    var xpParts = ["round poora +20", correctCount + " sahi jawab +" + (correctCount * 10)];
+    lastXpGained = 20 + correctCount * 10;
+    if (bestStreak > 0){ lastXpGained += bestStreak * 5; xpParts.push("best streak +" + (bestStreak * 5)); }
+    if (mode === "daily"){ lastXpGained += 30; xpParts.push("Daily Challenge bonus +30"); }
+    var rankBefore = currentRank().rank.title;
+    xp += lastXpGained;
+    var rankAfter = currentRank().rank.title;
+    if (rankAfter !== rankBefore)
+      celebration += "🎉 Naya Rank: " + rankAfter + "! ";
+    /* Badges */
+    lastNewBadges = [];
+    var award = function(id){
+      if (!earnedBadges[id]){
+        earnedBadges[id] = true;
+        for (var i = 0; i < BADGES.length; i++)
+          if (BADGES[i].id === id) lastNewBadges.push(BADGES[i]);
+      }
+    };
+    if (roundsPlayed >= 1) award("first-round");
+    if (bestStreak >= 5) award("streak-5");
+    if (unlockedLevel >= 2) award("level-2");
+    if (unlockedLevel >= 3) award("level-3");
+    if (mode === "daily") award("daily-done");
+    if (dailyStreak >= 3) award("streak-3d");
+    if (dailyStreak >= 7) award("streak-7d");
+    if (totalCorrect >= 100) award("correct-100");
+    saveBest();
+    renderBest(); renderLevels(); renderDaily(); renderPlayer();
+    $("resultTitle").textContent = mode === "daily"
+      ? "Daily Challenge Complete!"
+      : mode === "starter"
+        ? "Starter Round Complete! 🎉"
+        : subjectLabel() + " · Level " + selectedLevel + " Complete!";
+    (function(){
+      var el = $("xpGain"), target = lastXpGained, reduce = false;
+      try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch(e){}
+      if (reduce || target <= 0){ el.textContent = "+" + target + " XP mila!"; return; }
+      var shown = 0, step = Math.max(1, Math.round(target / 24));
+      el.textContent = "+0 XP mila!";
+      var iv = setInterval(function(){
+        shown = Math.min(target, shown + step);
+        el.textContent = "+" + shown + " XP mila!";
+        if (shown >= target) clearInterval(iv);
+      }, 28);
+    })();
+    var crNow = currentRank();
+    $("xpDetail").textContent = xpParts.join(" · ") + " — Kul " + xp + " XP · Rank: " + crNow.rank.title +
+      (crNow.next ? " (agla rank " + crNow.next.title + ", bas " + (crNow.next.xp - xp) + " XP aur)" : "");
+    var nbBox = $("newBadges"); nbBox.innerHTML = "";
+    if (lastNewBadges.length){
+      var nbTitle = document.createElement("p");
+      nbTitle.className = "xpdetail"; nbTitle.style.margin = "0 0 4px";
+      nbTitle.textContent = "🏅 Naya Badge mila:";
+      nbBox.appendChild(nbTitle);
+      lastNewBadges.forEach(function(b){
+        var s2 = document.createElement("span"); s2.className = "nb";
+        s2.textContent = b.icon + " " + b.label;
+        nbBox.appendChild(s2);
+      });
+    }
+    $("finalScore").textContent = score;
+    $("statCorrect").textContent = correctCount + "/" + ROUND;
+    $("statStreak").textContent = bestStreak;
+    $("statAcc").textContent = Math.round(correctCount / ROUND * 100) + "%";
+    $("statBest").textContent = bestScore;
+    var msg;
+    if (correctCount >= 9)      msg = "Shandaar! Aap to topper level par ho — aise hi lage raho, selection pakka nazdeek hai!";
+    else if (correctCount >= 7) msg = "Bahut badhiya! Bas thodi si aur practice, aur aap full marks ke kareeb hoge.";
+    else if (correctCount >= 5) msg = "Achha prayas! Jo galat hue unke explanations yaad kar lo — agle round mein score badhega.";
+    else if (correctCount >= 3) msg = "Koi baat nahi, shuruaat aisi hi hoti hai. Roz ek round khelo, dheere-dheere speed aur accuracy dono badhengi.";
+    else                        msg = "Haar mat maano! Har topper ne zero se shuruaat ki thi. Ek aur round khelo aur apna score sudharo.";
+    if (mode !== "daily" && correctCount === 4 && effectiveLevel === unlockedLevel && unlockedLevel < 3)
+      msg = "Bas 1 sawal aur sahi hota to Level " + (unlockedLevel + 1) +
+        " khul jata! Ek aur round khelo, is baar pakka khulega. " + msg;
+    if (goalRounds === 3) msg += " 🎯 Aaj ka 3-round goal bhi poora ho gaya!";
+    if (isRecord && score > 0) msg = "★ Naya Best Score! " + msg;
+    if (mode === "daily") msg = prettyDate(todayStr()) + " ka challenge. " + msg;
+    $("cheer").textContent = celebration + msg;
+    show("result");
+    /* Achhe score par halki confetti celebration (CSS only) */
+    var conf = $("confetti"); conf.innerHTML = "";
+    if (correctCount >= 7){
+      var colors = ["#ffc233","#22c55e","#3b82f6","#ffdf7e","#f04444"];
+      for (var ci = 0; ci < 42; ci++){
+        var piece = document.createElement("i");
+        piece.style.left = Math.random() * 100 + "%";
+        piece.style.background = colors[ci % colors.length];
+        piece.style.animationDelay = (Math.random() * 0.7) + "s";
+        conf.appendChild(piece);
+      }
+      setTimeout(function(){ conf.innerHTML = ""; }, 4200);
+    }
+    try { $("againBtn").focus({ preventScroll:true }); } catch(e){}
+  }
+
+  /* ================= Controls ================= */
+  $("playBtn").addEventListener("click", function(){ startRound("normal"); });
+  $("againBtn").addEventListener("click", function(){ startRound(mode); });
+  $("dailyBtn").addEventListener("click", function(){ startRound("daily"); });
+  $("starterBtn").addEventListener("click", function(){ startRound("starter"); });
+  $("resultDailyBtn").addEventListener("click", function(){ startRound("daily"); });
+  $("changeBtn").addEventListener("click", function(){ show("start"); });
+  (function(){
+    var btns = $("subjects").children;
+    for (var i = 0; i < btns.length; i++){
+      (function(btn){
+        btn.addEventListener("click", function(){
+          selectSubject(btn.getAttribute("data-subject"));
+        });
+      })(btns[i]);
+    }
+    var lvls = $("levels").children;
+    for (var j = 0; j < lvls.length; j++){
+      (function(btn){
+        btn.addEventListener("click", function(){
+          selectLevel(parseInt(btn.getAttribute("data-level"), 10));
+        });
+      })(lvls[j]);
+    }
+  })();
+  $("nextBtn").addEventListener("click", next);
+  $("hintBtn").addEventListener("click", requestHint);
+
+  document.addEventListener("keydown", function(ev){
+    /* Focused buttons handle Enter/Space natively (subject/level/daily/next) */
+    if ((ev.key === "Enter" || ev.key === " ") &&
+        ev.target && ev.target.tagName === "BUTTON") return;
+    if (paused){
+      if (ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); pauseGame(false); }
+      return;
+    }
+    var k = ev.key.toLowerCase();
+    if (screens.start.classList.contains("active")){
+      if (ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); startRound("normal"); }
+      return;
+    }
+    if (screens.result.classList.contains("active")){
+      if (ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); startRound(mode); }
+      return;
+    }
+    if (!screens.quiz.classList.contains("active")) return;
+    if (answered){
+      if (ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); next(); }
+      return;
+    }
+    var map = { "1":0, "2":1, "3":2, "4":3, "a":0, "b":1, "c":2, "d":3 };
+    if (k in map){ ev.preventDefault(); answer(map[k]); }
+  });
+
+  /* ================= Boot ================= */
+  renderBest();
+  renderLevels();
+  renderDaily();
+  renderPlayer();
+  show("start");
+  initSdk();
+})();
+</script>
+</body>
+</html>
