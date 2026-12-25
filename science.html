@@ -564,7 +564,7 @@ function renderHome() {
       "<div class='d'>⏱️ " + L.time + " sec/sawal · " + L.base + " points/sahi jawab" +
       (locked ? "<br/>🔒 " + L.unlockNote : "") + "</div></span>" +
       (locked ? "<span class='lock'>🔒</span>" : (selectedLevel === L.n ? "<span class='lock'>▶</span>" : ""));
-    b.addEventListener("click", function () { selectedLevel = L.n; beep(520, .07); renderHome(); });
+    b.addEventListener("click", function () { selectedLevel = L.n; beep(520, .07); startRound({ mode: "level", level: L.n }); });
     lv.appendChild(b);
   });
 
