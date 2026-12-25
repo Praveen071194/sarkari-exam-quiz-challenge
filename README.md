@@ -13,3 +13,4 @@ New question packs are added regularly; old questions always remain.
 - **Science Quiz Challenge** — physics, chemistry, biology, space. Play: https://praveen071194.github.io/sarkari-exam-quiz-challenge/science.html
 - **Stock Market Quiz** — market basics, educational only. Play: https://praveen071194.github.io/sarkari-exam-quiz-challenge/stock-market.html
 - **Accounting Quiz Challenge** — journal, depreciation, ratio, GST basics. Play: https://praveen071194.github.io/sarkari-exam-quiz-challenge/accounting.html
+- **Railway Special Quiz** — NTPC/Group D/ALP/RPF pattern. Play: https://praveen071194.github.io/sarkari-exam-quiz-challenge/railway.html

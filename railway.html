@@ -1,0 +1,951 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Railway Special Quiz</title>
+<style>
+  *{box-sizing:border-box}
+  :root{
+    --navy:#0a1730; --navy2:#10233f; --panel:#132a4a; --panel2:#183257;
+    --gold:#f5b921; --gold2:#ffd75e; --ink:#f4f7fd; --muted:#b9c6de;
+    --line:rgba(245,185,33,.35); --ok:#2fbf71; --bad:#ef5350; --radius:18px;
+  }
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:radial-gradient(900px 500px at 85% -10%, #1d3d6b 0%, transparent 60%), var(--navy);
+    color:var(--ink); font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;
+    padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    -webkit-tap-highlight-color:transparent;
+  }
+  .wrap{max-width:860px;margin:0 auto;padding:20px 16px 8px}
+  button{font:inherit;cursor:pointer;min-height:44px}
+  button:focus-visible,input:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+
+  /* ---------- Hero ---------- */
+  .hero{text-align:center;padding:14px 6px 6px}
+  .hero .badge-coin{
+    width:64px;height:64px;margin:0 auto 10px;border-radius:50%;
+    background:linear-gradient(145deg,var(--gold2),var(--gold) 55%,#c98a0a);
+    display:flex;align-items:center;justify-content:center;
+    font-size:30px;font-weight:800;color:#3a2703;
+    box-shadow:0 8px 24px rgba(245,185,33,.35), inset 0 0 0 3px rgba(255,255,255,.35);
+  }
+  h1{margin:0;font-size:clamp(28px,6vw,44px);line-height:1.12;letter-spacing:.2px}
+  h1 .gold{color:var(--gold)}
+  .tagline{margin:10px auto 0;color:var(--muted);font-size:16px;line-height:1.55;max-width:560px}
+  .bankline{
+    display:inline-block;margin-top:14px;padding:7px 16px;border:1px solid var(--line);
+    border-radius:999px;color:var(--gold2);font-size:14px;font-weight:600;background:rgba(245,185,33,.08);
+  }
+
+  /* ---------- Stats ---------- */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0 6px}
+  .stat{background:var(--panel);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:12px 6px;text-align:center}
+  .stat b{display:block;font-size:20px;color:var(--gold2)}
+  .stat span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+  .rankline{text-align:center;color:var(--muted);font-size:14px;margin:8px 0 0}
+  .rankline b{color:var(--ink)}
+  .goal{margin:14px 0 4px;background:var(--panel);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:12px 16px}
+  .goal .row{display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px}
+  .goal .row b{color:var(--gold2)}
+  .bar{height:10px;border-radius:99px;background:#0a1a33;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:99px;transition:width .5s ease}
+
+  /* ---------- Sections / cards ---------- */
+  section{margin-top:26px}
+  h2{font-size:21px;margin:0 0 4px}
+  .sub{color:var(--muted);font-size:14px;margin:0 0 14px;line-height:1.5}
+  .card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid rgba(255,255,255,.09);border-radius:var(--radius);padding:18px}
+  .starter{border-color:var(--line);background:linear-gradient(160deg,#1c3a66,#132a4a)}
+  .starter h3,.level h3{margin:0 0 6px;font-size:18px}
+  .starter p,.level p{margin:0 0 14px;color:var(--muted);font-size:14px;line-height:1.55}
+  .pill{display:inline-block;font-size:12px;font-weight:700;color:#3a2703;background:var(--gold);border-radius:999px;padding:3px 10px;margin-bottom:10px}
+  .levels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .level{position:relative}
+  .level .meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .level .meta span{font-size:12px;color:var(--gold2);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+  .level.locked{opacity:.72}
+  .locknote{font-size:13px;color:var(--gold2);margin:-6px 0 12px}
+
+  .btn{
+    border:0;border-radius:14px;padding:13px 20px;font-weight:700;font-size:16px;width:100%;
+    background:linear-gradient(145deg,var(--gold2),var(--gold));color:#3a2703;
+    box-shadow:0 6px 18px rgba(245,185,33,.28);
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn.secondary{background:transparent;color:var(--gold2);border:2px solid var(--gold);box-shadow:none}
+  .btn:disabled{background:#33465f;color:#8fa3bf;box-shadow:none;cursor:not-allowed;border-color:#33465f}
+
+  /* ---------- Daily ---------- */
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+  .chip{
+    border:1px solid rgba(255,255,255,.18);background:#0e2140;color:var(--ink);
+    border-radius:999px;padding:9px 14px;font-size:14px;font-weight:600;min-height:44px;
+  }
+  .chip small{display:block;font-size:11px;color:var(--muted);font-weight:500}
+  .chip.sel{background:var(--gold);color:#3a2703;border-color:var(--gold)}
+  .chip.sel small{color:#6b4d05}
+  .datepick{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch;margin-bottom:12px}
+  .datepick label{flex:1 1 200px;display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--muted)}
+  .datepick input{
+    font:inherit;min-height:48px;border-radius:12px;border:1px solid rgba(255,255,255,.22);
+    background:#0e2140;color:var(--ink);padding:10px 14px;color-scheme:dark;
+  }
+  .bestline{font-size:14px;color:var(--muted);margin:0 0 14px}
+  .bestline b{color:var(--gold2)}
+  .dailybtns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+  /* ---------- Badges ---------- */
+  .badges{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .bdg{background:var(--panel);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:14px 8px;text-align:center;opacity:.45;filter:grayscale(.7)}
+  .bdg .ic{font-size:26px;line-height:1}
+  .bdg b{display:block;font-size:13px;margin:7px 0 3px}
+  .bdg span{font-size:11.5px;color:var(--muted);line-height:1.4;display:block}
+  .bdg.won{opacity:1;filter:none;border-color:var(--line);background:linear-gradient(160deg,#1c3a66,#132a4a)}
+
+  .howto{color:var(--muted);font-size:14px;line-height:1.7}
+  .howto b{color:var(--ink)}
+  .howto ul{margin:6px 0 0;padding-left:20px}
+
+  /* ---------- Quiz ---------- */
+  .hidden{display:none !important}
+  .qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .qtop .mode{font-weight:700;color:var(--gold2)}
+  .qtop .score{font-size:14px;color:var(--muted)}
+  .qtop .score b{color:var(--ink)}
+  .combo{color:var(--gold);font-weight:800}
+  .timerwrap{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+  .timerbar{flex:1;height:12px}
+  .timerbar i{background:linear-gradient(90deg,#2fbf71,#8fe388)}
+  .timerbar i.low{background:linear-gradient(90deg,#ef5350,#ff9a5a)}
+  .timernum{font-weight:800;font-size:18px;min-width:44px;text-align:right}
+  .topic{font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--gold)}
+  .question{font-size:clamp(19px,4.6vw,24px);font-weight:700;line-height:1.45;margin:8px 0 18px}
+  .opts{display:grid;gap:12px}
+  .opt{
+    text-align:left;background:var(--panel);color:var(--ink);border:2px solid rgba(255,255,255,.14);
+    border-radius:14px;padding:15px 16px;font-size:16px;line-height:1.45;display:flex;gap:12px;align-items:flex-start;width:100%;
+  }
+  .opt .key{
+    flex:0 0 auto;width:28px;height:28px;border-radius:50%;border:2px solid var(--gold);color:var(--gold2);
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;margin-top:1px;
+  }
+  .opt.correct{border-color:var(--ok);background:rgba(47,191,113,.16)}
+  .opt.correct .key{background:var(--ok);border-color:var(--ok);color:#06280f}
+  .opt.wrong{border-color:var(--bad);background:rgba(239,83,80,.15)}
+  .opt.wrong .key{background:var(--bad);border-color:var(--bad);color:#2b0505}
+  .opt:disabled{cursor:default;opacity:1}
+  .feedback{margin-top:16px;border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.6;display:none}
+  .feedback.show{display:block}
+  .feedback.good{background:rgba(47,191,113,.14);border:1px solid rgba(47,191,113,.5)}
+  .feedback.miss{background:rgba(239,83,80,.12);border:1px solid rgba(239,83,80,.5)}
+  .feedback b{display:block;margin-bottom:3px}
+  #nextBtn{margin-top:16px}
+
+  /* ---------- Result ---------- */
+  .result{text-align:center;padding:10px 0}
+  .result .big{font-size:clamp(44px,11vw,64px);font-weight:800;color:var(--gold2);line-height:1.1}
+  .result h2{font-size:24px;margin-top:8px}
+  .result .msg{color:var(--muted);line-height:1.65;max-width:520px;margin:10px auto 0;font-size:15px}
+  .result .earned{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:18px 0 4px}
+  .result .earned span{background:var(--panel);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:8px 16px;font-size:14px}
+  .result .earned b{color:var(--gold2)}
+  .newbadges{margin:16px auto 0;max-width:520px;text-align:left}
+  .newbadges .nb{background:rgba(245,185,33,.12);border:1px solid var(--line);border-radius:12px;padding:11px 15px;margin-top:8px;font-size:15px}
+  .resultbtns{display:grid;gap:12px;max-width:420px;margin:22px auto 0}
+  .confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:60}
+  .confetti i{position:absolute;top:-14px;width:9px;height:14px;border-radius:2px;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(110vh) rotate(680deg)}}
+  @media (prefers-reduced-motion:reduce){
+    .confetti{display:none}
+    .bar i{transition:none}
+    html{scroll-behavior:auto}
+  }
+
+  /* ---------- Fixed bottom bar ---------- */
+  .bottombar{
+    position:fixed;left:0;right:0;bottom:0;z-index:50;
+    background:rgba(8,20,40,.94);backdrop-filter:blur(8px);
+    border-top:1px solid var(--line);
+    padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  }
+  .bottombar .inner{max-width:860px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .bottombar .btn{padding:14px 10px;font-size:15.5px}
+
+  .hero::after{content:"";display:block;height:14px;margin:18px auto 0;max-width:520px;border-radius:4px;
+    background:repeating-linear-gradient(90deg,var(--gold) 0 6px,transparent 6px 34px) center/100% 4px no-repeat,
+               linear-gradient(var(--muted),var(--muted)) center 2px/100% 3px no-repeat,
+               linear-gradient(var(--muted),var(--muted)) center 9px/100% 3px no-repeat;opacity:.75}
+  .opt.hinted{opacity:.35}
+  #hintBtn{margin-top:12px}
+  footer{text-align:center;color:var(--muted);font-size:13px;margin:30px 0 6px;line-height:1.6}
+
+  @media (max-width:640px){
+    .levels{grid-template-columns:1fr}
+    .badges{grid-template-columns:repeat(2,1fr)}
+    .dailybtns{grid-template-columns:1fr}
+    .stats{grid-template-columns:repeat(2,1fr)}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ================= HOME ================= -->
+  <main id="homeView">
+    <div class="hero">
+      <div class="badge-coin" aria-hidden="true">🚆</div>
+      <h1>Railway <span class="gold">Special Quiz</span></h1>
+      <p class="tagline">NTPC, Group D, ALP aur RPF pattern ke sawal — Railway GK, Maths, Reasoning aur Science ek hi jagah. Har jawab ke saath asaan Hinglish samajh.</p>
+      <span class="bankline">Sawal Bank: 40 sawal · Last update: 25 Dec 2026</span>
+    </div>
+
+    <div class="stats" aria-label="Aapki progress">
+      <div class="stat"><b id="stXP">0</b><span>XP</span></div>
+      <div class="stat"><b id="stStreak">0 🔥</b><span>Daily Streak</span></div>
+      <div class="stat"><b id="stBest">—</b><span>Best Score</span></div>
+      <div class="stat"><b id="stLevel">Level 1</b><span>Unlocked</span></div>
+    </div>
+    <p class="rankline">Rank: <b id="stRank">Beginner</b> <span id="stRankNext"></span></p>
+
+    <div class="goal">
+      <div class="row"><span>🎯 Aaj ka Daily Goal</span><b id="goalText">0 / 10 sawal</b></div>
+      <div class="bar"><i id="goalBar"></i></div>
+    </div>
+
+    <section>
+      <div class="card starter">
+        <span class="pill" id="starterPill">⭐ Pehli baar? Yahan se shuru karo</span>
+        <h3>Starter Round</h3>
+        <p>10 asaan sawal, har sawal ke liye 20 second. Railway GK aur basic Maths-Reasoning se shuruaat karo — pehli baar ke liye best.</p>
+        <button class="btn" id="starterBtn" type="button">▶ Starter Round Khelo</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Levels</h2>
+      <p class="sub">Har level me 10 sawal. Agla level kholne ke liye pichhle level me <b>10 me se 5+</b> sahi jawab chahiye.</p>
+      <div class="levels">
+        <div class="card level" id="lvlCard1">
+          <h3>Level 1 · Basics</h3>
+          <p>Railway GK, zones ke HQ aur asaan Maths-Reasoning.</p>
+          <div class="meta"><span>⏱ 20 sec / sawal</span><span>🏆 100 points</span></div>
+          <button class="btn" type="button" data-level="1">Level 1 Khelo</button>
+        </div>
+        <div class="card level locked" id="lvlCard2">
+          <h3>Level 2 · Intermediate</h3>
+          <p>Train-speed numericals, coding, series aur Science.</p>
+          <div class="meta"><span>⏱ 15 sec / sawal</span><span>🏆 150 points</span></div>
+          <p class="locknote" id="lock2">🔒 Level 1 me 5+/10 lao, tab khulega</p>
+          <button class="btn" type="button" data-level="2" disabled>🔒 Band Hai</button>
+        </div>
+        <div class="card level locked" id="lvlCard3">
+          <h3>Level 3 · Pro</h3>
+          <p>Mushkil numericals, advanced reasoning aur gehri Railway GK.</p>
+          <div class="meta"><span>⏱ 10 sec / sawal</span><span>🏆 200 points</span></div>
+          <p class="locknote" id="lock3">🔒 Level 2 me 5+/10 lao, tab khulega</p>
+          <button class="btn" type="button" data-level="3" disabled>🔒 Band Hai</button>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>📅 Daily Challenge</h2>
+      <p class="sub">Roz ka ek set — 10 sawal, 15 second har sawal. <b>Aaj Khelo</b> se aaj ka set khelo aur streak badhao, ya <b>Date Select Karo</b> se kisi purane din ka set dobara khelo. Aane wali date band rahegi.</p>
+      <div class="card">
+        <div class="chips" id="dateChips" role="group" aria-label="Pichhle 7 din"></div>
+        <div class="datepick">
+          <label>Ya calendar se date chuno
+            <input type="date" id="dateInput">
+          </label>
+        </div>
+        <p class="bestline" id="dateBest"></p>
+        <div class="dailybtns">
+          <button class="btn" id="todayBtn" type="button">★ Aaj Khelo (Play Today)</button>
+          <button class="btn secondary" id="selectedBtn" type="button">📅 Chuni Hui Date Khelo</button>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>🏅 Badges</h2>
+      <p class="sub">8 badges jeetne hain — khelte jao, badges khulte jayenge.</p>
+      <div class="badges" id="badgeGrid"></div>
+    </section>
+
+    <section>
+      <h2>Kaise khelna hai?</h2>
+      <div class="card howto">
+        <ul>
+          <li><b>Scoring:</b> sahi jawab par level ke points (100 / 150 / 200), jaldi jawab par time bonus, aur lagatar sahi jawabon par <b>combo bonus</b>.</li>
+          <li><b>Timer:</b> samay khatm ho gaya to sawal galat mana jayega — sahi jawab aur samajh turant dikhegi.</li>
+          <li><b>XP aur Rank:</b> points ka dasva hissa XP banta hai. XP badhne par rank Beginner se Railway Master tak jata hai.</li>
+          <li><b>Daily Streak:</b> streak sirf <b>aaj</b> ka Daily Challenge khelne par badhti hai; purani date khelne se nahi.</li>
+          <li><b>Har date ka best:</b> har din ke set ka best score alag save hota hai, purani date ka set hamesha wahi rehta hai.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>Professional Education · Railway Special Quiz<br>Roz naye sawal judenge — purane sawal hamesha rahenge.</footer>
+  </main>
+
+  <!-- ================= QUIZ ================= -->
+  <main id="quizView" class="hidden">
+    <div class="qtop">
+      <span class="mode" id="qMode">Starter Round</span>
+      <span class="score">Sawal <b id="qCount">1/10</b> · Score <b id="qScore">0</b> <span class="combo" id="qCombo"></span></span>
+    </div>
+    <div class="bar" style="margin-bottom:14px"><i id="qProgress"></i></div>
+    <div class="timerwrap">
+      <div class="bar timerbar"><i id="timerBar"></i></div>
+      <div class="timernum" id="timerNum">20s</div>
+    </div>
+    <div class="card">
+      <div class="topic" id="qTopic">Railway GK</div>
+      <div class="question" id="qText"></div>
+      <div class="opts" id="qOpts"></div>
+      <button class="btn secondary" id="hintBtn" type="button">💡 Hint (50-50) — round me ek baar</button>
+      <div class="feedback" id="qFeedback" aria-live="polite"></div>
+      <button class="btn hidden" id="nextBtn" type="button">Agla Sawal →</button>
+    </div>
+  </main>
+
+  <!-- ================= RESULT ================= -->
+  <main id="resultView" class="hidden">
+    <div class="result">
+      <div class="big" id="rScore">0/10</div>
+      <h2 id="rTitle">Round Khatm!</h2>
+      <p class="msg" id="rMsg"></p>
+      <div class="earned">
+        <span>Points <b id="rPoints">0</b></span>
+        <span>XP mila <b id="rXP">0</b></span>
+        <span>Best Combo <b id="rCombo">0</b></span>
+        <span id="rStreakWrap" class="hidden">Streak <b id="rStreak">0 🔥</b></span>
+      </div>
+      <div class="newbadges" id="rBadges"></div>
+      <div class="resultbtns">
+        <button class="btn hidden" id="rNextLevel" type="button">Agla Level Khelo →</button>
+        <button class="btn" id="rAgain" type="button">↻ Phir Se Khelo</button>
+        <button class="btn secondary" id="rHome" type="button">🏠 Home Par Jao</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Fixed bottom bar: Starter + Aaj Ka Daily, bina scroll kiye dikhe -->
+<div class="bottombar" id="bottomBar">
+  <div class="inner">
+    <button class="btn secondary" id="barStarter" type="button">⭐ Starter Round</button>
+    <button class="btn" id="barDaily" type="button">★ Aaj Ka Daily</button>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ================= Playables SDK (guarded) ================= */
+var YT = (window.ytgame && window.ytgame.system) ? window.ytgame : null;
+(function(){
+  try{
+    if(YT){
+      if(YT.system.firstFrameReady) YT.system.firstFrameReady();
+      if(YT.system.gameReady) YT.system.gameReady();
+      if(typeof YT.system.onPause==="function") YT.system.onPause(function(){ pauseTimer(); });
+      if(typeof YT.system.onResume==="function") YT.system.onResume(function(){ resumeTimer(); });
+    }
+  }catch(e){/* SDK na ho to game aam web page ki tarah chalta hai */}
+})();
+function sdkSave(){
+  try{
+    if(YT && YT.game && typeof YT.game.saveData==="function")
+      YT.game.saveData(JSON.stringify(state));
+  }catch(e){}
+}
+function sdkLoad(){
+  try{
+    if(YT && YT.game && typeof YT.game.loadData==="function"){
+      var p=YT.game.loadData();
+      if(p && typeof p.then==="function") p.then(function(data){
+        try{
+          if(data){ var d=JSON.parse(data);
+            ["xp","streak","lastDailyCounted","best","unlocked","goalAnswered","badges","dailyBest","played"]
+              .forEach(function(k){ if(d[k]!==undefined) state[k]=d[k]; });
+            renderHome();
+          }
+        }catch(e){}
+      }).catch(function(){});
+    }
+  }catch(e){}
+}
+function sdkInterstitial(){
+  try{
+    if(YT && YT.ads && typeof YT.ads.requestInterstitialAd==="function")
+      YT.ads.requestInterstitialAd();
+  }catch(e){}
+}
+/* Chhoti beep awaaz — sirf user ke tap ke baad, guarded */
+var audioCtx=null;
+function beep(freq){
+  try{
+    var AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC) return;
+    if(!audioCtx) audioCtx=new AC();
+    if(audioCtx.state==="suspended") audioCtx.resume();
+    var o=audioCtx.createOscillator(), g=audioCtx.createGain();
+    o.frequency.value=freq; o.type="sine";
+    g.gain.setValueAtTime(.12,audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.25);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(); o.stop(audioCtx.currentTime+.25);
+  }catch(e){}
+}
+
+/* ================= Question bank (dated packs) =================
+   Har pack apni date ke saath judta hai; purane sawal kabhi delete nahi hote.
+   l = level (1/2/3), a = sahi option ka index, e = Hinglish samajh */
+var QUESTION_PACKS = {
+  "2026-12-25": [
+    /* ---------- Level 1 · Basics (16) ---------- */
+    {l:1,t:"Railway GK",q:"Bharat me pehli train kab chali thi?",
+     o:["1853","1857","1901","1947"],a:0,
+     e:"16 April 1853 ko Mumbai (Bori Bunder) se Thane tak pehli train chali thi."},
+    {l:1,t:"Railway GK",q:"Indian Railways ka mukhyalaya (HQ) kahan hai?",
+     o:["Mumbai","Kolkata","New Delhi","Chennai"],a:2,
+     e:"Railway Board ka HQ New Delhi ke Rail Bhavan me hai."},
+    {l:1,t:"Railway GK",q:"Broad Gauge patri ki chaudi kitni hoti hai?",
+     o:["1.000 metre","1.676 metre","0.762 metre","1.435 metre"],a:1,
+     e:"Bharat me broad gauge 1.676 metre (5 feet 6 inch) chaudi hoti hai."},
+    {l:1,t:"Railway Zones",q:"Northern Railway ka HQ kahan hai?",
+     o:["Lucknow","New Delhi","Ambala","Jaipur"],a:1,
+     e:"Northern Railway ka HQ New Delhi me hai."},
+    {l:1,t:"Railway Zones",q:"Southern Railway ka HQ kahan hai?",
+     o:["Bengaluru","Madurai","Chennai","Hyderabad"],a:2,
+     e:"Southern Railway ka HQ Chennai me hai."},
+    {l:1,t:"Maths · Speed",q:"Ek train 60 km/h ki speed se 2.5 ghante chalti hai. Kul doori kitni hogi?",
+     o:["120 km","140 km","150 km","180 km"],a:2,
+     e:"Doori = Speed × Samay = 60 × 2.5 = 150 km."},
+    {l:1,t:"Maths · Percentage",q:"450 ka 20% kitna hota hai?",
+     o:["80","90","100","110"],a:1,
+     e:"450 × 20/100 = 90."},
+    {l:1,t:"Reasoning · Series",q:"Series poori karo: 2, 4, 8, 16, ?",
+     o:["24","30","32","36"],a:2,
+     e:"Har sankhya dugni ho rahi hai: 16 × 2 = 32."},
+    {l:1,t:"Science",q:"Paani ka rasayanik sutra (chemical formula) kya hai?",
+     o:["CO2","H2O","O2","NaCl"],a:1,
+     e:"Paani ke ek anu me 2 Hydrogen aur 1 Oxygen hota hai — H2O."},
+    {l:1,t:"General GK",q:"Saur Mandal ka sabse bada grah kaun sa hai?",
+     o:["Shani (Saturn)","Prithvi (Earth)","Brihaspati (Jupiter)","Mangal (Mars)"],a:2,
+     e:"Jupiter sabse bada grah hai — Prithvi se lagbhag 11 guna chauda."},
+    {l:1,t:"Railway Zones",q:"Western Railway ka HQ kahan hai?",
+     o:["Ahmedabad","Mumbai (Churchgate)","Vadodara","Surat"],a:1,
+     e:"Western Railway ka HQ Mumbai ke Churchgate me hai."},
+    {l:1,t:"Maths · Discount",q:"800 rupaye ki cheez par 15% chhoot mile to kitne rupaye dene honge?",
+     o:["660","680","700","720"],a:1,
+     e:"15% of 800 = 120, isliye 800 − 120 = 680 rupaye."},
+    {l:1,t:"Reasoning · Odd One",q:"Kaun sa baakiyon se alag hai? Seb, Aam, Kela, Aalu",
+     o:["Seb","Aam","Kela","Aalu"],a:3,
+     e:"Seb, Aam, Kela phal hain; Aalu sabzi hai."},
+    {l:1,t:"Science",q:"Bal (Force) ki SI ikai kya hai?",
+     o:["Joule","Watt","Newton","Pascal"],a:2,
+     e:"Force ko Newton me mapa jata hai."},
+    {l:1,t:"Railway GK",q:"IRCTC ka poora naam kya hai?",
+     o:["Indian Railway Catering and Tourism Corporation","Indian Railways Central Ticket Counter","Indian Railway Cargo Transport Company","Indian Railways Coach Testing Centre"],a:0,
+     e:"IRCTC online ticket booking aur catering sambhalti hai."},
+    {l:1,t:"Maths · Average",q:"10, 20 aur 30 ka ausat (average) kitna hai?",
+     o:["15","20","25","30"],a:1,
+     e:"(10+20+30)/3 = 60/3 = 20."},
+    /* ---------- Level 2 · Intermediate (14) ---------- */
+    {l:2,t:"Railway Zones",q:"Eastern Railway ka HQ kahan hai?",
+     o:["Patna","Kolkata","Dhanbad","Guwahati"],a:1,
+     e:"Eastern Railway ka HQ Kolkata me hai."},
+    {l:2,t:"Railway Zones",q:"South Eastern Railway ka HQ kahan hai?",
+     o:["Bhubaneswar","Ranchi","Kolkata (Garden Reach)","Nagpur"],a:2,
+     e:"South Eastern Railway ka HQ Kolkata ke Garden Reach me hai."},
+    {l:2,t:"Railway Zones",q:"North Eastern Railway ka HQ kahan hai?",
+     o:["Varanasi","Gorakhpur","Lucknow","Izzatnagar"],a:1,
+     e:"North Eastern Railway ka HQ Gorakhpur me hai."},
+    {l:2,t:"Maths · Train",q:"180 metre lambi train 54 km/h se chal rahi hai. Ek khambhe ko paar karne me kitna samay lagega?",
+     o:["10 second","12 second","15 second","18 second"],a:1,
+     e:"54 km/h = 15 m/s. Samay = 180/15 = 12 second."},
+    {l:2,t:"Maths · Profit",q:"500 rupaye me kharidi cheez 575 me biki. Labh pratishat kitna hai?",
+     o:["10%","12%","15%","20%"],a:2,
+     e:"Labh = 75, 75/500 × 100 = 15%."},
+    {l:2,t:"Reasoning · Series",q:"Series poori karo: 3, 6, 11, 18, 27, ?",
+     o:["36","38","40","42"],a:1,
+     e:"Antar 3,5,7,9 badh raha hai, agla antar 11 — 27+11 = 38."},
+    {l:2,t:"Reasoning · Coding",q:"Agar CAT = 3120 likha jaye (akshar ki sthiti se), to DOG = ?",
+     o:["4157","4715","4158","5147"],a:0,
+     e:"D=4, O=15, G=7 — isliye DOG = 4157."},
+    {l:2,t:"Science",q:"Prakash sanshleshan (photosynthesis) me paudhe kaun si gas chhodte hain?",
+     o:["Carbon dioxide","Nitrogen","Oxygen","Hydrogen"],a:2,
+     e:"Paudhe CO2 lete hain aur Oxygen chhodte hain."},
+    {l:2,t:"Science",q:"Tatasth (neutral) ghole ka pH maan kitna hota hai?",
+     o:["0","1","7","14"],a:2,
+     e:"pH 7 tatasth hota hai; 7 se kam amliya, zyada kshariya."},
+    {l:2,t:"Railway GK",q:"RRB ka poora naam kya hai?",
+     o:["Railway Recruitment Board","Railway Reservation Bureau","Regional Railway Branch","Railway Revenue Board"],a:0,
+     e:"RRB hi NTPC, Group D jaise Railway exam karata hai."},
+    {l:2,t:"Maths · Speed",q:"72 km/h ko metre/second me badlo to kitna hoga?",
+     o:["18 m/s","20 m/s","22 m/s","25 m/s"],a:1,
+     e:"km/h ko 5/18 se guna karo: 72 × 5/18 = 20 m/s."},
+    {l:2,t:"Maths · Ratio",q:"Do sankhyaon ka anupaat 3:5 hai aur yog 64 hai. Badi sankhya kitni hai?",
+     o:["24","32","40","45"],a:2,
+     e:"Kul hisse 8, ek hissa 8 — badi sankhya 5 × 8 = 40."},
+    {l:2,t:"Reasoning · Direction",q:"Ravi uttar ki ore chala, phir daayein muda, phir dobara daayein muda. Ab woh kis disha me ja raha hai?",
+     o:["Uttar","Purab","Dakshin","Paschim"],a:2,
+     e:"Uttar → daayein Purab → daayein Dakshin."},
+    {l:2,t:"Science",q:"Vitamin C ki kami se kaun si bimari hoti hai?",
+     o:["Rickets","Scurvy","Beri-beri","Night blindness"],a:1,
+     e:"Vitamin C ki kami se masoodon wali bimari Scurvy hoti hai."},
+    /* ---------- Level 3 · Pro (10) ---------- */
+    {l:3,t:"Railway Zones",q:"Central Railway ka HQ kahan hai?",
+     o:["Pune","Nagpur","Mumbai (CSMT)","Bhusawal"],a:2,
+     e:"Central Railway ka HQ Mumbai ke CSMT par hai."},
+    {l:3,t:"Railway Zones",q:"South Central Railway ka HQ kahan hai?",
+     o:["Vijayawada","Secunderabad","Guntur","Nanded"],a:1,
+     e:"South Central Railway ka HQ Secunderabad me hai."},
+    {l:3,t:"Railway GK",q:"Konkan Railway ka HQ kahan hai?",
+     o:["Ratnagiri","Mangalore","Navi Mumbai (Belapur)","Panaji"],a:2,
+     e:"Konkan Railway Corporation ka HQ Navi Mumbai ke Belapur me hai."},
+    {l:3,t:"Maths · Train",q:"Do trainein vipreet dishaon se 60 aur 40 km/h se aa rahi hain, doori 300 km hai. Kitne ghante me milengi?",
+     o:["2 ghante","2.5 ghante","3 ghante","4 ghante"],a:2,
+     e:"Sapeksh speed = 100 km/h, samay = 300/100 = 3 ghante."},
+    {l:3,t:"Maths · Interest",q:"10,000 rupaye par 10% varshik dar se 2 saal ka chakravriddhi byaj (CI) kitna hoga?",
+     o:["2,000","2,100","2,200","1,900"],a:1,
+     e:"Pehle saal 1,000, doosre saal 1,100 — kul CI = 2,100 rupaye."},
+    {l:3,t:"Reasoning · Series",q:"Series poori karo: 1, 4, 9, 16, 25, ?",
+     o:["30","32","36","49"],a:2,
+     e:"Ye vargon ki series hai: 1², 2², 3², 4², 5², 6² = 36."},
+    {l:3,t:"Reasoning · Relation",q:"A, B ki maa hai aur B, C ka pita hai. A ka C se kya rishta hai?",
+     o:["Bua","Dadi","Nani","Mausi"],a:1,
+     e:"Pita ki maa Dadi hoti hai."},
+    {l:3,t:"Science",q:"Hawa me dhvani (sound) ki speed lagbhag kitni hoti hai?",
+     o:["143 m/s","243 m/s","343 m/s","543 m/s"],a:2,
+     e:"Samanya tapman par dhvani ki speed lagbhag 343 m/s hoti hai."},
+    {l:3,t:"Science",q:"Newton ka kaun sa niyam kehta hai — har kriya ki barabar aur vipreet pratikriya hoti hai?",
+     o:["Pehla niyam","Doosra niyam","Teesra niyam","Gurutvakarshan niyam"],a:2,
+     e:"Action-reaction wala Newton ka teesra niyam hai."},
+    {l:3,t:"Maths · Work",q:"A ek kaam 10 din me, B wahi kaam 15 din me karta hai. Dono milkar kitne din me karenge?",
+     o:["5 din","6 din","7 din","8 din"],a:1,
+     e:"Ek din ka kaam = 1/10+1/15 = 1/6, isliye kul 6 din."}
+  ]
+};
+var ALL_QUESTIONS = [];
+Object.keys(QUESTION_PACKS).sort().forEach(function(d){
+  QUESTION_PACKS[d].forEach(function(q){ ALL_QUESTIONS.push(q); });
+});
+
+/* ================= State (session ke andar) ================= */
+var LEVELS = {
+  1:{name:"Level 1 · Basics", time:20, points:100},
+  2:{name:"Level 2 · Intermediate", time:15, points:150},
+  3:{name:"Level 3 · Pro", time:10, points:200}
+};
+var RANKS = [
+  {xp:0,name:"Beginner"},{xp:150,name:"Learner"},{xp:400,name:"Group D Aspirant"},
+  {xp:800,name:"NTPC Aspirant"},{xp:1400,name:"Station Master"},{xp:2200,name:"Railway Master"}
+];
+var BADGES = [
+  {id:"first", ic:"🎓", name:"Pehla Kadam", desc:"Pehla round poora karo"},
+  {id:"starter", ic:"⭐", name:"Starter Star", desc:"Starter me 7+/10 lao"},
+  {id:"level2", ic:"🔓", name:"Level Up", desc:"Level 2 kholo"},
+  {id:"level3", ic:"🚀", name:"Pro Player", desc:"Level 3 kholo"},
+  {id:"daily", ic:"📅", name:"Daily Hero", desc:"Aaj ka Daily poora karo"},
+  {id:"combo", ic:"🔥", name:"Combo King", desc:"Lagatar 5 sahi jawab"},
+  {id:"perfect", ic:"💯", name:"Perfect 10", desc:"10/10 score karo"},
+  {id:"xp1000", ic:"👑", name:"XP 1000", desc:"1000 XP jama karo"}
+];
+var state = {
+  xp:0, streak:0, lastDailyCounted:null, best:null, unlocked:1,
+  goalAnswered:0, badges:{}, dailyBest:{}, played:false
+};
+var round = null, timerId = null;
+
+/* ================= Helpers ================= */
+function $(id){ return document.getElementById(id); }
+function pad(n){ return (n<10?"0":"")+n; }
+function dateKey(d){ return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); }
+function todayKey(){ return dateKey(new Date()); }
+function parseKey(k){ var p=k.split("-"); return new Date(+p[0], +p[1]-1, +p[2]); }
+function fmtDate(k){
+  var d=parseKey(k);
+  var months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  return d.getDate()+" "+months[d.getMonth()]+" "+d.getFullYear();
+}
+function hashSeed(str){
+  var h=2166136261;
+  for(var i=0;i<str.length;i++){ h^=str.charCodeAt(i); h=Math.imul(h,16777619); }
+  return h>>>0;
+}
+function seededRand(seed){
+  var s=seed>>>0;
+  return function(){
+    s=(s+0x6D2B79F5)>>>0;
+    var t=s; t=Math.imul(t^(t>>>15), t|1); t^=t+Math.imul(t^(t>>>7), t|61);
+    return ((t^(t>>>14))>>>0)/4294967296;
+  };
+}
+function shuffle(arr, rand){
+  var a=arr.slice(), r=rand||Math.random;
+  for(var i=a.length-1;i>0;i--){ var j=Math.floor(r()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+function prepare(qs, rand){
+  return qs.map(function(q){
+    var opts=q.o.map(function(text,i){ return {text:text, correct:i===q.a}; });
+    return {t:q.t, q:q.q, e:q.e, opts:shuffle(opts, rand)};
+  });
+}
+function rankFor(xp){
+  var cur=RANKS[0], next=null;
+  for(var i=0;i<RANKS.length;i++){ if(xp>=RANKS[i].xp) cur=RANKS[i]; else { next=RANKS[i]; break; } }
+  return {cur:cur, next:next};
+}
+function award(id, fresh){
+  if(!state.badges[id]){ state.badges[id]=true; if(fresh) fresh.push(id); }
+}
+
+/* ================= Home render ================= */
+var selectedDate = todayKey();
+
+function renderHome(){
+  $("stXP").textContent = state.xp;
+  $("stStreak").textContent = state.streak+" 🔥";
+  $("stBest").textContent = state.best===null ? "—" : state.best+"/10";
+  $("stLevel").textContent = "Level "+state.unlocked;
+  var r=rankFor(state.xp);
+  $("stRank").textContent=r.cur.name;
+  $("stRankNext").textContent = r.next ? "· agla rank "+r.next.name+" ("+(r.next.xp-state.xp)+" XP aur)" : "· sabse ooncha rank!";
+  var g=Math.min(state.goalAnswered,10);
+  $("goalText").textContent=g+" / 10 sawal"+(g>=10?" · Goal poora! 🎉":"");
+  $("goalBar").style.width=(g*10)+"%";
+  $("starterPill").textContent = state.played ? "⭐ Dobara practice karo" : "⭐ Pehli baar? Yahan se shuru karo";
+
+  [2,3].forEach(function(lv){
+    var card=$("lvlCard"+lv), btn=card.querySelector("button"), lock=$("lock"+lv);
+    if(state.unlocked>=lv){
+      card.classList.remove("locked"); btn.disabled=false;
+      btn.textContent="Level "+lv+" Khelo"; lock.style.display="none";
+    }else{
+      card.classList.add("locked"); btn.disabled=true;
+      btn.textContent="🔒 Band Hai"; lock.style.display="";
+    }
+  });
+
+  /* Date chips: pichhle 7 din */
+  var chips=$("dateChips"); chips.innerHTML="";
+  var days=["Ravi","Som","Mangal","Budh","Guru","Shukra","Shani"];
+  for(var i=0;i<7;i++){
+    (function(i){
+      var d=new Date(); d.setDate(d.getDate()-i);
+      var k=dateKey(d);
+      var b=document.createElement("button");
+      b.type="button"; b.className="chip"+(k===selectedDate?" sel":"");
+      var label = i===0 ? "★ Aaj" : (i===1 ? "Kal" : days[d.getDay()]);
+      var best = state.dailyBest[k]!==undefined ? " · Best "+state.dailyBest[k]+"/10" : "";
+      b.innerHTML=label+"<small>"+fmtDate(k)+best+"</small>";
+      b.addEventListener("click",function(){ selectDate(k); });
+      chips.appendChild(b);
+    })(i);
+  }
+  var input=$("dateInput");
+  input.max=todayKey(); input.value=selectedDate;
+  var best=state.dailyBest[selectedDate];
+  $("dateBest").innerHTML = selectedDate===todayKey()
+    ? "Chuni hui date: <b>Aaj ("+fmtDate(selectedDate)+")</b>"+(best!==undefined?" · Aaj ka best: <b>"+best+"/10</b>":" · Aaj ka set abhi khela nahi")
+    : "Chuni hui date: <b>"+fmtDate(selectedDate)+"</b>"+(best!==undefined?" · Is date ka best: <b>"+best+"/10</b>":" · Is date ka set abhi khela nahi")+" · Purani date se streak nahi badhti.";
+  $("selectedBtn").textContent = selectedDate===todayKey() ? "📅 Aaj Ka Set Khelo" : "📅 "+fmtDate(selectedDate)+" Ka Set Khelo";
+
+  /* Badges */
+  var grid=$("badgeGrid"); grid.innerHTML="";
+  BADGES.forEach(function(b){
+    var div=document.createElement("div");
+    div.className="bdg"+(state.badges[b.id]?" won":"");
+    div.innerHTML='<div class="ic">'+(state.badges[b.id]?b.ic:"🔒")+'</div><b>'+b.name+"</b><span>"+b.desc+"</span>";
+    grid.appendChild(div);
+  });
+}
+function selectDate(k){
+  if(k>todayKey()){ /* future locked */
+    $("dateBest").innerHTML="🔒 <b>"+fmtDate(k)+"</b> aane wali date hai — ye set usi din khulega.";
+    $("dateInput").value=selectedDate;
+    return;
+  }
+  selectedDate=k; renderHome();
+}
+$("dateInput").addEventListener("change",function(){ if(this.value) selectDate(this.value); });
+
+/* ================= Quiz engine ================= */
+function show(view){
+  ["homeView","quizView","resultView"].forEach(function(v){ $(v).classList.toggle("hidden", v!==view); });
+  $("bottomBar").classList.toggle("hidden", view==="quizView");
+  window.scrollTo(0,0);
+}
+function startRound(cfg){
+  var qs, rand=null;
+  if(cfg.mode==="daily"){
+    rand=seededRand(hashSeed("railway-daily-"+cfg.date));
+    qs=shuffle(ALL_QUESTIONS, rand).slice(0,10);
+  }else if(cfg.mode==="starter"){
+    qs=shuffle(ALL_QUESTIONS.filter(function(q){return q.l===1;})).slice(0,10);
+  }else{
+    qs=shuffle(ALL_QUESTIONS.filter(function(q){return q.l===cfg.level;})).slice(0,10);
+  }
+  round={
+    mode:cfg.mode, level:cfg.level||1, date:cfg.date||null,
+    label:cfg.label, time:cfg.time, points:cfg.points,
+    questions:prepare(qs, rand), idx:0, score:0, pointsEarned:0,
+    combo:0, bestCombo:0, answered:false, timeLeft:cfg.time, hintUsed:false
+  };
+  show("quizView");
+  renderQuestion();
+}
+function startStarter(){ startRound({mode:"starter",level:1,label:"⭐ Starter Round",time:20,points:100}); }
+function startLevel(lv){
+  if(state.unlocked<lv) return;
+  startRound({mode:"level",level:lv,label:LEVELS[lv].name,time:LEVELS[lv].time,points:LEVELS[lv].points});
+}
+function startDaily(k){
+  if(k>todayKey()){ selectDate(k); return; }
+  var isToday = k===todayKey();
+  startRound({mode:"daily",date:k,label:(isToday?"★ Aaj Ka Daily Challenge":"📅 Daily · "+fmtDate(k)),time:15,points:150});
+}
+function renderQuestion(){
+  var q=round.questions[round.idx];
+  round.answered=false; round.timeLeft=round.time;
+  $("qMode").textContent=round.label;
+  $("qCount").textContent=(round.idx+1)+"/"+round.questions.length;
+  $("qScore").textContent=round.score;
+  $("qCombo").textContent=round.combo>=2 ? "🔥 Combo x"+round.combo : "";
+  $("qProgress").style.width=(round.idx/round.questions.length*100)+"%";
+  $("qTopic").textContent=q.t;
+  $("qText").textContent=q.q;
+  var fb=$("qFeedback"); fb.className="feedback"; fb.innerHTML="";
+  $("nextBtn").classList.add("hidden");
+  var hb=$("hintBtn"); hb.classList.toggle("hidden", round.hintUsed); hb.disabled=false;
+  $("nextBtn").textContent = round.idx===round.questions.length-1 ? "Result Dekho 🏆" : "Agla Sawal →";
+
+  var box=$("qOpts"); box.innerHTML="";
+  var keys=["A","B","C","D"];
+  q.opts.forEach(function(opt,i){
+    var b=document.createElement("button");
+    b.type="button"; b.className="opt";
+    b.innerHTML='<span class="key">'+keys[i]+'</span><span></span>';
+    b.querySelector("span:last-child").textContent=opt.text;
+    b.addEventListener("click",function(){ answer(i); });
+    box.appendChild(b);
+  });
+  startTimer();
+}
+var timerPaused=false;
+function pauseTimer(){
+  if(round && !round.answered && timerId){ stopTimer(); timerPaused=true; }
+}
+function resumeTimer(){
+  if(round && !round.answered && timerPaused){ timerPaused=false; startTimer(round.timeLeft); }
+}
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden) pauseTimer(); else resumeTimer();
+});
+function startTimer(seconds){
+  stopTimer(); updateTimer();
+  var started=Date.now(), total=(seconds!==undefined?seconds:round.time)*1000;
+  timerId=setInterval(function(){
+    var left=total-(Date.now()-started);
+    round.timeLeft=Math.max(0,left/1000);
+    updateTimer();
+    if(left<=0){ stopTimer(); answer(-1); }
+  },100);
+}
+function stopTimer(){ if(timerId){ clearInterval(timerId); timerId=null; } }
+function updateTimer(){
+  var pct=Math.max(0,round.timeLeft/round.time*100);
+  var bar=$("timerBar");
+  bar.style.width=pct+"%";
+  bar.classList.toggle("low", round.timeLeft<=5);
+  $("timerNum").textContent=Math.ceil(round.timeLeft)+"s";
+}
+function answer(picked){
+  if(round.answered) return;
+  round.answered=true; stopTimer();
+  var q=round.questions[round.idx];
+  var correctIdx=q.opts.findIndex(function(o){return o.correct;});
+  var isRight = picked===correctIdx;
+  var btns=$("qOpts").children;
+  for(var i=0;i<btns.length;i++){
+    btns[i].disabled=true;
+    if(i===correctIdx) btns[i].classList.add("correct");
+    else if(i===picked) btns[i].classList.add("wrong");
+  }
+  state.goalAnswered++;
+  $("hintBtn").classList.add("hidden");
+  beep(isRight?880:220);
+  var fb=$("qFeedback"), gained=0;
+  if(isRight){
+    round.score++; round.combo++;
+    round.bestCombo=Math.max(round.bestCombo,round.combo);
+    var timeBonus=Math.round(round.timeLeft)*5;
+    var comboBonus=round.combo>=3 ? (round.combo-2)*20 : 0;
+    gained=round.points+timeBonus+comboBonus;
+    round.pointsEarned+=gained;
+    fb.className="feedback show good";
+    fb.innerHTML="<b>✅ Sahi jawab! +"+gained+" points"+(comboBonus?" (combo bonus +"+comboBonus+")":"")+"</b>";
+  }else{
+    round.combo=0;
+    fb.className="feedback show miss";
+    fb.innerHTML="<b>"+(picked===-1?"⏰ Samay khatm!":"❌ Galat jawab.")+" Sahi jawab: "+q.opts[correctIdx].text+"</b>";
+  }
+  var exp=document.createElement("span"); exp.textContent=q.e; fb.appendChild(exp);
+  $("qScore").textContent=round.score;
+  $("qCombo").textContent=round.combo>=2 ? "🔥 Combo x"+round.combo : "";
+  $("qProgress").style.width=((round.idx+1)/round.questions.length*100)+"%";
+  $("nextBtn").classList.remove("hidden");
+  $("nextBtn").focus({preventScroll:true});
+}
+function applyHint(){
+  if(!round || round.answered || round.hintUsed) return;
+  round.hintUsed=true;
+  var q=round.questions[round.idx];
+  var wrong=[];
+  q.opts.forEach(function(o,i){ if(!o.correct) wrong.push(i); });
+  shuffle(wrong).slice(0,2).forEach(function(i){
+    var b=$("qOpts").children[i]; b.disabled=true; b.classList.add("hinted");
+  });
+  $("hintBtn").classList.add("hidden");
+}
+$("hintBtn").addEventListener("click",function(){
+  /* Rewarded ad available ho to pehle woh, warna hint seedha milta hai */
+  try{
+    if(YT && YT.ads && typeof YT.ads.requestRewardedAd==="function"){
+      var p=YT.ads.requestRewardedAd();
+      if(p && typeof p.then==="function"){ p.then(applyHint).catch(applyHint); return; }
+    }
+  }catch(e){}
+  applyHint();
+});
+$("nextBtn").addEventListener("click",function(){
+  if(round.idx<round.questions.length-1){ round.idx++; renderQuestion(); }
+  else finishRound();
+});
+
+/* ================= Result ================= */
+function finishRound(){
+  var fresh=[];
+  state.played=true;
+  var score=round.score, total=round.questions.length;
+  var xpGain=Math.round(round.pointsEarned/10);
+  state.xp+=xpGain;
+  if(state.best===null || score>state.best) state.best=score;
+
+  award("first",fresh);
+  if(round.mode==="starter" && score>=7) award("starter",fresh);
+  if(round.bestCombo>=5) award("combo",fresh);
+  if(score===total) award("perfect",fresh);
+  if(state.xp>=1000) award("xp1000",fresh);
+
+  var unlockedNow=0;
+  if(round.mode!=="daily" && score>=5){
+    if(round.level===1 && state.unlocked<2){ state.unlocked=2; unlockedNow=2; award("level2",fresh); }
+    if(round.level===2 && state.unlocked<3){ state.unlocked=3; unlockedNow=3; award("level3",fresh); }
+  }
+
+  var streakMsg="";
+  if(round.mode==="daily"){
+    var prev=state.dailyBest[round.date];
+    if(prev===undefined || score>prev) state.dailyBest[round.date]=score;
+    if(round.date===todayKey()){
+      award("daily",fresh);
+      if(state.lastDailyCounted!==round.date){
+        var y=new Date(); y.setDate(y.getDate()-1);
+        state.streak = (state.lastDailyCounted===dateKey(y)) ? state.streak+1 : 1;
+        state.lastDailyCounted=round.date;
+        streakMsg=" Streak badh gayi: "+state.streak+" din 🔥";
+      }else{
+        streakMsg=" Aaj ki streak pehle hi gin li gayi hai: "+state.streak+" din 🔥";
+      }
+    }
+  }
+
+  /* Title + near-miss message */
+  var title, msg;
+  if(score===total){ title="Perfect Score! 🏆"; msg="10 ke 10 sahi — Railway exam ke asli champion ho aap!"; }
+  else if(score>=8){ title="Bahut Badhiya! 🎉"; msg="Sirf "+(total-score)+" sawal chooka — perfect score ke bilkul paas ho."; }
+  else if(score>=5){ title="Achha Khela! 👍"; msg="Neenv pakki ho rahi hai. Galat sawalon ki samajh padhkar ek baar aur try karo."; }
+  else if(score===4 && round.mode!=="daily" && round.level<3 && state.unlocked<=round.level){
+    title="Bas Thoda Sa Aur! 💪";
+    msg="Near miss! Sirf 1 sawal aur sahi hota to Level "+(round.level+1)+" khul jata. Ek baar phir try karo.";
+  }
+  else if(score>=3){ title="Koshish Jaari Rakho! 📚"; msg="Har galat jawab ek nayi seekh hai. Upar ki samajh padho aur dobara khelo."; }
+  else{ title="Shuruaat Ho Gayi! 🌱"; msg="Starter Round ke sawal dobara khelo — Railway GK aur basics pakke hote hi score badhne lagega."; }
+  if(unlockedNow) msg+=" 🔓 Level "+unlockedNow+" khul gaya hai!";
+  msg+=streakMsg;
+
+  $("rScore").textContent=score+"/"+total;
+  $("rTitle").textContent=title;
+  $("rMsg").textContent=msg;
+  $("rPoints").textContent=round.pointsEarned;
+  $("rXP").textContent="+"+xpGain;
+  $("rCombo").textContent=round.bestCombo;
+  var showStreak = round.mode==="daily" && round.date===todayKey();
+  $("rStreakWrap").classList.toggle("hidden",!showStreak);
+  if(showStreak) $("rStreak").textContent=state.streak+" 🔥";
+
+  var nb=$("rBadges"); nb.innerHTML="";
+  fresh.forEach(function(id){
+    var b=BADGES.filter(function(x){return x.id===id;})[0];
+    var div=document.createElement("div"); div.className="nb";
+    div.textContent="🏅 Naya badge mila: "+b.ic+" "+b.name+" — "+b.desc;
+    nb.appendChild(div);
+  });
+
+  var nextBtn=$("rNextLevel");
+  if(unlockedNow){
+    nextBtn.classList.remove("hidden");
+    nextBtn.textContent="🔓 Level "+unlockedNow+" Khelo →";
+    nextBtn.onclick=function(){ startLevel(unlockedNow); };
+  }else nextBtn.classList.add("hidden");
+
+  var finished=round;
+  $("rAgain").onclick=function(){
+    if(finished.mode==="starter") startStarter();
+    else if(finished.mode==="daily") startDaily(finished.date);
+    else startLevel(finished.level);
+  };
+  sdkSave(); sdkInterstitial();
+  show("resultView");
+  if(score>=8) celebrate();
+  renderHome();
+}
+function celebrate(){
+  if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var box=document.createElement("div"); box.className="confetti";
+  var colors=["#f5b921","#ffd75e","#2fbf71","#4da3ff","#ef5350","#ffffff"];
+  for(var i=0;i<70;i++){
+    var p=document.createElement("i");
+    p.style.left=(Math.random()*100)+"%";
+    p.style.background=colors[i%colors.length];
+    p.style.animationDuration=(2.2+Math.random()*1.8)+"s";
+    p.style.animationDelay=(Math.random()*0.6)+"s";
+    box.appendChild(p);
+  }
+  document.body.appendChild(box);
+  setTimeout(function(){ box.remove(); },5200);
+}
+$("rHome").addEventListener("click",function(){ renderHome(); show("homeView"); });
+
+/* ================= Wiring ================= */
+$("starterBtn").addEventListener("click",startStarter);
+$("barStarter").addEventListener("click",startStarter);
+$("todayBtn").addEventListener("click",function(){ startDaily(todayKey()); });
+$("barDaily").addEventListener("click",function(){ startDaily(todayKey()); });
+$("selectedBtn").addEventListener("click",function(){ startDaily(selectedDate); });
+document.querySelectorAll("[data-level]").forEach(function(btn){
+  btn.addEventListener("click",function(){ startLevel(+btn.getAttribute("data-level")); });
+});
+renderHome();
+sdkLoad();
+</script>
+</body>
+</html>
