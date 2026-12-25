@@ -15,19 +15,22 @@
     --line:rgba(255,255,255,.14); --radius:20px;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{height:100%}
+  html{height:auto;overflow-y:auto;-webkit-text-size-adjust:100%}
   body{
-    margin:0; color:var(--ink);
+    margin:0; color:var(--ink); height:auto; overflow-y:auto;
+    touch-action:auto; -webkit-overflow-scrolling:touch;
     font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
     background:
       radial-gradient(900px 520px at 85% -10%, rgba(255,194,51,.20), transparent 60%),
       radial-gradient(760px 560px at -10% 110%, rgba(56,110,255,.35), transparent 60%),
       linear-gradient(160deg,var(--navy2),var(--navy) 55%,#04102a);
     min-height:100dvh; overflow-x:hidden;
-    padding:max(env(safe-area-inset-top,0px),10px) 14px max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px),12px);
-    display:flex; align-items:center; justify-content:center;
+    padding:max(env(safe-area-inset-top,0px),14px) 14px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    display:block;
   }
-  .shell{width:min(760px,100%); margin:auto}
+  /* Start screen par neeche fixed Play bar ke liye jagah, taaki koi content uske peeche na chhupe */
+  body.on-start{padding-bottom:calc(122px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .shell{width:min(760px,100%); margin:0 auto}
   .screen{display:none}
   .screen.active{display:block; animation:pop .28s ease}
   @keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -238,6 +241,39 @@
   @keyframes confettiFall{to{transform:translateY(108vh) rotate(680deg);opacity:.15}}
   @media (prefers-reduced-motion:reduce){#confetti{display:none}}
 
+  /* ---------- Hamesha dikhne wala neeche ka Play bar (start screen) ---------- */
+  .actionbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:30;
+    background:rgba(4,16,42,.97);border-top:1px solid var(--line);
+    padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  body.on-start .actionbar{display:block}
+  .actionbar-inner{width:min(760px,100%);margin:0 auto}
+  .actionhint{margin:0 0 7px;text-align:center;color:var(--muted);font-size:12.5px;font-weight:700}
+  .actionbar .play{min-height:60px}
+  /* Quiz ka Next aur result ka Play Again bhi neeche chipke rahen, scroll me khoye nahi */
+  .next.show{position:sticky;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:5}
+  #againBtn{position:sticky;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:5}
+
+  /* ---------- Chhoti screen par compact spacing ---------- */
+  @media (max-width:520px){
+    h1{font-size:clamp(32px,9.5vw,40px);margin:11px 0 7px}
+    .tagline{font-size:15px;line-height:1.45;margin-bottom:13px}
+    .welcome{padding:14px;margin-bottom:13px}
+    .welcome p{font-size:14.5px;margin-bottom:9px}
+    .welcome ul{font-size:13.5px;line-height:1.5;margin-bottom:11px}
+    .starter{min-height:57px;font-size:19px}
+    .returning{padding:13px 15px;margin-bottom:12px}
+    .how{gap:8px;margin-bottom:11px}.how div{padding:10px 7px}
+    .scoring{padding:11px 13px;font-size:14px;margin-bottom:13px}
+    .subjects{gap:8px;margin-bottom:15px}
+    .subject{min-height:56px;padding:9px 12px}.subject b{font-size:16px}
+    .subject span{font-size:12px}
+    .levels{gap:8px}.level{min-height:56px;padding:8px 4px}
+    .level b{font-size:15px}.level span{font-size:11.5px}
+    .level-note{margin-bottom:14px}
+    .play{min-height:59px}.daily{min-height:58px}
+    .rankbox{padding:13px 15px}.goal{padding:11px 14px}
+    .opt{min-height:55px}
+  }
   @media (max-height:640px){
     h1{font-size:clamp(30px,7vh,44px);margin:10px 0 6px}
     .tagline{margin-bottom:12px;font-size:15px}
@@ -251,7 +287,7 @@
   }
 </style>
 </head>
-<body>
+<body class="on-start">
 <main class="shell">
 
   <!-- START -->
@@ -390,6 +426,13 @@
     <p class="credit">Professional Education</p>
   </section>
 </main>
+
+<div class="actionbar" id="actionBar">
+  <div class="actionbar-inner">
+    <p class="actionhint">↓ Scroll karke subject / level / Daily chuno</p>
+    <button class="play" id="actionPlayBtn" type="button">★ Starter Round Shuru Karo</button>
+  </div>
+</div>
 
 <div id="confetti" aria-hidden="true"></div>
 <div class="paused" id="pausedOverlay" role="dialog" aria-label="Game paused">
@@ -614,9 +657,24 @@
 
   var $ = function(id){ return document.getElementById(id); };
   var screens = { start:$("startScreen"), quiz:$("quizScreen"), result:$("resultScreen") };
+  var pickedChoice = false;
+  var actionMode = "starter";
+  /* Neeche wala hamesha-dikhne-wala button: pehli baar Starter, warna chuna hua Play */
+  function syncActionBar(){
+    var firstTime = !$("welcomePanel").hidden;
+    if (firstTime && !pickedChoice){
+      actionMode = "starter";
+      $("actionPlayBtn").textContent = "★ Starter Round Shuru Karo";
+    } else {
+      actionMode = "normal";
+      $("actionPlayBtn").textContent = $("playBtn").textContent;
+    }
+  }
 
   function show(name){
     for (var k in screens) screens[k].classList.toggle("active", k === name);
+    document.body.classList.toggle("on-start", name === "start");
+    if (name === "start") syncActionBar();
     window.scrollTo(0,0);
   }
   function shuffle(arr){
@@ -748,6 +806,7 @@
       $("returnText").innerHTML = bits.join(" · ") + "<br />" + dailyLine;
     }
     $("dailyBtn").classList.toggle("highlight", hasPlayed && dailyDate !== todayStr());
+    syncActionBar();
     /* Rank + XP */
     var cr = currentRank();
     $("rankTitle").textContent = "★ " + cr.rank.title;
@@ -869,6 +928,8 @@
       btns[i].setAttribute("aria-pressed", on ? "true" : "false");
     }
     $("playBtn").textContent = "▶  Play Karo · " + subjectLabel();
+    pickedChoice = true;
+    syncActionBar();
   }
 
   function renderLevels(){
@@ -902,7 +963,9 @@
       return;
     }
     selectedLevel = lvl;
+    pickedChoice = true;
     renderLevels();
+    syncActionBar();
   }
 
   function renderDaily(){
@@ -995,6 +1058,7 @@
     });
 
     remaining = roundTime;
+    window.scrollTo(0,0);
     drawTimer();
     if (!paused) startTimer();
   }
@@ -1083,6 +1147,7 @@
     drawTimer();
     $("feedback").classList.add("show");
     $("nextBtn").classList.add("show");
+    try { $("nextBtn").scrollIntoView({ block:"nearest", behavior:"smooth" }); } catch(e){}
     try { $("nextBtn").focus({ preventScroll:true }); } catch(e){ $("nextBtn").focus(); }
   }
 
@@ -1277,6 +1342,9 @@
 
   /* ================= Controls ================= */
   $("playBtn").addEventListener("click", function(){ startRound("normal"); });
+  $("actionPlayBtn").addEventListener("click", function(){
+    if (screens.start.classList.contains("active")) startRound(actionMode);
+  });
   $("againBtn").addEventListener("click", function(){ startRound(mode); });
   $("dailyBtn").addEventListener("click", function(){ startRound("daily"); });
   $("starterBtn").addEventListener("click", function(){ startRound("starter"); });
