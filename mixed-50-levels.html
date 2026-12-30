@@ -252,4 +252,19 @@ setTimeout(clean,500);setTimeout(clean,1500);})();
  sk.onclick=function(){if(window.idx!==undefined){idx++;if(idx<PER)ask();else finish();}};
  game.appendChild(sk);
 })();
+</script>
+<script>/*game-focus-v1*/
+(function(){
+ var origShow=window.show;
+ window.show=function(id){
+  var hide=(id==="game");
+  document.querySelectorAll(".hero,#profileCard,#gsCard,#path,#lvlSub,#prog").forEach(function(el){el.style.display=hide?"none":"";});
+  if(origShow)origShow(id);
+  if(hide)window.scrollTo(0,0);
+ };
+ /* default 20 pakka, purani setting 10 ho to reset */
+ try{var s=JSON.parse(localStorage.getItem("quizSettings")||"null");
+  if(s&&s.count!==20){s.count=20;localStorage.setItem("quizSettings",JSON.stringify(s));if(window.SET)SET.count=20;}
+ }catch(e){}
+})();
 </script></body></html>
