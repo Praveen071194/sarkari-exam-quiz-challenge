@@ -36,6 +36,8 @@ body{background:radial-gradient(900px 500px at 20% -10%,#3550a8 0,transparent 60
 <div class="path" id="path"></div>
 <section id="menu" class="card"><b>Level chuno</b><p class="note">Upar line par scroll karo — pass level hara, current level gold bada, aage wale par taala. Har player ko har level me alag random sawal milenge.</p>
 <p id="menuInfo"></p></section>
+<section class="card"><b>🎯 Kaise Khelen</b><p class="note">1️⃣ Level chuno &nbsp; 2️⃣ 10 sawal, har sawal time ke saath &nbsp; 3️⃣ 8+ sahi = pass, next level khulega &nbsp; 4️⃣ Har baar alag random sawal</p>
+<p>🏅 XP kamao &nbsp; ⭐ Rank badhao &nbsp; 👑 Sarkari Star bano</p></section>
 <section id="game" class="card hidden"><div class="note" id="qMeta"></div><h2 id="qText"></h2><div id="opts"></div><p id="feed"></p></section>
 <section id="result" class="card hidden"><h2 id="resTitle"></h2><p id="resText"></p></section>
 </div>
@@ -130,4 +132,14 @@ $("musicBtn").onclick=function(){
 };
 render();
 try{if(window.ytgame&&ytgame.game){ytgame.game.firstFrameReady&&ytgame.game.firstFrameReady();ytgame.game.gameReady&&ytgame.game.gameReady();}}catch(e){}
+</script><script>/*level-only-v2 hide whole daily card*/
+(function(){function clean(){
+ document.querySelectorAll("section,div,button,a").forEach(function(el){
+  var t=(el.textContent||"");
+  if(/DATE SELECT KARO|Aaj Khelo \(Play Today\)|Aaj ka Daily sawal set/.test(t)&&t.length<900){el.style.display="none";}
+ });
+ document.querySelectorAll("button,a").forEach(function(el){if(/Daily|Date Select|Aaj Khelo/i.test(el.textContent||""))el.style.display="none";});
+}
+if(document.readyState!=="loading")clean();else document.addEventListener("DOMContentLoaded",clean);
+setTimeout(clean,500);setTimeout(clean,1500);})();
 </script></body></html>

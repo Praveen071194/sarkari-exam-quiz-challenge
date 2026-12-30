@@ -1026,5 +1026,15 @@ document.addEventListener('click',function(e){
 <script>/*level-only-v1: date/daily hatao, sirf level*/
 (function(){function clean(){document.querySelectorAll("button,a").forEach(function(el){var t=(el.textContent||"");if(/Aaj ka Daily|Daily Challenge|Date Select|Purani date/i.test(t)){el.style.display="none";}});}
 if(document.readyState!=="loading")clean();else document.addEventListener("DOMContentLoaded",clean);setTimeout(clean,600);})();
+</script><script>/*level-only-v2 hide whole daily card*/
+(function(){function clean(){
+ document.querySelectorAll("section,div,button,a").forEach(function(el){
+  var t=(el.textContent||"");
+  if(/DATE SELECT KARO|Aaj Khelo \(Play Today\)|Aaj ka Daily sawal set/.test(t)&&t.length<900){el.style.display="none";}
+ });
+ document.querySelectorAll("button,a").forEach(function(el){if(/Daily|Date Select|Aaj Khelo/i.test(el.textContent||""))el.style.display="none";});
+}
+if(document.readyState!=="loading")clean();else document.addEventListener("DOMContentLoaded",clean);
+setTimeout(clean,500);setTimeout(clean,1500);})();
 </script></body>
 </html>
