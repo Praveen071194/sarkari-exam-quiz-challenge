@@ -70,7 +70,7 @@
   .dots{display:inline-flex;gap:7px}
   .dot{width:17px;height:17px;border-radius:50%;border:2px solid var(--gold);display:inline-block}
   .dot.on{background:var(--gold)}
-  .levels{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:10px}
   .level{background:rgba(255,255,255,.05);border:2px solid rgba(255,255,255,.12);border-radius:16px;
     padding:15px 10px;text-align:center;color:var(--ink);cursor:pointer;min-height:118px;font-family:inherit}
   .level .ln{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.6px}
@@ -499,9 +499,16 @@ var ALL_QUESTIONS = [];
 QUESTION_PACKS.forEach(function(p){ ALL_QUESTIONS = ALL_QUESTIONS.concat(p.questions); });
 
 var LEVELS = {
-  1:{name:"Level 1", title:"Easy",   time:20, base:100},
-  2:{name:"Level 2", title:"Medium", time:15, base:150},
-  3:{name:"Level 3", title:"Hard",   time:10, base:200}
+  1:{name:"Level 1", title:"Shuruaat", qlevel:1, time:20, base:100},
+  2:{name:"Level 2", title:"Easy", qlevel:1, time:18, base:120},
+  3:{name:"Level 3", title:"Easy+", qlevel:1, time:15, base:140},
+  4:{name:"Level 4", title:"Medium", qlevel:2, time:15, base:160},
+  5:{name:"Level 5", title:"Medium+", qlevel:2, time:13, base:180},
+  6:{name:"Level 6", title:"Tough", qlevel:2, time:12, base:200},
+  7:{name:"Level 7", title:"Hard", qlevel:3, time:12, base:230},
+  8:{name:"Level 8", title:"Hard+", qlevel:3, time:10, base:260},
+  9:{name:"Level 9", title:"Expert", qlevel:3, time:9, base:300},
+  10:{name:"Level 10", title:"Sarkari Star", qlevel:3, time:8, base:350}
 };
 var RANKS = [
   {xp:0, name:"Beginner 🌱"}, {xp:500, name:"Student 📚"}, {xp:1500, name:"Achiever ⭐"},
@@ -644,7 +651,7 @@ function renderStart(){
   }
   /* Levels */
   var row = $("levelRow"); row.innerHTML = "";
-  [1,2,3].forEach(function(lv){
+  [1,2,3,4,5,6,7,8,9,10].forEach(function(lv){
     var L = LEVELS[lv], locked = lv > save.unlockedLevel;
     var b = document.createElement("button");
     b.className = "level" + (locked ? " locked" : "") + (selectedLevel===lv && !locked ? " sel" : "");
@@ -660,7 +667,7 @@ function renderStart(){
   if(selectedLevel > save.unlockedLevel) selectedLevel = save.unlockedLevel;
   var SL = LEVELS[selectedLevel];
   $("playBtn").firstChild.textContent = save.hasPlayed ? "▶ Khel Shuru Karo" : "▶ Starter Round Shuru Karo";
-  $("playSub").textContent = SL.name+" · "+SL.title+" · "+SL.time+" sec/sawal · "+SL.base+" pts";
+  $("playSub").textContent = SL.name+"/10 · "+SL.title+" · "+SL.time+" sec/sawal · "+SL.base+" pts" + (save.unlockedLevel<10 ? " · 5+ sahi = Level "+(save.unlockedLevel+1)+" unlock" : " · Saare level khul gaye! 👑");
   if(!save.dailyScores) save.dailyScores = {};
   if(save.lastDailyDate && save.dailyScores[save.lastDailyDate] === undefined && save.dailyBest > 0)
     save.dailyScores[save.lastDailyDate] = save.dailyBest; /* purana save migrate */
@@ -738,7 +745,7 @@ function startRound(mode, dailyDate){
     modeLabel = "📅 Daily · " + fmtDate(iso) + (iso === todayKey() ? " (Aaj)" : "");
     var dailyIso = iso;
   }else{
-    var pool = ALL_QUESTIONS.filter(function(q){ return q.level === selectedLevel; });
+    var pool = ALL_QUESTIONS.filter(function(q){ return q.level === LEVELS[selectedLevel].qlevel; });
     questions = shuffle(pool).slice(0,10);
     timePerQ = LEVELS[selectedLevel].time; base = LEVELS[selectedLevel].base;
     modeLabel = LEVELS[selectedLevel].name + " · " + LEVELS[selectedLevel].title;
@@ -951,7 +958,7 @@ function showResult(g){
         save.dailyScores[iso] + (newBest && prevBest !== undefined ? " (naya best! 🎉)" : "") +
         ". Streak sirf aaj ka challenge khelne par badhti hai — aaj ka bhi khelo!";
     }
-  }else if(g.level < 3){
+  }else if(g.level < 10){
     if(g.correct >= 5 && save.unlockedLevel < g.level+1){
       save.unlockedLevel = g.level+1;
       earnBadge("level"+(g.level+1), newBadges);
