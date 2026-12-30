@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taxwaala PYQ — Previous Year Questions | Sab Exam, Sab Subject, Sab Year</title>
+<meta name="description" content="SSC, Banking, Railway, UPSC aur sab sarkari exam ke Previous Year Question Papers solve karo. Submit ke baad har sawal ka detailed solution Hinglish me. Professional Education by Nikita Nagar Associate.">
+<style>
+:root{--navy:#0b2a4a;--teal:#0e7c7b;--gold:#f2a81d;--bg:#f4f7fb;--card:#fff;--text:#16283c;--muted:#5b6b7d;--green:#1a9e54;--red:#d64545;--border:#dde6f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+header{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.hbar{max-width:1100px;margin:auto;display:flex;align-items:center;gap:10px;padding:10px 14px}
+.logo{font-weight:800;font-size:1.15rem;letter-spacing:.2px;cursor:pointer;white-space:nowrap}
+.logo span{color:var(--gold)}
+.logo small{display:block;font-size:.62rem;font-weight:600;color:#bcd2ea;letter-spacing:.4px}
+nav{margin-left:auto;display:flex;gap:4px;align-items:center}
+nav button{background:none;border:0;color:#dce9f7;font:inherit;font-size:.92rem;padding:8px 10px;border-radius:8px;cursor:pointer}
+nav button:hover{background:rgba(255,255,255,.12);color:#fff}
+.btn{display:inline-block;background:var(--teal);color:#fff;border:0;font:inherit;font-weight:700;padding:11px 20px;border-radius:10px;cursor:pointer;text-decoration:none;text-align:center}
+.btn:hover{filter:brightness(1.08)}
+.btn.gold{background:var(--gold);color:#3a2703}
+.btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--border)}
+.btn.small{padding:8px 14px;font-size:.9rem}
+.btn:disabled{background:#c4cfdb;color:#5b6b7d;cursor:not-allowed}
+.wrap{max-width:1100px;margin:auto;padding:18px 14px 60px}
+.hero{background:linear-gradient(135deg,var(--navy),#11497e 60%,var(--teal));color:#fff;border-radius:18px;padding:30px 22px;margin-bottom:20px}
+.hero h1{font-size:clamp(1.5rem,4.5vw,2.3rem);line-height:1.2;margin-bottom:8px}
+.hero h1 span{color:var(--gold)}
+.hero p{color:#d7e6f5;max-width:640px;margin-bottom:16px}
+.searchbar{display:flex;gap:8px;max-width:560px}
+.searchbar input{flex:1;padding:12px 14px;border-radius:10px;border:0;font:inherit;min-width:0}
+.stats{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px}
+.stats div b{font-size:1.3rem;color:var(--gold);display:block}
+.stats div span{font-size:.8rem;color:#c6daee}
+h2.sec{font-size:1.25rem;margin:22px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.examcard{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 14px;cursor:pointer;transition:.15s}
+.examcard:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(11,42,74,.12);border-color:var(--teal)}
+.examcard .ico{font-size:1.7rem}
+.examcard h3{font-size:1rem;margin:6px 0 2px}
+.examcard p{font-size:.8rem;color:var(--muted)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.filters select,.filters input{padding:10px 12px;border:1.5px solid var(--border);border-radius:10px;font:inherit;background:#fff;min-width:0}
+.filters input{flex:1;min-width:160px}
+.paper{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:12px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.paper .info{flex:1;min-width:220px}
+.paper h3{font-size:1.02rem}
+.paper p{font-size:.85rem;color:var(--muted)}
+.tag{display:inline-block;background:#e8f3f3;color:var(--teal);font-size:.72rem;font-weight:700;padding:2px 9px;border-radius:20px;margin-right:5px}
+.tag.soon{background:#fdf1da;color:#9a6a08}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px}
+.modal{position:fixed;inset:0;background:rgba(8,25,45,.6);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
+.modal.open{display:flex}
+.modal .box{background:#fff;border-radius:16px;padding:26px;width:100%;max-width:400px}
+.modal h3{margin-bottom:6px}
+.modal p{font-size:.88rem;color:var(--muted);margin-bottom:14px}
+.modal label{font-size:.85rem;font-weight:700;display:block;margin:10px 0 4px}
+.modal input{width:100%;padding:12px;border:1.5px solid var(--border);border-radius:10px;font:inherit}
+.modal .btn{width:100%;margin-top:16px}
+.examtop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.timer{margin-left:auto;background:var(--navy);color:#fff;font-weight:800;padding:8px 16px;border-radius:10px;font-variant-numeric:tabular-nums}
+.timer.low{background:var(--red)}
+.examlayout{display:grid;grid-template-columns:1fr 240px;gap:14px;align-items:start}
+.qcard{background:#fff;border:1px solid var(--border);border-radius:16px;padding:20px}
+.qmeta{font-size:.8rem;color:var(--muted);font-weight:700;margin-bottom:8px}
+.qtext{font-size:1.08rem;font-weight:600;margin-bottom:16px}
+.opt{display:block;width:100%;text-align:left;background:#f8fafc;border:2px solid var(--border);border-radius:12px;padding:13px 15px;margin-bottom:10px;font:inherit;cursor:pointer}
+.opt:hover{border-color:var(--teal)}
+.opt.sel{border-color:var(--teal);background:#e8f5f4;font-weight:700}
+.opt .k{display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;background:var(--navy);color:#fff;border-radius:50%;font-size:.8rem;font-weight:800;margin-right:10px}
+.opt.sel .k{background:var(--teal)}
+.qnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.palette{background:#fff;border:1px solid var(--border);border-radius:16px;padding:16px;position:sticky;top:74px}
+.palette h4{font-size:.9rem;margin-bottom:10px}
+.pgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.pgrid button{aspect-ratio:1;border-radius:9px;border:1.5px solid var(--border);background:#f8fafc;font:inherit;font-weight:700;cursor:pointer;font-size:.85rem}
+.pgrid button.done{background:var(--teal);color:#fff;border-color:var(--teal)}
+.pgrid button.mark{background:var(--gold);color:#3a2703;border-color:var(--gold)}
+.pgrid button.cur{outline:3px solid var(--navy);outline-offset:1px}
+.legend{font-size:.75rem;color:var(--muted);margin-top:10px;line-height:1.9}
+.scorebox{text-align:center;padding:28px 20px}
+.scorebox .big{font-size:2.6rem;font-weight:800;color:var(--navy)}
+.scoregrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:18px 0}
+.scoregrid div{background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:14px}
+.scoregrid b{font-size:1.4rem;display:block}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.tabs button{padding:8px 16px;border-radius:20px;border:1.5px solid var(--border);background:#fff;font:inherit;font-weight:700;cursor:pointer}
+.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.sol{background:#fff;border:1px solid var(--border);border-left:6px solid var(--muted);border-radius:12px;padding:16px;margin-bottom:12px}
+.sol.right{border-left-color:var(--green)}
+.sol.wrong{border-left-color:var(--red)}
+.sol .st{font-size:.78rem;font-weight:800;letter-spacing:.4px}
+.sol.right .st{color:var(--green)}.sol.wrong .st{color:var(--red)}.sol.skip .st{color:var(--muted)}
+.sol h4{margin:4px 0 8px;font-size:1rem}
+.sol .ans{font-size:.92rem;margin:3px 0}
+.sol .detail{background:#f4f9f4;border:1px solid #dcecdf;border-radius:10px;padding:12px 14px;margin-top:10px;font-size:.93rem}
+.sol .detail b{color:var(--teal)}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{padding:10px 8px;border-bottom:1px solid var(--border);text-align:left}
+footer{background:var(--navy);color:#bcd2ea;padding:28px 14px;font-size:.88rem}
+footer .wrap{padding:0}
+footer a{color:var(--gold)}
+.hidden{display:none!important}
+.note{background:#fdf6e3;border:1px solid #f0dfae;border-radius:12px;padding:13px 16px;font-size:.9rem;margin-bottom:14px}
+@media(max-width:760px){
+ .examlayout{grid-template-columns:1fr}
+ .palette{position:static;order:-1}
+ .pgrid{grid-template-columns:repeat(10,1fr)}
+ nav button{padding:8px 6px;font-size:.85rem}
+ .logo small{display:none}
+ .paper .btn{width:100%}
+}
+</style>
+</head>
+<body>
+<header><div class="hbar">
+ <div class="logo" onclick="show('home')">Taxwaala <span>PYQ</span><small>PROFESSIONAL EDUCATION • NIKITA NAGAR ASSOCIATE</small></div>
+ <nav>
+  <button onclick="show('home')">Home</button>
+  <button onclick="show('papers')">Papers</button>
+  <button onclick="show('dashboard')">Meri Progress</button>
+  <button id="loginBtn" onclick="openLogin()">Login</button>
+ </nav>
+</div></header>
+
+<main class="wrap">
+ <!-- HOME -->
+ <section id="view-home">
+  <div class="hero">
+   <h1>Sab Exam. Sab Subject.<br><span>Previous Year Questions</span> solve karo.</h1>
+   <p>Asal exam jaisa mahaul — timer, question palette, negative marking. Submit karte hi score, sahi-galat ki list aur har sawal ka detailed solution Hinglish me.</p>
+   <div class="searchbar"><input id="heroSearch" placeholder="Exam ya subject search karo — jaise SSC Maths" onkeydown="if(event.key==='Enter')heroGo()"><button class="btn gold" onclick="heroGo()">Search</button></div>
+   <div class="stats">
+    <div><b id="stExams">0</b><span>Exam Categories</span></div>
+    <div><b id="stPapers">0</b><span>Live Papers</span></div>
+    <div><b id="stQ">0</b><span>Sawal + Solutions</span></div>
+    <div><b>Free</b><span>Abhi sab ke liye</span></div>
+   </div>
+  </div>
+  <h2 class="sec">Apna Exam Chuno</h2>
+  <div class="grid" id="examGrid"></div>
+  <h2 class="sec">Abhi Live Papers</h2>
+  <div id="livePapers"></div>
+  <div class="card" style="margin-top:20px">
+   <h3>🎓 Courses — Jald Aa Rahe Hain</h3>
+   <p style="color:var(--muted);margin:6px 0 12px">Isi website par aage paid courses bhi milenge — wahi login chalega jo aap PYQ ke liye banaoge. Abhi saare PYQ papers free hain.</p>
+   <button class="btn ghost small" onclick="show('papers')">Pehle Free Papers Solve Karo</button>
+  </div>
+ </section>
+
+ <!-- PAPERS -->
+ <section id="view-papers" class="hidden">
+  <h2 class="sec" style="margin-top:4px">Previous Year Papers</h2>
+  <div class="filters">
+   <input id="fSearch" placeholder="Paper search karo..." oninput="renderPapers()">
+   <select id="fExam" onchange="renderPapers()"><option value="">Sab Exam</option></select>
+   <select id="fSubject" onchange="renderPapers()"><option value="">Sab Subject</option></select>
+   <select id="fYear" onchange="renderPapers()"><option value="">Sab Year</option></select>
+  </div>
+  <div id="paperList"></div>
+  <div class="note">📌 Naye papers batch-by-batch jud rahe hain — pehle SSC, Banking, Railway, phir baaki sab exam. Har paper official source se liya jayega aur solution apne shabdon me detailed hoga.</div>
+ </section>
+
+ <!-- INSTRUCTIONS -->
+ <section id="view-instruct" class="hidden"><div class="card" id="instructBox"></div></section>
+
+ <!-- EXAM -->
+ <section id="view-exam" class="hidden">
+  <div class="examtop"><b id="examTitle"></b><span class="timer" id="timer">--:--</span></div>
+  <div class="examlayout">
+   <div class="qcard">
+    <div class="qmeta" id="qMeta"></div>
+    <div class="qtext" id="qText"></div>
+    <div id="qOpts"></div>
+    <div class="qnav">
+     <button class="btn ghost small" onclick="moveQ(-1)">← Pichla</button>
+     <button class="btn ghost small" onclick="clearAns()">Answer Hatao</button>
+     <button class="btn ghost small" onclick="toggleMark()">⭐ Mark Karo</button>
+     <button class="btn small" onclick="moveQ(1)">Agla →</button>
+     <button class="btn gold small" style="margin-left:auto" onclick="confirmSubmit()">Submit Karo</button>
+    </div>
+   </div>
+   <div class="palette"><h4>Question Palette</h4><div class="pgrid" id="palette"></div>
+    <div class="legend">🟩 Jawab diya &nbsp; 🟨 Mark kiya<br>⬜ Baaki hai</div>
+   </div>
+  </div>
+ </section>
+
+ <!-- RESULT -->
+ <section id="view-result" class="hidden">
+  <div class="card scorebox" id="scoreBox"></div>
+  <div class="tabs" id="resultTabs">
+   <button class="on" onclick="filterSol('all',this)">Sab Sawal</button>
+   <button onclick="filterSol('right',this)">✅ Sahi</button>
+   <button onclick="filterSol('wrong',this)">❌ Galat</button>
+   <button onclick="filterSol('skip',this)">⏭️ Chhode</button>
+  </div>
+  <div id="solList"></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
+   <button class="btn" onclick="show('papers')">Aur Paper Solve Karo</button>
+   <button class="btn ghost" onclick="show('dashboard')">Meri Progress Dekho</button>
+  </div>
+ </section>
+
+ <!-- DASHBOARD -->
+ <section id="view-dashboard" class="hidden">
+  <h2 class="sec" style="margin-top:4px">Meri Progress</h2>
+  <div id="dashBox"></div>
+ </section>
+
+ <!-- ABOUT -->
+ <section id="view-about" class="hidden">
+  <div class="card">
+   <h2 style="margin-bottom:10px">Hamare Baare Me</h2>
+   <p><b>Taxwaala PYQ</b> — Professional Education by <b>Nikita Nagar Associate</b> ki pehal hai. Hamara maksad hai har sarkari exam ke student ko previous year questions asal exam jaise mahaul me solve karne ka mauka dena, har sawal ke detailed Hinglish solution ke saath.</p>
+   <p style="margin-top:10px"><b>CMA Nikita Nagar</b> aur <b>Praveen Kumar Verma</b> (Assistant Professor of Finance) — tax, GST, accounting aur CMA careers par hamari jaankari <a href="https://www.taxwaala.in" target="_blank" rel="noopener">taxwaala.in</a> blog par milti hai, aur sarkari job updates <b>Professional Education</b> YouTube channel par.</p>
+   <p style="margin-top:10px;color:var(--muted)">Note: Papers official/public sources se liye jate hain, solutions apne shabdon me likhe jate hain. Koi galti dikhe to humein batayein, turant sudhara jayega.</p>
+  </div>
+ </section>
+</main>
+
+<footer><div class="wrap">
+ <b style="color:#fff">Taxwaala PYQ</b> • Professional Education by Nikita Nagar Associate<br>
+ <a href="https://www.taxwaala.in" target="_blank" rel="noopener">taxwaala.in</a> •
+ <a href="https://www.youtube.com/@Praveensir_official?sub_confirmation=1" target="_blank" rel="noopener">YouTube Subscribe Karo</a> •
+ <a href="#" onclick="show('about');return false">Hamare Baare Me</a>
+ <div style="margin-top:8px;font-size:.8rem">© 2026 Nikita Nagar Associate. Sab papers official/public sources se, solutions apne shabdon me.</div>
+</div></footer>
+
+<!-- LOGIN -->
+<div class="modal" id="loginModal"><div class="box">
+ <h3>Login Karo</h3>
+ <p>Paper solve karne aur apni progress save karne ke liye login karo. Google login jald jud raha hai — abhi naam aur email se turant shuru karo.</p>
+ <label>Poora Naam</label><input id="liName" placeholder="Jaise: Rahul Kumar">
+ <label>Email</label><input id="liEmail" type="email" placeholder="aapka@email.com">
+ <button class="btn" onclick="doLogin()">Login Karke Shuru Karo</button>
+ <button class="btn ghost" onclick="closeLogin()">Band Karo</button>
+</div></div>
+
+<script>
+const EXAMS=[
+ {id:'ssc',name:'SSC',ico:'🏛️',desc:'CGL, CHSL, GD, MTS'},
+ {id:'banking',name:'Banking',ico:'🏦',desc:'IBPS, SBI, RBI'},
+ {id:'railway',name:'Railway',ico:'🚆',desc:'NTPC, Group D, ALP'},
+ {id:'upsc',name:'UPSC',ico:'🇮🇳',desc:'Prelims, Mains, CDS, NDA'},
+ {id:'state',name:'State PSC',ico:'🗺️',desc:'UPPSC, BPSC, MPPSC...'},
+ {id:'defence',name:'Defence',ico:'🎖️',desc:'Army, Navy, Air Force'},
+ {id:'teaching',name:'Teaching',ico:'📚',desc:'CTET, TET, KVS'},
+ {id:'police',name:'Police',ico:'👮',desc:'Constable, SI, Delhi Police'},
+ {id:'commerce',name:'CA / CMA / CS',ico:'🧾',desc:'Foundation, Inter'},
+ {id:'jee-neet',name:'JEE / NEET',ico:'🔬',desc:'Engineering, Medical'},
+];
+const PAPERS=[
+ {id:'ssc-maths-practice-1',exam:'ssc',examName:'SSC CGL',subject:'Maths',year:'PYQ Pattern',title:'SSC CGL Maths — Practice Paper 1 (PYQ Pattern)',mins:25,marks:2,negative:0.5,live:true,
+  questions:[
+   {q:'450 ka 20% kitna hoga?',o:['80','90','100','110'],a:1,t:'Percentage',s:'450 × 20/100 = <b>90</b>. Trick: pehle 10% nikalo (45), phir uska double = 90.'},
+   {q:'Ek vastu ₹800 me kharidi aur ₹920 me bechi. Profit % kitna hai?',o:['12%','15%','18%','20%'],a:1,t:'Profit-Loss',s:'Profit = 920 − 800 = ₹120. Profit% = 120/800 × 100 = <b>15%</b>.'},
+   {q:'₹5,000 par 8% saalana dar se 3 saal ka Simple Interest kitna hoga?',o:['₹1,000','₹1,100','₹1,200','₹1,400'],a:2,t:'Simple Interest',s:'SI = P×R×T/100 = 5000×8×3/100 = <b>₹1,200</b>.'},
+   {q:'Do sankhyaon ka ratio 3:5 hai aur unka yog 640 hai. Badi sankhya kitni hai?',o:['240','320','400','480'],a:2,t:'Ratio',s:'Kul hisse = 3+5 = 8. Ek hissa = 640/8 = 80. Badi sankhya = 5×80 = <b>400</b>.'},
+   {q:'12, 18, 24, 30, 36 ka average kitna hai?',o:['22','24','26','28'],a:1,t:'Average',s:'Yog = 120, kul sankhya 5. Average = 120/5 = <b>24</b>. Trick: beech wali sankhya hi average hai kyunki gap barabar hai.'},
+   {q:'A ek kaam 12 din me aur B wahi kaam 18 din me karta hai. Dono saath me kitne din me karenge?',o:['6 din','7⅕ din','8 din','9 din'],a:1,t:'Time & Work',s:'Ek din ka kaam = 1/12 + 1/18 = 5/36. Kul din = 36/5 = <b>7⅕ din</b>.'},
+   {q:'Ek train 60 km/h ki speed se 180 km kitne samay me tay karegi?',o:['2 ghante','2.5 ghante','3 ghante','3.5 ghante'],a:2,t:'Speed-Distance',s:'Samay = Doori/Speed = 180/60 = <b>3 ghante</b>.'},
+   {q:'Agar x + 1/x = 5 hai, to x² + 1/x² kitna hoga?',o:['21','23','25','27'],a:1,t:'Algebra',s:'(x+1/x)² = x²+1/x²+2 → 25 = x²+1/x²+2 → x²+1/x² = <b>23</b>.'},
+   {q:'Ek triangle ke kono ka ratio 2:3:4 hai. Sabse bada kon kitna hai?',o:['60°','70°','80°','90°'],a:2,t:'Geometry',s:'Kul hisse 9, 180°/9 = 20° prati hissa. Sabse bada = 4×20 = <b>80°</b>.'},
+   {q:'sin²θ + cos²θ ka maan kitna hota hai?',o:['0','1','2','tan θ'],a:1,t:'Trigonometry',s:'Ye sabse basic identity hai — kisi bhi θ ke liye sin²θ + cos²θ = <b>1</b>.'},
+   {q:'₹2,000 ki vastu par 15% discount ke baad keemat kitni hogi?',o:['₹1,600','₹1,700','₹1,750','₹1,850'],a:1,t:'Discount',s:'Discount = 2000×15/100 = ₹300. Keemat = 2000−300 = <b>₹1,700</b>.'},
+   {q:'₹10,000 par 10% saalana Compound Interest se 2 saal baad kul rakam kitni hogi?',o:['₹11,000','₹12,000','₹12,100','₹12,200'],a:2,t:'Compound Interest',s:'Pehla saal: 11,000. Dusra saal: 11,000 + 1,100 = <b>₹12,100</b>.'},
+   {q:'12, 18 aur 24 ka LCM kitna hai?',o:['36','48','72','144'],a:2,t:'Number System',s:'12=2²×3, 18=2×3², 24=2³×3. LCM = 2³×3² = <b>72</b>.'},
+   {q:'36 aur 48 ka HCF kitna hai?',o:['6','8','12','18'],a:2,t:'Number System',s:'36 ke factor aur 48 ke factor me sabse bada common = <b>12</b>.'},
+   {q:'25² − 24² ka maan kitna hai?',o:['1','24','49','51'],a:2,t:'Algebra',s:'a²−b² = (a+b)(a−b) = 49×1 = <b>49</b>.'},
+   {q:'72 km/h ki speed m/s me kitni hogi?',o:['18 m/s','20 m/s','22 m/s','25 m/s'],a:1,t:'Speed-Distance',s:'km/h ko m/s me badalne ke liye 5/18 se guna karo: 72×5/18 = <b>20 m/s</b>.'},
+   {q:'Ek tanki Pipe A se 6 ghante aur Pipe B se 4 ghante me bharti hai. Dono saath me kitne samay me bharenge?',o:['2 ghante','2 ghante 24 min','2 ghante 30 min','3 ghante'],a:1,t:'Time & Work',s:'Ek ghante me 1/6+1/4 = 5/12 hissa. Kul samay = 12/5 = 2.4 ghante = <b>2 ghante 24 min</b>.'},
+   {q:'Doodh aur paani ka ratio 5:3 hai. 40 litre mishran me paani kitna hai?',o:['10 litre','12 litre','15 litre','25 litre'],a:2,t:'Mixture',s:'Kul 8 hisse = 40 litre, ek hissa 5 litre. Paani = 3×5 = <b>15 litre</b>.'},
+   {q:'Pita ki umar bete se 3 guna hai. Dono ki umar ka yog 48 saal hai. Bete ki umar kitni hai?',o:['10 saal','12 saal','14 saal','16 saal'],a:1,t:'Age',s:'Beta = x, pita = 3x. 4x = 48 → x = <b>12 saal</b>.'},
+   {q:'7 cm radius wale circle ka area kitna hoga? (π = 22/7)',o:['144 cm²','154 cm²','164 cm²','308 cm²'],a:1,t:'Mensuration',s:'Area = πr² = 22/7 × 49 = <b>154 cm²</b>.'},
+   {q:'Ek square ka diagonal 5√2 cm hai. Uska area kitna hai?',o:['25 cm²','50 cm²','75 cm²','100 cm²'],a:1,t:'Mensuration',s:'Square ka diagonal = side × √2. Yahan diagonal 5√2 hai, isliye side = 5 cm. Area = side² = 5² = <b>25 cm²</b>.'},
+   {q:'0.125 ko fraction me kaise likhenge?',o:['1/4','1/6','1/8','1/12'],a:2,t:'Number System',s:'0.125 = 125/1000 = <b>1/8</b>. Yaad rakho: 1/8 = 0.125 hamesha kaam aata hai.'},
+   {q:'Series poori karo: 2, 6, 12, 20, 30, ?',o:['36','40','42','44'],a:2,t:'Series',s:'Antar badh raha hai: +4, +6, +8, +10, agla +12. 30+12 = <b>42</b>.'},
+   {q:'Agar 3x − 7 = 20 hai, to x kitna hai?',o:['7','8','9','11'],a:2,t:'Algebra',s:'3x = 27 → x = <b>9</b>.'},
+   {q:'Ek vastu 20% loss par ₹480 me bechi gayi. Uski cost price kitni thi?',o:['₹560','₹580','₹600','₹620'],a:2,t:'Profit-Loss',s:'SP = CP ka 80% → CP = 480×100/80 = <b>₹600</b>.'},
+  ]},
+ {id:'ssc-gk-practice-1',exam:'ssc',examName:'SSC CGL',subject:'General Knowledge',year:'PYQ Pattern',title:'SSC GK — Practice Paper 1 (PYQ Pattern)',mins:15,marks:2,negative:0.5,live:true,
+  questions:[
+   {q:'Bharat ke pehle Rashtrapati kaun the?',o:['Dr. S. Radhakrishnan','Dr. Rajendra Prasad','Zakir Husain','V. V. Giri'],a:1,t:'Polity',s:'<b>Dr. Rajendra Prasad</b> 1950 me Bharat ke pehle Rashtrapati bane aur sabse lambe samay tak is pad par rahe.'},
+   {q:'Bharat ka Samvidhan kab lagu hua?',o:['15 August 1947','26 November 1949','26 January 1950','2 October 1950'],a:2,t:'Polity',s:'Samvidhan 26 Nov 1949 ko apnaya gaya, lekin lagu <b>26 January 1950</b> ko hua — isiliye Gantantra Diwas manate hain.'},
+   {q:'Bharat me behne wali sabse lambi nadi kaun si hai?',o:['Yamuna','Godavari','Brahmaputra','Ganga'],a:3,t:'Geography',s:'<b>Ganga</b> lagbhag 2,525 km lambi hai, Bharat ki sabse lambi nadi.'},
+   {q:'Reserve Bank of India (RBI) ki sthapna kab hui?',o:['1921','1935','1947','1950'],a:1,t:'Economy',s:'RBI ki sthapna <b>1 April 1935</b> ko hui, rashtriyakaran 1949 me hua.'},
+   {q:'Paani ka chemical formula kya hai?',o:['CO₂','H₂O','O₂','NaCl'],a:1,t:'Science',s:'Paani = <b>H₂O</b> — 2 hydrogen aur 1 oxygen atom.'},
+   {q:'Bharat ka rashtriya pashu kaun sa hai?',o:['Sher','Hathi','Bengal Tiger','Hiran'],a:2,t:'GK',s:'<b>Bengal Tiger</b> Bharat ka rashtriya pashu hai.'},
+   {q:'Lok Sabha ki adhiktam sadasya sankhya kitni ho sakti hai?',o:['530','540','550','552'],a:2,t:'Polity',s:'Samvidhan ke anusar Lok Sabha me adhiktam <b>550</b> sadasya ho sakte hain (530 rajyon se + 20 kendra shasit pradeshon se).'},
+   {q:'Suraj ki roshni se sharir me kaun sa vitamin banta hai?',o:['Vitamin A','Vitamin B','Vitamin C','Vitamin D'],a:3,t:'Science',s:'Dhoop se twacha me <b>Vitamin D</b> banta hai, jo haddiyon ke liye zaroori hai.'},
+   {q:'Mount Everest kis desh ki seema par sthit hai?',o:['Bhutan','Nepal','Pakistan','Myanmar'],a:1,t:'Geography',s:'Everest <b>Nepal</b> aur China (Tibet) ki seema par hai, unchai lagbhag 8,849 metre.'},
+   {q:'Bharat me GST kab lagu hua?',o:['1 April 2016','1 July 2017','15 August 2017','1 January 2018'],a:1,t:'Economy',s:'GST <b>1 July 2017</b> se lagu hua — "Ek Desh, Ek Tax".'},
+   {q:'ISRO ka mukhyalaya kahan hai?',o:['New Delhi','Hyderabad','Bengaluru','Chennai'],a:2,t:'Science',s:'ISRO ka HQ <b>Bengaluru</b> me hai. Sriharikota se launch hote hain.'},
+   {q:'Samvidhan ka Article 21 kis adhikar se sambandhit hai?',o:['Samanta ka adhikar','Jeevan aur vyaktigat swatantrata','Dharm ki swatantrata','Shiksha ka adhikar'],a:1,t:'Polity',s:'<b>Article 21</b> jeevan aur vyaktigat swatantrata ka adhikar deta hai.'},
+   {q:'Kshetrafal ke hisab se Bharat ka sabse bada rajya kaun sa hai?',o:['Madhya Pradesh','Maharashtra','Uttar Pradesh','Rajasthan'],a:3,t:'Geography',s:'<b>Rajasthan</b> kshetrafal me sabse bada rajya hai, jansankhya me UP sabse bada.'},
+   {q:'Computer ka "brain" kise kaha jata hai?',o:['RAM','CPU','Hard Disk','Monitor'],a:1,t:'Computer',s:'<b>CPU</b> (Central Processing Unit) saari processing karta hai, isiliye brain kaha jata hai.'},
+   {q:'Panchayati Raj ko samvaidhanik darja kis sanshodhan se mila?',o:['42va','52va','73va','86va'],a:2,t:'Polity',s:'<b>73ve Samvidhan Sanshodhan (1992)</b> se Panchayati Raj ko samvaidhanik darja mila.'},
+  ]},
+ {id:'soon-ssc-cgl-2024',exam:'ssc',examName:'SSC CGL',subject:'Sab Subject',year:'2024',title:'SSC CGL 2024 — All Shifts Papers',live:false},
+ {id:'soon-ibps-po',exam:'banking',examName:'IBPS PO',subject:'Reasoning',year:'2024',title:'IBPS PO Prelims 2024 — Reasoning Paper',live:false},
+ {id:'soon-sbi-clerk',exam:'banking',examName:'SBI Clerk',subject:'Maths',year:'2024',title:'SBI Clerk 2024 — Maths Paper',live:false},
+ {id:'soon-rrb-ntpc',exam:'railway',examName:'RRB NTPC',subject:'Sab Subject',year:'2021',title:'RRB NTPC — Previous Year Papers',live:false},
+ {id:'soon-upsc-pre',exam:'upsc',examName:'UPSC Prelims',subject:'General Studies',year:'2024',title:'UPSC Prelims 2024 — GS Paper 1',live:false},
+ {id:'soon-ctet',exam:'teaching',examName:'CTET',subject:'Paper 1',year:'2024',title:'CTET 2024 — Paper 1',live:false},
+ {id:'soon-cma-foundation',exam:'commerce',examName:'CMA Foundation',subject:'Accounts',year:'2024',title:'CMA Foundation — Accounting Paper',live:false},
+ {id:'soon-delhi-police',exam:'police',examName:'Delhi Police',subject:'Sab Subject',year:'2023',title:'Delhi Police Constable 2023 Paper',live:false},
+];
+let user=JSON.parse(localStorage.getItem('pyq_user')||'null');
+let cur=null,ans={},marked={},qIdx=0,timerInt=null,secsLeft=0,lastResult=null,pendingPaper=null;
+const $=id=>document.getElementById(id);
+function show(v){['home','papers','instruct','exam','result','dashboard','about'].forEach(x=>$('view-'+x).classList.toggle('hidden',x!==v));window.scrollTo(0,0);if(v==='dashboard')renderDash();}
+function heroGo(){show('papers');$('fSearch').value=$('heroSearch').value;renderPapers();}
+function paperCard(p){
+ const meta=p.live?`${p.questions.length} Sawal • ${p.mins} Minute • +${p.marks} sahi, −${p.negative} galat`:'Official paper jald jud raha hai';
+ const btn=p.live?`<button class="btn" onclick="startFlow('${p.id}')">Paper Solve Karo →</button>`:`<button class="btn" disabled>Jald Aa Raha Hai</button>`;
+ return `<div class="paper"><div class="info"><span class="tag">${p.examName}</span><span class="tag">${p.subject}</span><span class="tag ${p.live?'':'soon'}">${p.year}</span><h3 style="margin-top:6px">${p.title}</h3><p>${meta}</p></div>${btn}</div>`;
+}
+function renderHome(){
+ $('examGrid').innerHTML=EXAMS.map(e=>{const n=PAPERS.filter(p=>p.exam===e.id).length;return `<div class="examcard" onclick="openExam('${e.id}')"><div class="ico">${e.ico}</div><h3>${e.name}</h3><p>${e.desc}</p><p style="margin-top:5px;font-weight:700;color:var(--teal)">${n?n+' paper':'Papers jald'}</p></div>`}).join('');
+ $('livePapers').innerHTML=PAPERS.filter(p=>p.live).map(paperCard).join('');
+ const live=PAPERS.filter(p=>p.live);
+ $('stExams').textContent=EXAMS.length;$('stPapers').textContent=live.length;$('stQ').textContent=live.reduce((s,p)=>s+p.questions.length,0);
+}
+function openExam(id){show('papers');$('fExam').value=id;renderPapers();}
+function fillFilters(){
+ $('fExam').innerHTML='<option value="">Sab Exam</option>'+EXAMS.map(e=>`<option value="${e.id}">${e.name}</option>`).join('');
+ const subs=[...new Set(PAPERS.map(p=>p.subject))];$('fSubject').innerHTML='<option value="">Sab Subject</option>'+subs.map(s=>`<option>${s}</option>`).join('');
+ const yrs=[...new Set(PAPERS.map(p=>p.year))];$('fYear').innerHTML='<option value="">Sab Year</option>'+yrs.map(s=>`<option>${s}</option>`).join('');
+}
+function renderPapers(){
+ const q=$('fSearch').value.toLowerCase(),e=$('fExam').value,s=$('fSubject').value,y=$('fYear').value;
+ const list=PAPERS.filter(p=>(!e||p.exam===e)&&(!s||p.subject===s)&&(!y||p.year===y)&&(!q||(p.title+' '+p.examName+' '+p.subject).toLowerCase().includes(q)));
+ $('paperList').innerHTML=list.length?list.map(paperCard).join(''):'<div class="card">Is search par koi paper nahi mila. Filter badal kar dekho.</div>';
+}
+function startFlow(id){
+ pendingPaper=PAPERS.find(p=>p.id===id);
+ if(!user){openLogin();return;}
+ showInstruct();
+}
+function showInstruct(){
+ const p=pendingPaper;
+ $('instructBox').innerHTML=`<span class="tag">${p.examName}</span><span class="tag">${p.subject}</span><span class="tag">${p.year}</span>
+ <h2 style="margin:10px 0">${p.title}</h2>
+ <p>📝 Kul sawal: <b>${p.questions.length}</b> &nbsp; ⏱️ Samay: <b>${p.mins} minute</b></p>
+ <p style="margin-top:6px">✅ Sahi jawab: <b>+${p.marks} marks</b> &nbsp; ❌ Galat jawab: <b>−${p.negative} marks</b> &nbsp; ⏭️ Chhoda hua: 0</p>
+ <p style="margin-top:10px;color:var(--muted)">Timer shuru hote hi chalega. Sawal mark karke baad me wapas aa sakte ho. Submit ke baad score, sahi-galat ki list aur har sawal ka detailed solution milega.</p>
+ <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="btn gold" onclick="beginExam()">▶ Paper Shuru Karo</button><button class="btn ghost" onclick="show('papers')">Wapas Jao</button></div>`;
+ show('instruct');
+}
+function beginExam(){
+ cur=pendingPaper;ans={};marked={};qIdx=0;secsLeft=cur.mins*60;
+ $('examTitle').textContent=cur.title;show('exam');renderQ();
+ clearInterval(timerInt);tick();
+ timerInt=setInterval(()=>{secsLeft--;tick();if(secsLeft<=0){clearInterval(timerInt);submitExam(true);}},1000);
+}
+function tick(){const m=Math.floor(Math.max(secsLeft,0)/60),s=Math.max(secsLeft,0)%60;$('timer').textContent='⏱️ '+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');$('timer').classList.toggle('low',secsLeft<120);}
+function renderQ(){
+ const q=cur.questions[qIdx];
+ $('qMeta').textContent=`Sawal ${qIdx+1} / ${cur.questions.length} • ${q.t} • +${cur.marks} / −${cur.negative}`;
+ $('qText').textContent=q.q;
+ $('qOpts').innerHTML=q.o.map((o,i)=>`<button class="opt ${ans[qIdx]===i?'sel':''}" onclick="pick(${i})"><span class="k">${'ABCD'[i]}</span>${o}</button>`).join('');
+ $('palette').innerHTML=cur.questions.map((_,i)=>`<button class="${i===qIdx?'cur':''} ${marked[i]?'mark':(ans[i]!==undefined?'done':'')}" onclick="goQ(${i})">${i+1}</button>`).join('');
+}
+function pick(i){ans[qIdx]=i;renderQ();}
+function clearAns(){delete ans[qIdx];renderQ();}
+function toggleMark(){marked[qIdx]=!marked[qIdx];renderQ();}
+function goQ(i){qIdx=i;renderQ();}
+function moveQ(d){qIdx=Math.min(Math.max(qIdx+d,0),cur.questions.length-1);renderQ();}
+function confirmSubmit(){
+ const done=Object.keys(ans).length,total=cur.questions.length;
+ if(confirm(`Aapne ${done}/${total} sawal ke jawab diye hain.\n${total-done} sawal bache hain.\n\nPakka submit karna hai?`))submitExam(false);
+}
+function submitExam(auto){
+ clearInterval(timerInt);
+ let right=0,wrong=0,skip=0;const byTopic={};
+ cur.questions.forEach((q,i)=>{
+  byTopic[q.t]=byTopic[q.t]||{r:0,n:0};byTopic[q.t].n++;
+  if(ans[i]===undefined)skip++;else if(ans[i]===q.a){right++;byTopic[q.t].r++;}else wrong++;
+ });
+ const score=right*cur.marks-wrong*cur.negative,max=cur.questions.length*cur.marks;
+ lastResult={paper:cur,ans:{...ans},right,wrong,skip,score,max};
+ const hist=JSON.parse(localStorage.getItem('pyq_history')||'[]');
+ hist.unshift({title:cur.title,date:new Date().toLocaleDateString('en-IN'),score,max,right,wrong,skip,byTopic});
+ localStorage.setItem('pyq_history',JSON.stringify(hist.slice(0,50)));
+ const pct=Math.round(score/max*100);
+ const msg=pct>=75?'🔥 Bahut badhiya! Aise hi lage raho.':pct>=50?'👍 Achha hai — galtiyon ke solution padho, score aur badhega.':'💪 Koi baat nahi — har galti ka solution neeche diya hai, wahi asal padhai hai.';
+ $('scoreBox').innerHTML=`<div style="color:var(--muted);font-weight:700">${auto?'⏰ Samay khatm — paper auto-submit ho gaya':'🎉 Paper Submit Ho Gaya!'}</div>
+ <div class="big">${score} <span style="font-size:1.2rem;color:var(--muted)">/ ${max} marks</span></div>
+ <div style="font-weight:700;color:var(--teal)">${pct}% score</div><p style="margin-top:6px">${msg}</p>
+ <div class="scoregrid"><div><b style="color:var(--green)">${right}</b>Sahi ✅</div><div><b style="color:var(--red)">${wrong}</b>Galat ❌</div><div><b>${skip}</b>Chhode ⏭️</div><div><b>${cur.questions.length}</b>Kul Sawal</div></div>
+ <p style="color:var(--muted);font-size:.9rem">Neeche har sawal ka detailed solution hai — galat aur chhode hue sawal zaroor padho.</p>`;
+ document.querySelectorAll('#resultTabs button').forEach((b,i)=>b.classList.toggle('on',i===0));
+ renderSolutions('all');show('result');
+}
+function renderSolutions(f){
+ const {paper,ans:a}=lastResult;
+ $('solList').innerHTML=paper.questions.map((q,i)=>{
+  const st=a[i]===undefined?'skip':(a[i]===q.a?'right':'wrong');
+  if(f!=='all'&&f!==st)return '';
+  const stTxt=st==='right'?'✅ SAHI':st==='wrong'?'❌ GALAT':'⏭️ CHHODA HUA';
+  return `<div class="sol ${st}"><div class="st">${stTxt} • Sawal ${i+1} • ${q.t}</div><h4>${q.q}</h4>
+  <div class="ans">Aapka jawab: <b>${a[i]===undefined?'— (nahi diya)':'ABCD'[a[i]]+'. '+q.o[a[i]]}</b></div>
+  <div class="ans">Sahi jawab: <b style="color:var(--green)">${'ABCD'[q.a]}. ${q.o[q.a]}</b></div>
+  <div class="detail"><b>Detailed Solution:</b> ${q.s}</div></div>`;
+ }).join('')||'<div class="card">Is category me koi sawal nahi hai.</div>';
+}
+function filterSol(f,btn){document.querySelectorAll('#resultTabs button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');renderSolutions(f);}
+function renderDash(){
+ if(!user){$('dashBox').innerHTML='<div class="card"><h3>Login karo, progress yahan dikhegi</h3><p style="color:var(--muted);margin:8px 0 14px">Har paper ka score, kamzor topics aur purane attempts yahan save hote hain.</p><button class="btn" onclick="openLogin()">Login Karo</button></div>';return;}
+ const hist=JSON.parse(localStorage.getItem('pyq_history')||'[]');
+ if(!hist.length){$('dashBox').innerHTML=`<div class="card"><h3>Namaste, ${user.name} 👋</h3><p style="color:var(--muted);margin:8px 0 14px">Abhi koi paper solve nahi kiya. Pehla paper solve karo, progress yahan dikhegi.</p><button class="btn" onclick="show('papers')">Paper Solve Karo</button></div>`;return;}
+ const weak={};hist.forEach(h=>Object.entries(h.byTopic||{}).forEach(([t,v])=>{weak[t]=weak[t]||{r:0,n:0};weak[t].r+=v.r;weak[t].n+=v.n;}));
+ const weakList=Object.entries(weak).map(([t,v])=>({t,pct:Math.round(v.r/v.n*100)})).sort((a,b)=>a.pct-b.pct).slice(0,5);
+ $('dashBox').innerHTML=`<div class="card" style="margin-bottom:14px"><h3>Namaste, ${user.name} 👋</h3>
+ <div class="scoregrid"><div><b>${hist.length}</b>Papers Solve Kiye</div><div><b>${Math.max(...hist.map(h=>Math.round(h.score/h.max*100)))}%</b>Best Score</div><div><b>${Math.round(hist.reduce((s,h)=>s+h.score/h.max*100,0)/hist.length)}%</b>Average Score</div></div>
+ <h4 style="margin:8px 0">🎯 Kamzor Topics (pehle inpar dhyaan do)</h4>
+ ${weakList.map(w=>`<div style="display:flex;align-items:center;gap:10px;margin:6px 0"><span style="min-width:130px;font-size:.9rem">${w.t}</span><div style="flex:1;background:#e8eef5;border-radius:8px;height:12px"><div style="width:${w.pct}%;background:${w.pct>=70?'var(--green)':w.pct>=40?'var(--gold)':'var(--red)'};height:12px;border-radius:8px"></div></div><b>${w.pct}%</b></div>`).join('')}
+ </div>
+ <div class="card"><h3 style="margin-bottom:8px">Purane Attempts</h3><table><tr><th>Paper</th><th>Date</th><th>Score</th><th>Sahi/Galat</th></tr>
+ ${hist.map(h=>`<tr><td>${h.title}</td><td>${h.date}</td><td><b>${h.score}/${h.max}</b></td><td>${h.right} ✅ / ${h.wrong} ❌</td></tr>`).join('')}</table></div>`;
+}
+function openLogin(){$('loginModal').classList.add('open');}
+function closeLogin(){$('loginModal').classList.remove('open');}
+function doLogin(){
+ const name=$('liName').value.trim(),email=$('liEmail').value.trim();
+ if(!name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){alert('Sahi naam aur email daalo.');return;}
+ user={name,email};localStorage.setItem('pyq_user',JSON.stringify(user));closeLogin();paintUser();
+ if(pendingPaper)showInstruct();else show('papers');
+}
+function paintUser(){
+ const b=$('loginBtn');
+ if(user){b.textContent='👤 '+user.name.split(' ')[0];b.onclick=()=>{if(confirm(user.name+' ('+user.email+')\n\nLogout karna hai?')){user=null;localStorage.removeItem('pyq_user');paintUser();show('home');}};}
+ else{b.textContent='Login';b.onclick=openLogin;}
+}
+renderHome();fillFilters();renderPapers();paintUser();
+</script>
+</body>
+</html>
