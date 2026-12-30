@@ -58,7 +58,7 @@ function levelQuestions(lv){
  var pool=BANK.filter(function(q){return (q.d||1)===diff && (SECTION==='Sab'||(q.c||'').indexOf(SECTION)>=0);}); if(pool.length<PER)pool=BANK.filter(function(q){return SECTION==='Sab'||(q.c||'').indexOf(SECTION)>=0;});
  if(pool.length<PER)pool=BANK;
  /* har player, har baar alag random pattern — unlimited mix-match */
- return shuffle(pool).slice(0,PER);
+ var out=[];while(out.length<PER){out=out.concat(shuffle(pool));}return out.slice(0,PER);
 }
 function renderPath(){
  var p=$("path");p.innerHTML="";
@@ -154,7 +154,7 @@ setTimeout(clean,500);setTimeout(clean,1500);})();
  all.onclick=function(){window.SECTION="Sab";chips.forEach(function(x){x.style.outline="";});all.style.outline="3px solid #f5c542";};
  var box=document.querySelector(".chips"); if(box)box.appendChild(all);
  fetch("https://praveen071194.github.io/sarkari-exam-quiz-challenge/gk-questions.json").then(function(r){return r.json();}).then(function(qs){
-   if(qs&&qs.length>window.BANK.length){window.BANK=qs;}
+   if(qs&&qs.length){var today=new Date().toISOString().slice(0,10);qs=qs.filter(function(q){return !q.valid_until||q.valid_until>=today;});if(qs.length>window.BANK.length)window.BANK=qs;}
  }).catch(function(){});
 })();
 </script></body></html>
