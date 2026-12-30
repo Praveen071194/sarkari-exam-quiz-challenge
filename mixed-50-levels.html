@@ -46,7 +46,7 @@ body{background:radial-gradient(900px 500px at 20% -10%,#3550a8 0,transparent 60
 <div id="profileDone" style="display:none"></div>
 <hr>
 <h3>⚙️ Setting Badlo (kabhi bhi)</h3>
-<label>Level <select id="sTier"><option>Easy</option><option selected>Intermediate</option><option>Advance</option></select></label>
+<label>🌐 Language / Bhasha <select id="sLang"><option>English</option><option>Hindi (हिन्दी)</option><option>Hinglish</option><option>Bengali (বাংলা)</option><option>Telugu (తెలుగు)</option><option>Marathi (मराठी)</option><option>Tamil (தமிழ்)</option><option>Urdu (اردو)</option><option>Gujarati (ગુજરાતી)</option><option>Kannada (ಕನ್ನಡ)</option><option>Odia (ଓଡ଼ିଆ)</option><option>Malayalam (മലയാളം)</option><option>Punjabi (ਪੰਜਾਬੀ)</option><option>Assamese (অসমীয়া)</option><option>Sanskrit (संस्कृत)</option><option>Spanish (Español)</option><option>French (Français)</option><option>German (Deutsch)</option><option>Portuguese (Português)</option><option>Russian (Русский)</option><option>Arabic (العربية)</option><option>Chinese (中文)</option><option>Japanese (日本語)</option><option>Korean (한국어)</option><option>Italian (Italiano)</option><option>Turkish (Türkçe)</option><option>Dutch (Nederlands)</option><option>Polish (Polski)</option><option>Vietnamese (Tiếng Việt)</option><option>Thai (ไทย)</option><option>Indonesian (Bahasa Indonesia)</option></select></label><label>Level <select id="sTier"><option>Easy</option><option selected>Intermediate</option><option>Advance</option></select></label>
 <label>Sawal kitne (default 20) <select id="sCount"><option>10</option><option selected>20</option><option>30</option><option>50</option><option>100</option></select></label>
 <label>Timer <select id="sTimerOn"><option value="1" selected>Timer ON</option><option value="0">Timer OFF</option></select></label>
 <label>Har sawal ka time <select id="sSecs"><option>10</option><option>15</option><option>20</option><option selected>30</option><option>45</option><option>60</option><option>90</option><option>120</option><option>180</option></select> sec (10 sec se 3 minute)</label>
@@ -266,5 +266,23 @@ setTimeout(clean,500);setTimeout(clean,1500);})();
  try{var s=JSON.parse(localStorage.getItem("quizSettings")||"null");
   if(s&&s.count!==20){s.count=20;localStorage.setItem("quizSettings",JSON.stringify(s));if(window.SET)SET.count=20;}
  }catch(e){}
+})();
+</script>
+<script>/*language-v1*/
+(function(){
+ var T={"Hindi (हिन्दी)":{"Apni Profile aur Setting":"अपनी प्रोफ़ाइल और सेटिंग","Setting Badlo (kabhi bhi)":"सेटिंग बदलो (कभी भी)","Exam taiyaari":"परीक्षा की तैयारी","Sawal kitne (default 20)":"कितने सवाल (डिफ़ॉल्ट 20)"},
+ "English":{"Apni Profile aur Setting":"My Profile and Settings","Setting Badlo (kabhi bhi)":"Change Settings (anytime)","Exam taiyaari":"Exam preparation","Sawal kitne (default 20)":"Number of questions (default 20)","Profile Save Karo ✅":"Save Profile ✅"}};
+ var sel=document.getElementById("sLang");if(!sel)return;
+ try{var s=JSON.parse(localStorage.getItem("quizSettings")||"{}");if(s.lang)sel.value=s.lang;}catch(e){}
+ function apply(){
+  var lang=sel.value;document.documentElement.lang=lang.slice(0,2).toLowerCase();
+  try{var s=JSON.parse(localStorage.getItem("quizSettings")||"{}");s.lang=lang;localStorage.setItem("quizSettings",JSON.stringify(s));if(window.SET)SET.lang=lang;}catch(e){}
+  var map=T[lang]||{};
+  document.querySelectorAll("h2,h3,label,button").forEach(function(el){
+   if(!el.dataset.orig)el.dataset.orig=el.childNodes[0]?el.childNodes[0].textContent.trim():"";
+   var o=el.dataset.orig;if(map[o]&&el.childNodes[0])el.childNodes[0].textContent=map[o]+" ";
+  });
+ }
+ sel.onchange=apply;apply();
 })();
 </script></body></html>
