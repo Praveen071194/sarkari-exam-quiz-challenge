@@ -54,8 +54,8 @@ function persist(){try{localStorage.setItem("mixedLevelsSave",JSON.stringify(sav
  try{if(window.ytgame&&ytgame.game&&ytgame.game.saveData)ytgame.game.saveData(JSON.stringify(save));}catch(e){}}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function levelQuestions(lv){
- var diff=lv<=15?1:(lv<=35?2:3);
- var pool=BANK.filter(function(q){return (q.d||1)===diff && (SECTION==='Sab'||(q.c||'').indexOf(SECTION)>=0);}); if(pool.length<PER)pool=BANK.filter(function(q){return SECTION==='Sab'||(q.c||'').indexOf(SECTION)>=0;});
+ var diff=lv<=15?1:(lv<=35?2:3);if(window.SET)diff=SET.tier==='Easy'?1:(SET.tier==='Advance'?3:2);
+ var pool=BANK.filter(function(q){return (q.d||1)===diff && (window.SECTION==='Sab'||(q.c||'').indexOf(window.SECTION)>=0);}); if(pool.length<PER)pool=BANK.filter(function(q){return SECTION==='Sab'||(q.c||'').indexOf(window.SECTION)>=0;});
  if(pool.length<PER)pool=BANK;
  /* har player, har baar alag random pattern — unlimited mix-match */
  var out=[];while(out.length<PER){out=out.concat(shuffle(pool));}return out.slice(0,PER);
@@ -82,11 +82,11 @@ function render(){
 }
 function show(id){document.querySelectorAll("section.card").forEach(function(s){if(s.id!=="game"&&s.id!=="result"&&id==="game")s.classList.add("hidden");else if(id!=="game"&&s.id!=="game"&&s.id!=="result")s.classList.remove("hidden");});window.scrollTo(0,0);["menu","game","result"].forEach(function(x){$(x).classList.toggle("hidden",x!==id);});}
 function start(){
- qs=levelQuestions(cur);idx=0;score=0;show("game");$("nextBtn").classList.add("hidden");$("playBtn").classList.remove("hidden");
+ if(window.SET){PER=SET.count;PASS=Math.ceil(PER*0.8);}window.BONUS=0;qs=levelQuestions(cur);idx=0;score=0;show("game");$("nextBtn").classList.add("hidden");$("playBtn").classList.remove("hidden");
  $("playBtn").textContent="↻ Level "+cur+" Dobara";ask();
 }
 function ask(){
- answered=false;var q=qs[idx];left=cur<=15?20:(cur<=35?15:12);
+ answered=false;var q=qs[idx];left=(window.SET&&!SET.timerOn)?9999:((window.SET?SET.secs:20)+(window.BONUS||0));window.BONUS=0;window.TOTALLEFT=left;
  $("lvlBig").textContent="Level "+cur+" • Sawal "+(idx+1)+"/"+PER;
  $("qMeta").textContent=(q.c||"Mixed")+" • Score "+score+" • ⏱ "+left+" sec";
  $("qText").textContent=q.q;$("feed").textContent="";
@@ -95,16 +95,16 @@ function ask(){
   var b=document.createElement("button");b.className="opt";b.textContent=op.t;
   b.onclick=function(){answer(op.i,b);};o.appendChild(b);
  });
- clearInterval(timer);timer=setInterval(function(){left--;$("qMeta").textContent=(q.c||"Mixed")+" • Score "+score+" • ⏱ "+left+" sec";if(left<=0){clearInterval(timer);answer(-1,null);}},1000);
+ clearInterval(timer);var bar=document.getElementById("timerBar");if(bar)bar.style.width="100%";timer=setInterval(function(){if(left>9000)return;left--;if(bar){bar.style.width=Math.max(0,left/window.TOTALLEFT*100)+"%";bar.style.background=left<=5?"#ff4444":"";}$("qMeta").textContent=(q.c||"Mixed")+" • Score "+score+" • ⏱ "+left+" sec";if(left<=0){clearInterval(timer);answer(-1,null);}},1000);
 }
 function answer(i,btn){
- if(answered)return;answered=true;clearInterval(timer);var q=qs[idx];
+ if(answered)return;answered=true;clearInterval(timer);window.BONUS=(window.SET&&SET.timerOn&&left>0&&left<9000)?left:0;var q=qs[idx];
  var opts=$("opts").children;
  for(var k=0;k<opts.length;k++){if(opts[k].textContent===q.o[q.a])opts[k].classList.add("right");}
  if(i===q.a){score++;$("feed").textContent="✅ Sahi! "+(q.e||"");}
  else{if(btn)btn.classList.add("wrong");$("feed").textContent="❌ Sahi jawab: "+q.o[q.a]+". "+(q.e||"");}
  var nb=document.createElement("button");nb.className="gold";nb.textContent=idx+1<PER?"Agla Sawal ➡":"Result Dekho 🏆";
- nb.onclick=function(){idx++;if(idx<PER)ask();else finish();};$("feed").appendChild(document.createElement("br"));$("feed").appendChild(nb);
+ var cd=window.BONUS||0;nb.textContent+=(cd?" ("+cd+" sec)":"");var cdt=setInterval(function(){cd--;if(cd<=0){clearInterval(cdt);nb.click();}else nb.textContent=(idx+1<PER?"Agla Sawal ➡":"Result Dekho 🏆")+" ("+cd+" sec)";},1000);nb.onclick=function(){clearInterval(cdt);idx++;if(idx<PER)ask();else finish();};$("feed").appendChild(document.createElement("br"));$("feed").appendChild(nb);
 }
 function finish(){
  show("result");save.xp+=score*10;
@@ -156,5 +156,57 @@ setTimeout(clean,500);setTimeout(clean,1500);})();
  fetch("https://praveen071194.github.io/sarkari-exam-quiz-challenge/mixed-questions.json").then(function(r){return r.json();}).then(function(qs){
    if(qs&&qs.length){var today=new Date().toISOString().slice(0,10);qs=qs.filter(function(q){return !q.valid_until||q.valid_until>=today;});if(qs.length>window.BANK.length)window.BANK=qs;}
  }).catch(function(){});
+})();
+</script>
+<script>/*profile-settings-v1*/
+(function(){
+ var SET={tier:"Intermediate",count:20,timerOn:1,secs:30,exam:"SSC CGL",state:""};
+ try{var s=JSON.parse(localStorage.getItem("quizSettings")||"null");if(s)SET=s;}catch(e){}
+ window.SET=SET; window.BONUS=0;
+ function saveSet(){try{localStorage.setItem("quizSettings",JSON.stringify(SET));}catch(e){}}
+ function applyUI(){
+  document.getElementById("sTier").value=SET.tier;document.getElementById("sCount").value=String(SET.count);
+  document.getElementById("sTimerOn").value=String(SET.timerOn);document.getElementById("sSecs").value=String(SET.secs);
+  document.getElementById("pExam").value=SET.exam||"SSC CGL";
+  document.getElementById("stateRow").style.display=(SET.exam==="State PSC / PCS")?"block":"none";
+  if(SET.state)document.getElementById("pState").value=SET.state;
+ }
+ ["sTier","sCount","sTimerOn","sSecs"].forEach(function(id){
+  document.getElementById(id).onchange=function(){
+   SET.tier=document.getElementById("sTier").value;SET.count=+document.getElementById("sCount").value;
+   SET.timerOn=+document.getElementById("sTimerOn").value;SET.secs=+document.getElementById("sSecs").value;saveSet();
+  };});
+ document.getElementById("pExam").onchange=function(){SET.exam=this.value;
+  document.getElementById("stateRow").style.display=(this.value==="State PSC / PCS")?"block":"none";saveSet();};
+ document.getElementById("pState").onchange=function(){SET.state=this.value;saveSet();};
+ var prof=null;try{prof=JSON.parse(localStorage.getItem("quizProfile")||"null");}catch(e){}
+ function showProfile(){
+  if(prof){document.getElementById("profileForm").style.display="none";
+   var d=document.getElementById("profileDone");d.style.display="block";
+   d.innerHTML="<p>✅ Profile save hai: Age "+prof.age+" • "+prof.edu+" • "+prof.exam+(prof.state?" • "+prof.state:"")+"</p><button class='gold' id='pEdit'>Profile Badlo</button>";
+   document.getElementById("pEdit").onclick=function(){document.getElementById("profileForm").style.display="block";d.style.display="none";};
+  }}
+ document.getElementById("pSave").onclick=function(){
+  prof={age:document.getElementById("pAge").value||"",edu:document.getElementById("pEdu").value,
+   exam:document.getElementById("pExam").value,state:document.getElementById("pState").value};
+  SET.exam=prof.exam;SET.state=prof.state;
+  if(prof.edu==="Class 1-5")SET.tier="Easy";else if(prof.edu==="Class 6-10")SET.tier="Intermediate";
+  else if(prof.exam==="UPSC"||prof.exam==="State PSC / PCS")SET.tier="Advance";
+  try{localStorage.setItem("quizProfile",JSON.stringify(prof));}catch(e){}
+  saveSet();applyUI();showProfile();
+ };
+ applyUI();showProfile();
+ /* timer bar + change button game me */
+ var game=document.getElementById("game");
+ var wrap=document.createElement("div");wrap.id="timerBarWrap";wrap.innerHTML="<div id='timerBar'></div>";
+ game.insertBefore(wrap,game.children[1]);
+ var cb=document.createElement("button");cb.className="gold";cb.textContent="⏱ Timer Badlo";
+ cb.onclick=function(){var t=prompt("Timer sec likho (10 se 180), band karne ke liye 0",SET.timerOn?SET.secs:0);
+  if(t===null)return;t=+t;if(t===0){SET.timerOn=0;}else{SET.timerOn=1;SET.secs=Math.max(10,Math.min(180,t));}
+  saveSet();applyUI();if(window.ask)ask();};
+ game.appendChild(cb);
+ var sk=document.createElement("button");sk.className="gold";sk.textContent="⏭ Skip / Next Sawal";
+ sk.onclick=function(){if(window.idx!==undefined){idx++;if(idx<PER)ask();else finish();}};
+ game.appendChild(sk);
 })();
 </script></body></html>
