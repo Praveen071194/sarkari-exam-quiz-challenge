@@ -285,4 +285,15 @@ setTimeout(clean,500);setTimeout(clean,1500);})();
  }
  sel.onchange=apply;apply();
 })();
+</script>
+<script>/*language-v2*/
+(function(){
+ var M={"👤 Apni Profile aur Setting":"👤 अपनी प्रोफ़ाइल और सेटिंग","⚙️ Setting Badlo (kabhi bhi)":"⚙️ सेटिंग बदलो (कभी भी)","State chuno":"राज्य चुनो","Har sawal ka time":"हर सवाल का समय","Age":"उम्र","Education / Class":"शिक्षा / कक्षा","Level":"स्तर","Timer":"टाइमर"};
+ var sel=document.getElementById("sLang");if(!sel)return;
+ function fix(){if(!sel.value.startsWith("Hindi"))return;
+  document.querySelectorAll("h2,h3,label").forEach(function(el){
+   var txt=(el.childNodes[0]?el.childNodes[0].textContent:"").trim();
+   if(M[txt])el.childNodes[0].textContent=M[txt]+" ";});}
+ sel.addEventListener("change",fix);fix();
+})();
 </script></body></html>
