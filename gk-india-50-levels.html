@@ -34,6 +34,49 @@ body{background:radial-gradient(900px 500px at 20% -10%,#3550a8 0,transparent 60
 <div class="note" id="lvlSub">80% pass karo, next level khulega</div>
 <div class="progress"><i id="prog"></i></div>
 <div class="path" id="path"></div>
+<section class="card" id="profileCard">
+<h2>👤 Apni Profile aur Setting</h2>
+<div id="profileForm">
+<label>Age <input id="pAge" type="number" min="5" max="80" placeholder="jaise 22"></label>
+<label>Education / Class <select id="pEdu"><option>Class 1-5</option><option>Class 6-10</option><option>Class 11-12</option><option selected>Graduate</option><option>Post Graduate</option></select></label>
+<label>Exam taiyaari <select id="pExam"><option>School</option><option>SSC 10+2 (CHSL)</option><option selected>SSC CGL</option><option>UPSC</option><option>State PSC / PCS</option><option>Banking</option><option>Railway</option><option>PSU</option></select></label>
+<label id="stateRow" style="display:none">State chuno <select id="pState"><option>Uttar Pradesh</option><option>Bihar</option><option>Madhya Pradesh</option><option>Rajasthan</option><option>Haryana</option><option>Delhi</option><option>Uttarakhand</option><option>Jharkhand</option><option>Chhattisgarh</option><option>Maharashtra</option><option>West Bengal</option><option>Gujarat</option><option>Punjab</option><option>Odisha</option><option>Assam</option><option>Other</option></select></label>
+<button class="gold" id="pSave">Profile Save Karo ✅</button>
+</div>
+<div id="profileDone" style="display:none"></div>
+<hr>
+<h3>⚙️ Setting Badlo (kabhi bhi)</h3>
+<label>Level <select id="sTier"><option>Easy</option><option selected>Intermediate</option><option>Advance</option></select></label>
+<label>Sawal kitne (default 20) <select id="sCount"><option>10</option><option selected>20</option><option>30</option><option>50</option><option>100</option></select></label>
+<label>Timer <select id="sTimerOn"><option value="1" selected>Timer ON</option><option value="0">Timer OFF</option></select></label>
+<label>Har sawal ka time <select id="sSecs"><option>10</option><option>15</option><option>20</option><option selected>30</option><option>45</option><option>60</option><option>90</option><option>120</option><option>180</option></select> sec (10 sec se 3 minute)</label>
+<p class="note">Bacha hua time next sawal me bonus jud jayega. Setting save rahegi, kabhi bhi badal sakte ho.</p>
+</section>
+<section class="card" id="gsCard"><b>📚 General Studies Section Chuno</b>
+<div class="chips" id="gsChips"></div>
+<p class="note">PSU chuno to GK / Maths / Reasoning / English / Mix sub-option khulenge.</p>
+<div class="chips" id="psuChips" style="display:none"></div></section>
+<p class="note" style="text-align:center">© 2026 Professional Education. Bina ijazat copy na karein.</p>
+<style>#profileCard label{display:block;margin:8px 0;font-weight:700}#profileCard select,#profileCard input{width:100%;padding:10px;border-radius:10px;margin-top:4px;font-size:16px}
+#timerBarWrap{background:#12294d;border-radius:99px;height:14px;overflow:hidden;margin:8px 0}#timerBar{height:100%;background:linear-gradient(90deg,#2ee66b,#f5c542);width:100%;transition:width 1s linear}</style>
+<script>/*gs-psu-v1*/
+(function(){
+ var secs=["Itihaas","Geography","Polity","Economy","Science","Environment","Sanskriti","Khel","Awards","Defence","ISRO","Computer","Current Affairs","PSU"];
+ var box=document.getElementById("gsChips");
+ secs.forEach(function(s){var c=document.createElement("span");c.className="chip";c.textContent=s;c.style.cursor="pointer";
+  c.onclick=function(){window.SECTION=s;box.querySelectorAll(".chip").forEach(function(x){x.style.outline="";});c.style.outline="3px solid #f5c542";
+   document.getElementById("psuChips").style.display=(s==="PSU")?"flex":"none";
+   var mi=document.getElementById("menuInfo");if(mi)mi.textContent="Section: "+s+" - ab isi section ke sawal aayenge. Level khelo!";};
+  box.appendChild(c);});
+ var pb=document.getElementById("psuChips");
+ ["PSU GK","PSU Maths","PSU Reasoning","PSU English","PSU Mix"].forEach(function(s){
+  var c=document.createElement("span");c.className="chip";c.textContent=s;c.style.cursor="pointer";
+  c.onclick=function(){window.SECTION=(s==="PSU Mix")?"PSU":s;pb.querySelectorAll(".chip").forEach(function(x){x.style.outline="";});c.style.outline="3px solid #f5c542";};
+  pb.appendChild(c);});
+ fetch("https://praveen071194.github.io/sarkari-exam-quiz-challenge/psu-questions.json").then(function(r){return r.json();}).then(function(qs){
+  if(qs&&qs.length)window.BANK=window.BANK.concat(qs);}).catch(function(){});
+})();
+</script>
 <section id="menu" class="card"><b>Level chuno</b><p class="note">Upar line par scroll karo — pass level hara, current level gold bada, aage wale par taala. Har player ko har level me alag random sawal milenge.</p>
 <p id="menuInfo"></p></section>
 <section class="card"><b>🎯 Kaise Khelen</b><p class="note">1️⃣ Level chuno &nbsp; 2️⃣ 20 sawal, har sawal time ke saath &nbsp; 3️⃣ 16+ sahi = pass, next level khulega &nbsp; 4️⃣ Har baar alag random sawal</p>
