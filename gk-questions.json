@@ -778,5 +778,265 @@
   ],
   "a": 1,
   "e": "Indira Gandhi Bharat ki pehli mahila Pradhan Mantri thi."
+ },
+ {
+  "d": 2,
+  "c": "Itihaas",
+  "q": "Buxar ka yuddh kis varsh me hua tha?",
+  "o": [
+   "1757",
+   "1764",
+   "1772",
+   "1782"
+  ],
+  "a": 1,
+  "e": "Buxar ka yuddh 1764 me hua, jisme Angrezon ki jeet hui."
+ },
+ {
+  "d": 1,
+  "c": "Itihaas",
+  "q": "Indian National Congress ki sthapna kis varsh hui thi?",
+  "o": [
+   "1857",
+   "1885",
+   "1905",
+   "1920"
+  ],
+  "a": 1,
+  "e": "Congress ki sthapna 1885 me hui thi."
+ },
+ {
+  "d": 2,
+  "c": "Itihaas",
+  "q": "Haldighati ka yuddh kis varsh me hua tha?",
+  "o": [
+   "1526",
+   "1556",
+   "1576",
+   "1605"
+  ],
+  "a": 2,
+  "e": "Haldighati ka yuddh 1576 me Maharana Pratap aur Mughal sena ke beech hua."
+ },
+ {
+  "d": 1,
+  "c": "Itihaas",
+  "q": "Harappa nagar kis sabhyata se sambandhit tha?",
+  "o": [
+   "Vedic sabhyata",
+   "Sindhu Ghati sabhyata",
+   "Maurya sabhyata",
+   "Gupta sabhyata"
+  ],
+  "a": 1,
+  "e": "Harappa Sindhu Ghati sabhyata ka prasiddh nagar tha."
+ },
+ {
+  "d": 2,
+  "c": "Geography",
+  "q": "Paschimi Ghat (Western Ghats) ki sabse unchi choti kaunsi hai?",
+  "o": [
+   "Doddabetta",
+   "Anamudi",
+   "Mahendragiri",
+   "Kalsubai"
+  ],
+  "a": 1,
+  "e": "Anamudi Paschimi Ghat ki sabse unchi choti hai."
+ },
+ {
+  "d": 1,
+  "c": "Geography",
+  "q": "Loktak Jheel kis rajya me sthit hai?",
+  "o": [
+   "Assam",
+   "Manipur",
+   "Meghalaya",
+   "Tripura"
+  ],
+  "a": 1,
+  "e": "Loktak Jheel Manipur me hai aur apne tairte dweepon ke liye jaani jaati hai."
+ },
+ {
+  "d": 2,
+  "c": "Geography",
+  "q": "Kaziranga Rashtriya Udyan kis rajya me hai?",
+  "o": [
+   "West Bengal",
+   "Assam",
+   "Odisha",
+   "Bihar"
+  ],
+  "a": 1,
+  "e": "Kaziranga Assam me hai aur ek-seeng wale gende ke liye prasiddh hai."
+ },
+ {
+  "d": 2,
+  "c": "Geography",
+  "q": "Narmada nadi mukhya roop se kis disha me behti hai?",
+  "o": [
+   "Purab ki ore",
+   "Pashchim ki ore",
+   "Uttar ki ore",
+   "Dakshin ki ore"
+  ],
+  "a": 1,
+  "e": "Narmada pashchim ki ore behkar Arab Sagar me milti hai."
+ },
+ {
+  "d": 2,
+  "c": "Polity",
+  "q": "Maulik Kartavya (Fundamental Duties) Samvidhan ke kis Article me hain?",
+  "o": [
+   "Article 19",
+   "Article 32",
+   "Article 51A",
+   "Article 368"
+  ],
+  "a": 2,
+  "e": "Maulik Kartavya Article 51A me diye gaye hain."
+ },
+ {
+  "d": 3,
+  "c": "Polity",
+  "q": "Dhan Vidheyak (Money Bill) ka pravadhan kis Article me hai?",
+  "o": [
+   "Article 110",
+   "Article 112",
+   "Article 123",
+   "Article 148"
+  ],
+  "a": 0,
+  "e": "Money Bill ka pravadhan Article 110 me hai."
+ },
+ {
+  "d": 1,
+  "c": "Polity",
+  "q": "Rajya ke Rajyapal (Governor) ki niyukti kaun karta hai?",
+  "o": [
+   "Pradhan Mantri",
+   "Mukhya Mantri",
+   "Rashtrapati",
+   "Supreme Court"
+  ],
+  "a": 2,
+  "e": "Rajyapal ki niyukti Bharat ke Rashtrapati karte hain."
+ },
+ {
+  "d": 2,
+  "c": "Polity",
+  "q": "Samvidhan Sanshodhan ki prakriya kis Article me di gayi hai?",
+  "o": [
+   "Article 356",
+   "Article 360",
+   "Article 368",
+   "Article 370"
+  ],
+  "a": 2,
+  "e": "Samvidhan sanshodhan ki prakriya Article 368 me hai."
+ },
+ {
+  "d": 1,
+  "c": "Khel",
+  "q": "Neeraj Chopra ne Tokyo 2020 Olympic me kis khel me swarn padak jeeta tha?",
+  "o": [
+   "Kushti",
+   "Bhaala phenk (Javelin)",
+   "Nishanebaji",
+   "Mukkebaji"
+  ],
+  "a": 1,
+  "e": "Neeraj Chopra ne javelin throw me Tokyo 2020 ka gold jeeta tha."
+ },
+ {
+  "d": 2,
+  "c": "Khel",
+  "q": "Bharat ne hockey me pehla Olympic swarn padak kis varsh jeeta tha?",
+  "o": [
+   "1928",
+   "1932",
+   "1936",
+   "1948"
+  ],
+  "a": 0,
+  "e": "Bharat ne 1928 Amsterdam Olympic me hockey ka pehla gold jeeta."
+ },
+ {
+  "d": 2,
+  "c": "Khel",
+  "q": "Antar-rashtriya cricket me 100 shatak banane wale pehle khiladi kaun hain?",
+  "o": [
+   "Ricky Ponting",
+   "Sachin Tendulkar",
+   "Brian Lara",
+   "Virat Kohli"
+  ],
+  "a": 1,
+  "e": "Sachin Tendulkar 100 international centuries banane wale pehle khiladi hain."
+ },
+ {
+  "d": 2,
+  "c": "ISRO / Science",
+  "q": "Chandrayaan-2 kis varsh launch kiya gaya tha?",
+  "o": [
+   "2014",
+   "2017",
+   "2019",
+   "2023"
+  ],
+  "a": 2,
+  "e": "Chandrayaan-2 ko 2019 me launch kiya gaya tha."
+ },
+ {
+  "d": 1,
+  "c": "ISRO / Science",
+  "q": "PSLV ka poora naam kya hai?",
+  "o": [
+   "Polar Satellite Launch Vehicle",
+   "Public Satellite Launch Vehicle",
+   "Planetary Satellite Launch Vehicle",
+   "Primary Space Launch Vehicle"
+  ],
+  "a": 0,
+  "e": "PSLV ka matlab Polar Satellite Launch Vehicle hai."
+ },
+ {
+  "d": 2,
+  "c": "ISRO / Science",
+  "q": "Gaganyaan mission ka mukhya uddeshya kya hai?",
+  "o": [
+   "Chaand par lander bhejna",
+   "Manav ko antariksh me bhejna",
+   "Mangal par rover bhejna",
+   "Suraj ka adhyayan karna"
+  ],
+  "a": 1,
+  "e": "Gaganyaan Bharat ka manav antariksh udaan mission hai."
+ },
+ {
+  "d": 1,
+  "c": "Sanskriti",
+  "q": "Bharatanatyam shastriya nritya mukhya roop se kis rajya se sambandhit hai?",
+  "o": [
+   "Kerala",
+   "Tamil Nadu",
+   "Karnataka",
+   "Andhra Pradesh"
+  ],
+  "a": 1,
+  "e": "Bharatanatyam Tamil Nadu ka prasiddh shastriya nritya hai."
+ },
+ {
+  "d": 1,
+  "c": "Sanskriti",
+  "q": "Konark ka Surya Mandir kis rajya me sthit hai?",
+  "o": [
+   "Odisha",
+   "Gujarat",
+   "Rajasthan",
+   "Madhya Pradesh"
+  ],
+  "a": 0,
+  "e": "Konark Surya Mandir Odisha me sthit hai."
  }
 ]

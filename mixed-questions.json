@@ -1688,5 +1688,265 @@
   ],
   "a": 1,
   "e": "Bharat me AC frequency 50 Hz hoti hai."
+ },
+ {
+  "d": 1,
+  "c": "Maths Trick",
+  "q": "17 × 6 = ?",
+  "o": [
+   "96",
+   "102",
+   "108",
+   "112"
+  ],
+  "a": 1,
+  "e": "Trick: 10×6=60 aur 7×6=42, yog 102."
+ },
+ {
+  "d": 2,
+  "c": "Maths Trick",
+  "q": "240 ka 35% kitna hoga?",
+  "o": [
+   "72",
+   "80",
+   "84",
+   "96"
+  ],
+  "a": 2,
+  "e": "240 ka 10% =24, isliye 35% = 84."
+ },
+ {
+  "d": 1,
+  "c": "Maths Trick",
+  "q": "12, 18 aur 24 ka average kitna hai?",
+  "o": [
+   "16",
+   "18",
+   "20",
+   "21"
+  ],
+  "a": 1,
+  "e": "Yog 54 hai, 54 ÷ 3 = 18."
+ },
+ {
+  "d": 2,
+  "c": "Maths Trick",
+  "q": "₹10,000 par 5% saalana byaj se 3 saal ka Simple Interest kitna hoga?",
+  "o": [
+   "₹1,000",
+   "₹1,250",
+   "₹1,500",
+   "₹2,000"
+  ],
+  "a": 2,
+  "e": "SI = 10000×5×3÷100 = ₹1,500."
+ },
+ {
+  "d": 1,
+  "c": "GK India",
+  "q": "Nagaland ki rajdhani kaunsi hai?",
+  "o": [
+   "Aizawl",
+   "Kohima",
+   "Imphal",
+   "Shillong"
+  ],
+  "a": 1,
+  "e": "Nagaland ki rajdhani Kohima hai."
+ },
+ {
+  "d": 1,
+  "c": "GK India",
+  "q": "Bangladesh ki mudra (currency) kya hai?",
+  "o": [
+   "Rupee",
+   "Taka",
+   "Kyat",
+   "Rufiyaa"
+  ],
+  "a": 1,
+  "e": "Bangladesh ki mudra Taka hai."
+ },
+ {
+  "d": 2,
+  "c": "GK India",
+  "q": "Bharat ki pehli mahila Rashtrapati kaun thi?",
+  "o": [
+   "Indira Gandhi",
+   "Pratibha Patil",
+   "Sarojini Naidu",
+   "Droupadi Murmu"
+  ],
+  "a": 1,
+  "e": "Pratibha Patil Bharat ki pehli mahila Rashtrapati thi."
+ },
+ {
+  "d": 1,
+  "c": "GK India",
+  "q": "Bharat ka rashtriya phool kaunsa hai?",
+  "o": [
+   "Gulab",
+   "Genda",
+   "Kamal (Lotus)",
+   "Surajmukhi"
+  ],
+  "a": 2,
+  "e": "Kamal Bharat ka rashtriya phool hai."
+ },
+ {
+  "d": 1,
+  "c": "Reasoning",
+  "q": "Series poori karo: 6, 11, 16, 21, ?",
+  "o": [
+   "24",
+   "25",
+   "26",
+   "27"
+  ],
+  "a": 2,
+  "e": "Har baar 5 jud raha hai, isliye agla 26 hai."
+ },
+ {
+  "d": 2,
+  "c": "Reasoning",
+  "q": "Odd one out — 11, 13, 15, 17 me kaun si sankhya alag hai?",
+  "o": [
+   "11",
+   "13",
+   "15",
+   "17"
+  ],
+  "a": 2,
+  "e": "15 ko chhodkar baaki sab prime sankhyayein hain."
+ },
+ {
+  "d": 2,
+  "c": "Reasoning",
+  "q": "Aap Pashchim (West) ki taraf munh karke khade ho. Dahine (right) mude to kis disha me hoge?",
+  "o": [
+   "Uttar (North)",
+   "Dakshin (South)",
+   "Purab (East)",
+   "Pashchim (West)"
+  ],
+  "a": 0,
+  "e": "Pashchim se dahine mudne par Uttar disha aati hai."
+ },
+ {
+  "d": 1,
+  "c": "Reasoning",
+  "q": "Doctor : Hospital :: Teacher : ?",
+  "o": [
+   "Bazaar",
+   "School",
+   "Station",
+   "Khet"
+  ],
+  "a": 1,
+  "e": "Doctor hospital me kaam karta hai, teacher school me padhata hai."
+ },
+ {
+  "d": 1,
+  "c": "English",
+  "q": "Synonym of CLEVER is —",
+  "o": [
+   "Foolish",
+   "Intelligent",
+   "Slow",
+   "Weak"
+  ],
+  "a": 1,
+  "e": "Clever ka matlab intelligent (samajhdaar) hota hai."
+ },
+ {
+  "d": 2,
+  "c": "English",
+  "q": "Antonym of EXPAND is —",
+  "o": [
+   "Grow",
+   "Contract",
+   "Increase",
+   "Spread"
+  ],
+  "a": 1,
+  "e": "Expand ka ulta contract (sikudna) hota hai."
+ },
+ {
+  "d": 1,
+  "c": "English",
+  "q": "Plural of FOOT is —",
+  "o": [
+   "Foots",
+   "Feet",
+   "Footes",
+   "Feets"
+  ],
+  "a": 1,
+  "e": "Foot ka plural feet hota hai."
+ },
+ {
+  "d": 1,
+  "c": "English",
+  "q": "They ___ playing in the park now.",
+  "o": [
+   "is",
+   "am",
+   "are",
+   "was"
+  ],
+  "a": 2,
+  "e": "They ke saath are lagta hai."
+ },
+ {
+  "d": 2,
+  "c": "Science",
+  "q": "Sodium ka chemical symbol kya hai?",
+  "o": [
+   "So",
+   "Sd",
+   "Na",
+   "S"
+  ],
+  "a": 2,
+  "e": "Sodium ka symbol Na hai."
+ },
+ {
+  "d": 2,
+  "c": "Science",
+  "q": "Insulin hormone shareer ke kis ang se banta hai?",
+  "o": [
+   "Yakrit (Liver)",
+   "Agnyashay (Pancreas)",
+   "Gurda (Kidney)",
+   "Hriday (Heart)"
+  ],
+  "a": 1,
+  "e": "Insulin pancreas se banta hai aur sugar control karta hai."
+ },
+ {
+  "d": 1,
+  "c": "Science",
+  "q": "Aag jalne ke liye hawa ki kaunsi gas zaroori hai?",
+  "o": [
+   "Carbon dioxide",
+   "Nitrogen",
+   "Oxygen",
+   "Hydrogen"
+  ],
+  "a": 2,
+  "e": "Aag ko jalne ke liye oxygen chahiye."
+ },
+ {
+  "d": 2,
+  "c": "Science",
+  "q": "Power (shakti) ki SI unit kya hai?",
+  "o": [
+   "Joule",
+   "Watt",
+   "Newton",
+   "Volt"
+  ],
+  "a": 1,
+  "e": "Power ki SI unit Watt hai."
  }
 ]
